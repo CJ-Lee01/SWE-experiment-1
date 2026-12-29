@@ -1,0 +1,5 @@
+- Behavior verified by executable tests only; no formal proofs.
+- Tests use mocked IO fetch/clock; no real network or wall-clock timing/threads.
+- Backoff state is stored in FeedCache fields `lastFailureMonoMs` and `failureCount` (additive; defaults keep `{}` valid).
+- Weather/Domain.lean was not modified and is unchanged.
+- Test.lean sets `maxRecDepth 10000` to elaborate the long sequential test block.

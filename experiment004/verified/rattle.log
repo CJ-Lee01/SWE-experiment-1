@@ -1,0 +1,14 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //todo/verified:secure (1 packages loaded, 0 targets configured)
+Analyzing: target //todo/verified:secure (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //todo/verified:secure (2 packages loaded, 17 targets configured).
+INFO: Found 1 target...
+Target //todo/verified:secure up-to-date:
+  bazel-bin/todo/verified/secure
+  bazel-bin/todo/verified/secure.verdict.axioms
+INFO: Elapsed time: 0.296s, Critical Path: 0.01s
+INFO: 1 process: 26 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

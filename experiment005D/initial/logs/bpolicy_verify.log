@@ -1,0 +1,23 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005d:bpolicy (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005d:bpolicy (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005d:bpolicy (0 packages loaded, 0 targets configured).
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005d/BUILD.bazel:29:15: Checking the contracts of //slot005d:bpolicy failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //slot005d:bpolicy) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name bpolicy --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/slot005d/bpolicy.contracts --threads 12 ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: carriage return (U+000D): use LF line endings
+ --> slot005d/specs/Lib.antt:1:2
+  |
+1 |  
+  |  ^
+
+found 1 error
+INFO: Found 1 target...
+Target //slot005d:bpolicy failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.862s, Critical Path: 0.69s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

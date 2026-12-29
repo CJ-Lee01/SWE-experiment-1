@@ -1,0 +1,26 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005d:abase (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005d:abase (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005d:abase (0 packages loaded, 0 targets configured).
+[1 / 5] Checking the theorem of //slot005d:abase.tests; 1s linux-sandbox ... (2 actions running)
+[1 / 5] Checking the theorem of //slot005d:abase.tests; 11s linux-sandbox ... (2 actions running)
+[2 / 5] Checking the contracts of //slot005d:abase; 20s linux-sandbox
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005d/BUILD.bazel:2:15: Checking the contracts of //slot005d:abase failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //slot005d:abase) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name abase --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/slot005d/abase.contracts --threads 12 ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: carriage return (U+000D): use LF line endings
+ --> slot005d/specs/Lib.antt:1:2
+  |
+1 |  
+  |  ^
+
+found 1 error
+INFO: Found 1 target...
+Target //slot005d:abase failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 29.715s, Critical Path: 29.48s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

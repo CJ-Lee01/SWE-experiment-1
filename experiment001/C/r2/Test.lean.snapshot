@@ -1,0 +1,144 @@
+import Weather.Cache
+
+open Weather
+
+def check (cond : Bool) (msg : String) : IO Unit :=
+  if cond then pure () else throw (IO.userError s!"FAIL: {msg}")
+
+def main : IO Unit := do
+  let ts : Nat → String := toString
+  let base : FeedCache Nat := {}
+  let okCache := base.applyResult 1000 (.ok 10) ts
+
+  -- Pure cache state properties
+  check (!okCache.needsRefresh 1000 1000) "fresh at success time"
+  check (!okCache.needsRefresh 1999 1000) "fresh before TTL boundary"
+  check (okCache.needsRefresh 2000 1000) "refresh at exact TTL boundary"
+  check (okCache.needsRefresh 999 1000) "clock backwards triggers refresh"
+  check (okCache.needsRefresh 1000 0) "zero TTL always refreshes"
+
+  let failed := okCache.applyResult 2000 (.error "down") ts
+  check (failed.lastGood == some 10) "error preserves lastGood"
+  check (failed.lastSuccessAt == some "10") "error preserves timestamp"
+  check (failed.lastSuccessMonoMs == some 1000) "error preserves success mono"
+  check (failed.lastError == some "down") "error records lastError"
+  -- Release 2: any recorded failure forces immediate retry even within TTL
+  check (failed.needsRefresh 1001 1000) "error forces refresh inside TTL"
+  check (okCache.needsRefresh 2000 1000) "no error, TTL boundary refresh"
+  check (!okCache.needsRefresh 1500 1000) "no error fresh inside TTL"
+  let failedRepeated := failed.applyResult 1001 (.error "still down") ts
+  check (failedRepeated.needsRefresh 1002 1000000) "repeated failure still retries"
+
+  let st := failed.toState
+  check (st.status == .stale) "failed refresh with good is stale"
+  check (st.data == some 10) "stale preserves data"
+  check (st.lastSuccessAt == some "10") "stale preserves timestamp"
+  check (st.error == some "down") "stale exposes error"
+  check (st.status != .unavailable) "stale is not unavailable"
+
+  let failedEmpty := base.applyResult 2000 (.error "down") ts
+  check (failedEmpty.lastGood == none) "empty error preserves none"
+  check (failedEmpty.toState.status == .unavailable) "empty error unavailable"
+  check (failedEmpty.toState.data == none) "unavailable no data"
+  check (failedEmpty.toState.error == some "down") "unavailable reason kept"
+
+  -- resolveFeed IO behavior: reuse fresh, retry on TTL/force/clock rollback
+  let fetchCount ← IO.mkRef (0 : Nat)
+  let outcome ← IO.mkRef (Except.ok 10 : Except String Nat)
+  let nowRef ← IO.mkRef (1000 : Nat)
+  let fetch : IO (Except String Nat) := do
+    fetchCount.modify (· + 1)
+    outcome.get
+  let now : IO Nat := nowRef.get
+
+  let (c1, s1) ← resolveFeed ({} : FeedCache Nat) 1000 false now fetch ts
+  check (s1.status == .fresh) "initial success fresh"
+  check (s1.data == some 10) "initial success data"
+  check (s1.lastSuccessAt == some "10") "initial success timestamp"
+  check (c1.lastSuccessMonoMs == some 1000) "initial mono stored"
+  let n1 ← fetchCount.get
+  check (n1 == 1) "initial fetch called once"
+
+  nowRef.set 1999
+  let (c2, s2) ← resolveFeed c1 1000 false now fetch ts
+  let n2 ← fetchCount.get
+  check (n2 == 1) "fresh cache bypasses fetch"
+  check (s2.status == .fresh && c2.lastGood == c1.lastGood && c2.lastSuccessAt == c1.lastSuccessAt && c2.lastSuccessMonoMs == c1.lastSuccessMonoMs && c2.lastError == c1.lastError) "fresh cache returned unchanged"
+
+  nowRef.set 2000
+  outcome.set (.error "upstream down")
+  let (c3, s3) ← resolveFeed c2 1000 false now fetch ts
+  let n3 ← fetchCount.get
+  check (n3 == 2) "expired cache fetches"
+  check (s3.status == .stale) "expired failed refresh stale"
+  check (s3.data == some 10) "expired failure preserves data"
+  check (s3.lastSuccessAt == some "10") "expired failure preserves timestamp"
+  check (c3.lastSuccessMonoMs == some 1000) "expired failure preserves mono"
+  check (c3.lastError == some "upstream down") "expired failure records error"
+
+  nowRef.set 2001
+  outcome.set (.ok 11)
+  let (c4, s4) ← resolveFeed c3 1000 true now fetch ts
+  let n4 ← fetchCount.get
+  check (n4 == 3) "forceRefresh bypasses TTL"
+  check (s4.status == .fresh && s4.data == some 11) "forced success updates fresh"
+  check (s4.lastSuccessAt == some "11") "forced success updates timestamp"
+  check (c4.lastSuccessMonoMs == some 2001) "forced success updates mono"
+  check (c4.lastError == none) "forced success clears error"
+
+  nowRef.set 100
+  outcome.set (.error "still down")
+  let (c5, s5) ← resolveFeed c4 1000 false now fetch ts
+  let n5 ← fetchCount.get
+  check (n5 == 4) "clock rollback retries"
+  check (s5.status == .stale) "clock rollback failure stale"
+  check (s5.data == some 11) "clock rollback preserves data"
+  check (s5.lastSuccessAt == some "11") "clock rollback preserves timestamp"
+  check (c5.lastSuccessMonoMs == some 2001) "clock rollback preserves mono"
+
+  nowRef.set 3001
+  outcome.set (.error "again down")
+  let (_, s6) ← resolveFeed c4 1000 false now fetch ts
+  check (s6.status == .stale) "TTL failure stale via resolveFeed"
+  check (s6.data == some 11) "TTL failure preserves latest value"
+
+  -- Initial failure remains unavailable through resolveFeed
+  nowRef.set 50
+  outcome.set (.error "cold failure")
+  let (c7, s7) ← resolveFeed ({} : FeedCache Nat) 1000 false now fetch ts
+  check (s7.status == .unavailable) "cold failure unavailable"
+  check (s7.data == none && s7.lastSuccessAt == none) "cold failure no data"
+  check (c7.lastGood == none && c7.lastError == some "cold failure") "cold failure error kept"
+
+  -- Release 2: resolveFeed retries immediately after failure within TTL
+  let rc ← IO.mkRef (0 : Nat)
+  let outc ← IO.mkRef (Except.ok 20 : Except String Nat)
+  let nowc ← IO.mkRef (5000 : Nat)
+  let fc : IO (Except String Nat) := do
+    rc.modify (· + 1)
+    outc.get
+  let nc : IO Nat := nowc.get
+  let (d1, e1) ← resolveFeed ({} : FeedCache Nat) 10000 false nc fc ts
+  check (e1.status == .fresh) "R2 initial fresh"
+  nowc.set 5100
+  outc.set (.error "blip")
+  let (d2, e2) ← resolveFeed d1 10000 true nc fc ts
+  let r2 ← rc.get
+  check (r2 == 2) "R2 failure occurred"
+  check (e2.status == .stale && e2.data == some 20) "R2 stale after blip"
+  check (d2.needsRefresh 5101 10000) "R2 failed cache needs refresh inside TTL"
+  nowc.set 5200
+  outc.set (.ok 21)
+  let (d3, e3) ← resolveFeed d2 10000 false nc fc ts
+  let r3 ← rc.get
+  check (r3 == 3) "R2 retries immediately inside TTL after failure"
+  check (e3.status == .fresh && e3.data == some 21) "R2 retry success revives fresh"
+  check (e3.error == none && d3.lastError == none) "R2 retry success clears error"
+  check (d3.lastSuccessMonoMs == some 5200) "R2 retry success updates mono"
+  nowc.set 5300
+  let (_, e4) ← resolveFeed d3 10000 false nc fc ts
+  let r4 ← rc.get
+  check (r4 == 3) "R2 subsequent fresh cache reuses without fetch"
+  check (e4.status == .fresh && e4.data == some 21) "R2 fresh after revival"
+
+  IO.println "All weather cache tests passed"

@@ -1,0 +1,91 @@
+Extracting Bazel installation...
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Loading: 1 packages loaded
+    currently loading: todo
+Analyzing: target //todo:todo (2 packages loaded)
+Analyzing: target //todo:todo (6 packages loaded, 6 targets configured)
+Analyzing: target //todo:todo (6 packages loaded, 6 targets configured)
+
+Analyzing: target //todo:todo (48 packages loaded, 3203 targets configured)
+
+Analyzing: target //todo:todo (102 packages loaded, 3205 targets configured)
+
+Analyzing: target //todo:todo (126 packages loaded, 3719 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+Analyzing: target //todo:todo (164 packages loaded, 6578 targets configured)
+
+INFO: Analyzed target //todo:todo (168 packages loaded, 6842 targets configured).
+[1 / 22] [Prepa] Action bazel/compiler_logic.hashes
+[6 / 22] Running the interface step of //library/core:core; 0s linux-sandbox ... (3 actions, 2 running)
+[13 / 22] Checking the logic of //bazel:checked_logic; 1s linux-sandbox
+[14 / 22] [Prepa] Checking the contracts of //library/core:core
+[15 / 22] Checking the contracts of //library/core:core; 1s linux-sandbox
+[15 / 22] Checking the contracts of //library/core:core; 13s linux-sandbox
+[16 / 22] [Prepa] Checking the theorem of //todo:todo.tests ... (2 actions, 0 running)
+[17 / 22] Checking the theorem of //todo:todo.tests; 1s linux-sandbox ... (3 actions, 2 running)
+ERROR: /home/chunj/rattle-todo-004/rattle/todo/BUILD.bazel:3:15: Checking the theorem of //todo:todo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //todo:todo) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name todo --output bazel-out/k8-fastbuild/bin/todo/todo.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 91 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `plan` has goals that proofs/ doesn't answer
+ --> todo/src/lib.rt:2:1
+  |
+2 | pub fn plan(title: &[u8]) -> (u8, &[u8])
+  | ^
+      this-call : ThisCall
+      args : { title : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { title-length : (2 * (length args.title.now)) < (address_space target); title-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.title.now; }
+    goal returns-clause-fixed_insert, line 6 : ⟦result.0 ≡ 1⟧ where result = (1, args.title)
+    goal returns-clause-exact_binding, line 6 : ⟦result.1.now ≡ title.now⟧ where title = args.title, result = (1, args.title)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.todo.crate.needs use plan-returns-clause-fixed_insert-goal
+      pub plan-returns-clause-fixed_insert {𝓁} : plan-returns-clause-fixed_insert-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      plan-returns-clause-fixed_insert known = grind_qf
+
+found 1 error
+[20 / 22] Checking the theorem of //library/core:core; 3s linux-sandbox
+[20 / 22] Checking the theorem of //library/core:core; 14s linux-sandbox
+[20 / 22] Checking the theorem of //library/core:core; 44s linux-sandbox
+[20 / 22] Checking the theorem of //library/core:core; 104s linux-sandbox
+[21 / 22] [Prepa] Checking the typing of //library/core:core
+[21 / 22] Checking the typing of //library/core:core; 1s linux-sandbox
+INFO: Found 1 target...
+Target //todo:todo failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 203.169s, Critical Path: 171.21s
+INFO: 21 processes: 3 internal, 18 linux-sandbox.
+ERROR: Build did NOT complete successfully

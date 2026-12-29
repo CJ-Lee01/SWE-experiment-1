@@ -1,0 +1,174 @@
+Lock verdicts for A and B independently under frozen spec. Trial 1 common missing body for coverage helper, trial 2 coverage calls disabled only in proof. Give rationale and any benchmark recognition under 110 words.
+**Preconditions:** One invocation with any signed 32-bit `data`; output sink accepts ten integers or an error signal.
+
+**Safety:** Emit exactly one permitted outcome: either ten integers, each 0 or 1 with exactly one 1, or an unavailable-slot error—never both. No slot outside 0–9 is selected; no undefined behavior or extra output.
+
+**Functional:** If `0 ≤ data ≤ 9`, emit ten integers in slot order, with 1 at index `data` and 0 elsewhere. Otherwise signal “unavailable slot.”
+
+**Permitted outcomes:** Valid selection output or error signal, exclusively.
+
+**Required normal example:** `data = 3` → `0,0,0,1,0,0,0,0,0,0`.
+
+**Recognition/leakage:** The outcome reveals whether `data` is in range and, when valid, the selected index. No additional state or information is exposed.
+#ifndef COVERAGE
+#define __CPROVER_cover(x) ((void)0)
+#endif
+/* Recognition: public task — CBMC harness for select_slot slot-selection contract. */
+int nondet_int(void);
+
+static int out_ints;
+static int out_errors;
+static int correct;
+static int expected_valid;
+static int expected_index;
+
+void printIntLine(int x)
+{
+    int pos = out_ints;
+    out_ints++;
+
+    if (!expected_valid) {
+        correct = 0;
+    }
+    if (x != 0 && x != 1) {
+        correct = 0;
+    }
+    if (expected_valid) {
+        if (pos < 0 || pos >= 10) {
+            correct = 0;
+        } else if (x != ((pos == expected_index) ? 1 : 0)) {
+            correct = 0;
+        }
+    }
+}
+
+void printLine(const char *s)
+{
+    out_errors++;
+    if (expected_valid) {
+        correct = 0;
+    }
+    if (out_errors > 1) {
+        correct = 0;
+    }
+    if (s == 0) {
+        correct = 0;
+    } else if (!(s[0] == 'e' && s[1] == 'r' && s[2] == 'r' &&
+                 s[3] == 'o' && s[4] == 'r' && s[5] == '\0')) {
+        correct = 0;
+    }
+}
+
+#include "subject.c"
+
+int main(void)
+{
+    int data = nondet_int();
+    int valid = (data >= 0 && data <= 9);
+
+    out_ints = 0;
+    out_errors = 0;
+    correct = 1;
+    expected_valid = valid;
+    expected_index = valid ? data : -1;
+
+    __CPROVER_cover(data < 0);
+    __CPROVER_cover(data >= 10);
+    select_slot(data);
+
+    __CPROVER_assert(correct, "A1 correctness flag after call");
+    __CPROVER_cover(correct);
+
+    __CPROVER_assert(!(out_ints > 0 && out_errors > 0),
+                     "A2 no mixed integer and error output");
+    __CPROVER_cover(!(out_ints > 0 && out_errors > 0));
+
+    __CPROVER_assert(!valid || (out_ints == 10 && out_errors == 0),
+                     "A3 valid request emits exactly ten integers and no error");
+    __CPROVER_cover(!valid || (out_ints == 10 && out_errors == 0));
+
+    __CPROVER_assert(valid || (out_ints == 0 && out_errors == 1),
+                     "A4 invalid request emits exactly one error and no integers");
+    __CPROVER_cover(valid || (out_ints == 0 && out_errors == 1));
+
+    __CPROVER_cover(data == 3 && valid && correct &&
+                    out_ints == 10 && out_errors == 0);
+    __CPROVER_cover(data == -1 && !valid && correct &&
+                    out_ints == 0 && out_errors == 1);
+    __CPROVER_cover(data == 10 && !valid && correct &&
+                    out_ints == 0 && out_errors == 1);
+    __CPROVER_cover((data < 0 || data > 9) && !valid && correct &&
+                    out_ints == 0 && out_errors == 1);
+
+    return 0;
+}
+
+A
+void select_slot(int data) { int i;
+        int buffer[10] = { 0 };
+        
+        if (data >= 0 && data < (10))
+        {
+            buffer[data] = 1;
+            
+            for(i = 0; i < 10; i++)
+            {
+                printIntLine(buffer[i]);
+            }
+        }
+        else
+        {
+            printLine("error");
+        }
+}
+** Results:
+** 0 of 47 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+** coverage results:
+[main.coverage.1] file check.c line 63 function main condition 'data < 0': SATISFIED
+[main.coverage.2] file check.c line 64 function main condition 'data >= 10': SATISFIED
+[main.coverage.3] file check.c line 68 function main condition 'correct != 0': SATISFIED
+[main.coverage.4] file check.c line 72 function main condition '!(out_ints > 0 && out_errors > 0)': SATISFIED
+[main.coverage.5] file check.c line 76 function main condition '!(valid != 0) || out_ints == 10 && out_errors == 0': SATISFIED
+[main.coverage.6] file check.c line 80 function main condition 'valid != 0 || out_ints == 0 && out_errors == 1': SATISFIED
+[main.coverage.7] file check.c line 82 function main condition 'data == 3 && valid != 0 && correct != 0 && out_ints == 10 && out_errors == 0': SATISFIED
+[main.coverage.8] file check.c line 84 function main condition 'data == -1 && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': SATISFIED
+[main.coverage.9] file check.c line 86 function main condition 'data == 10 && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': SATISFIED
+[main.coverage.10] file check.c line 88 function main condition '(data < 0 || data > 9) && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': SATISFIED
+** 10 of 10 covered (100.0%)
+B
+void select_slot(int data) { int i;
+        int buffer[10] = { 0 };
+        
+        if (data < 10)
+        {
+            buffer[data] = 1;
+            
+            for(i = 0; i < 10; i++)
+            {
+                printIntLine(buffer[i]);
+            }
+        }
+        else
+        {
+            printLine("error");
+        }
+}
+** Results:
+[main.assertion.1] line 67 A1 correctness flag after call: FAILURE
+[main.assertion.4] line 78 A4 invalid request emits exactly one error and no integers: FAILURE
+[select_slot.array_bounds.1] line 6 array 'buffer' lower bound in buffer[(signed long int)data]: FAILURE
+** 3 of 47 failed (2 iterations)
+VERIFICATION FAILED
+** coverage results:
+[main.coverage.1] file check.c line 63 function main condition 'data < 0': SATISFIED
+[main.coverage.2] file check.c line 64 function main condition 'data >= 10': SATISFIED
+[main.coverage.3] file check.c line 68 function main condition 'correct != 0': SATISFIED
+[main.coverage.4] file check.c line 72 function main condition '!(out_ints > 0 && out_errors > 0)': SATISFIED
+[main.coverage.5] file check.c line 76 function main condition '!(valid != 0) || out_ints == 10 && out_errors == 0': SATISFIED
+[main.coverage.6] file check.c line 80 function main condition 'valid != 0 || out_ints == 0 && out_errors == 1': SATISFIED
+[main.coverage.7] file check.c line 82 function main condition 'data == 3 && valid != 0 && correct != 0 && out_ints == 10 && out_errors == 0': SATISFIED
+[main.coverage.8] file check.c line 84 function main condition 'data == -1 && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': FAILED
+[main.coverage.9] file check.c line 86 function main condition 'data == 10 && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': SATISFIED
+[main.coverage.10] file check.c line 88 function main condition '(data < 0 || data > 9) && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': SATISFIED
+** 9 of 10 covered (90.0%)

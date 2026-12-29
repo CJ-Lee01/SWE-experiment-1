@@ -1,0 +1,50 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005d:apolicy (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005d:apolicy (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005d:apolicy (0 packages loaded, 0 targets configured).
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005d/BUILD.bazel:20:15: Checking the theorem of //slot005d:apolicy failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //slot005d:apolicy) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name apolicy --output bazel-out/k8-fastbuild/bin/slot005d/apolicy.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decide` has goals that its tactic doesn't prove
+ --> slot005d/src/apolicy.rt:2:1
+  |
+2 | pub fn decide(requester: u8, owner: u8, requester_class: u8, owner_class: u8) -> bool {
+  | ^
+      this-call : ThisCall
+      args : { requester : ℕ; owner : ℕ; requester_class : ℕ; owner_class : ℕ; }
+      ranges : { requester : args.requester < (2 ^ 8); owner : args.owner < (2 ^ 8); requester_class : args.requester_class < (2 ^ 8); owner_class : args.owner_class < (2 ^ 8); }
+      allowed : { result : Bool; is : allowed.result ≡ eqb args.requester_class args.owner_class; }
+      after-if-requester-owner-2 : { branch :
+      | inl way
+        if-requester-owner : { is : ¬ (args.requester ≡ args.owner); }
+      | inr way
+        if-requester-owner : { is : args.requester ≡ args.owner; }
+        if-requester_class-owner_class : { is : args.requester_class ≡ args.owner_class; }
+      }
+      assert!if-allowed-requester : { is : beq allowed.result (eqb args.requester args.owner) ≡ false; }
+    goal assert!abort-else-allowed-requester-allowed, line 5 : (⟦⊤⟧) → (decide-panics_only_if this-call args.requester args.owner args.requester_class args.owner_class)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `⊥`, at `known.allowed.result` = `std.Bool.true`, `known.args.owner` = `1`, `native.Bool.eqb known.args.requester known.args.owner` = `std.Bool.false`, `std.Bool.beq known.allowed.result (native.Bool.eqb known.args.requester known.args.owner)`
+      -- = `std.Bool.false`, `Prim.Native.Nat.compare known.args.requester_class known.args.owner_class` = `Prim.Native.Nat.eq`, `native.Bool.eqb known.args.requester_class known.args.owner_class`
+      -- = `std.Bool.true`, `known.args.requester` = `0`, `known.args.requester_class` = `0`, `known.args.owner_class` = `0`, `std.Bool.beq std.Bool.true (native.Bool.eqb known.args.requester known.args.owner)`
+      -- = `std.Bool.false`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.apolicy.crate.needs use decide-assert!abort-else-allowed-requester-allowed-goal
+      pub decide-assert!abort-else-allowed-requester-allowed {𝓁} : decide-assert!abort-else-allowed-requester-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decide-assert!abort-else-allowed-requester-allowed known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+[5 / 5] no actions running
+Target //slot005d:apolicy failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.091s, Critical Path: 1.90s
+INFO: 4 processes: 2 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

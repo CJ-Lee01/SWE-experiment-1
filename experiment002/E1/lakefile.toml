@@ -1,0 +1,6 @@
+name = "weather-cache"
+version = "0.1.0"
+defaultTargets = ["Weather"]
+
+[[lean_lib]]
+name = "Weather"

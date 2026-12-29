@@ -1,0 +1,46 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005c:b (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005c:b (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005c:b (0 packages loaded, 0 targets configured).
+[3 / 5] Checking the theorem of //slot005c:b; 1s linux-sandbox
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005c/BUILD.bazel:11:15: Checking the theorem of //slot005c:b failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //slot005c:b) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name b --output bazel-out/k8-fastbuild/bin/slot005c/b.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `select_slot` has goals that its tactic doesn't prove
+ --> slot005c/src/b.rt:2:1
+  |
+2 | pub fn select_slot(data: i32) -> Option<[i32; 10]>
+  | ^
+      this-call : ThisCall
+      args : { data : ℤ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { data : InRange (int_sort i32) args.data; }
+      if-data-lt10 : { is : args.data <ℤ (pos 10); }
+      assert!not-then-data-ge0 : { branch :
+      | inl way
+        assert!if-data-ge0 : { is : args.data <ℤ (pos 0); }
+      | inr way
+        assert!if-data-ge0 : { is : (pos 0) ≤ℤ args.data; }
+        assert!if-data-lt10-then-data-ge0 : { is : (pos 10) ≤ℤ args.data; }
+      }
+    goal assert!abort-else-data-ge0-allowed, line 6 : (⟦⊤⟧) → (select_slot-panics_only_if this-call args.data)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.b.crate.needs use select_slot-assert!abort-else-data-ge0-allowed-goal
+      pub select_slot-assert!abort-else-data-ge0-allowed {𝓁} : select_slot-assert!abort-else-data-ge0-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      select_slot-assert!abort-else-data-ge0-allowed known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //slot005c:b failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.398s, Critical Path: 2.20s
+INFO: 4 processes: 2 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

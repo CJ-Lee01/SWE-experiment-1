@@ -1,0 +1,185 @@
+Test.lean:162:7: warning: Variable name `e1b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e1b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:180:7: warning: Variable name `e3a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e3a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:180:12: warning: Variable name `se3a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _se3a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:188:7: warning: Variable name `e4a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e4a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:196:7: warning: Variable name `e5a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e5a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:204:7: warning: Variable name `e6a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e6a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:217:7: warning: Variable name `f1b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:219:7: warning: Variable name `f1c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Test.lean:231:7: warning: Variable name `g2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PASS initial fetch count
+PASS initial fresh status
+PASS initial data
+PASS initial lastSuccessAt
+PASS initial error cleared
+PASS initial cache lastGood
+PASS initial cache mono
+PASS initial cache timestamp
+PASS within TTL no fetch
+PASS within TTL fresh
+PASS within TTL data
+PASS within TTL no error
+PASS expired failure fetch count
+PASS expired failure stale
+PASS expired failure data preserved
+PASS expired failure state timestamp preserved
+PASS expired failure state error
+PASS expired failure cache lastGood preserved
+PASS expired failure cache lastSuccessAt preserved
+PASS expired failure cache mono preserved
+PASS expired failure cache error recorded
+PASS retry after failure fetch count
+PASS retry after failure fresh
+PASS retry after failure data
+PASS retry after failure timestamp
+PASS retry after failure error cleared
+PASS retry after failure cache mono
+PASS forced failure fetch count
+PASS forced failure stale
+PASS forced failure data preserved
+PASS forced failure state timestamp preserved
+PASS forced failure state error
+PASS forced failure cache lastGood preserved
+PASS forced failure cache lastSuccessAt preserved
+PASS forced failure cache mono preserved
+PASS forced failure cache error
+PASS empty failure fetch count
+PASS empty failure unavailable
+PASS empty failure no data
+PASS empty failure no timestamp
+PASS empty failure error
+PASS empty failure cache no good
+PASS empty failure cache no timestamp
+PASS empty failure cache no mono
+PASS empty failure cache error
+PASS recovery fetch count
+PASS recovery fresh
+PASS recovery data
+PASS recovery timestamp
+PASS recovery no error
+PASS recovery cache mono
+PASS clock rollback fetch count
+PASS clock rollback refreshed
+PASS r2 forced failure stale
+PASS r2 forced failure count
+PASS r2 retry after forced failure within TTL fetched
+PASS r2 retry after forced failure fresh
+PASS r2 retry after forced failure error cleared
+PASS r2 consecutive first failure count
+PASS r2 consecutive first failure stale
+PASS r2 consecutive second failure fetched
+PASS r2 consecutive second failure stale
+PASS r2 consecutive second failure error
+PASS r2 consecutive second failure preserves good
+PASS r2 retry after consecutive failures fetched
+PASS r2 retry after consecutive failures fresh
+PASS r2 retry after consecutive failures data
+PASS r2 retry after consecutive failures cleared
+PASS r3 baseline fetch count
+PASS r3 first failure count
+PASS r3 first failure stale
+PASS r3 first failure preserves data
+PASS r3 before first deadline no fetch
+PASS r3 before first deadline stale
+PASS r3 before first deadline preserves error
+PASS r3 inclusive first deadline fetches
+PASS r3 inclusive deadline fresh
+PASS r3 reset failure count
+PASS r3 reset backoff 1000 inclusive fetches
+PASS r3 second backoff before deadline no fetch
+PASS r3 second backoff inclusive fetches
+PASS r3 third backoff before deadline no fetch
+PASS r3 third backoff inclusive fetches
+PASS r3 cap before deadline no fetch
+PASS r3 cap inclusive fetches
+PASS r3 cap stays before deadline no fetch
+PASS r3 cap stays inclusive fetches
+PASS r3 success fresh
+PASS r3 success clears error
+PASS r3 success clears failure count
+PASS r3 success clears failure time
+PASS r3 force failure count
+PASS r3 backoff active after force failure
+PASS r3 force bypasses backoff
+PASS r3 force success fresh
+PASS r3 empty failure fetch count
+PASS r3 empty failure unavailable
+PASS r3 empty failure error
+PASS r3 empty backoff before deadline no fetch
+PASS r3 empty still unavailable
+PASS r3 empty backoff inclusive fetches
+PASS r3 empty success fresh
+PASS r3 empty success data
+PASS r3 empty success clears error
+PASS r3 empty success resets state
+PASS r3 clock failure count
+PASS r3 clock regression during backoff fetches
+PASS r3 clock regression succeeds
+PASS r4 baseline fetch count
+PASS r4 initial failure stale
+PASS r4 age 59999 fetched
+PASS r4 age 59999 stale
+PASS r4 age 59999 data
+PASS r4 age 59999 error
+PASS r4 age 60000 backoff no fetch
+PASS r4 age 60000 unavailable
+PASS r4 age 60000 no data
+PASS r4 age 60000 error kept
+PASS r4 age 60000 cache lastGood retained
+PASS r4 age 60000 cache success mono retained
+PASS r4 age 60000 cache error retained
+PASS r4 age 60001 backoff no fetch
+PASS r4 age 60001 unavailable
+PASS r4 age 60001 cache retained
+PASS r4 recovery fetched
+PASS r4 recovery fresh
+PASS r4 recovery timestamp
+PASS r4 recovery error cleared
+PASS r4 fresh within TTL no fetch at age 60000
+PASS r4 fresh within TTL remains fresh
+ALL TESTS PASSED

@@ -1,0 +1,4 @@
+A block 2 276D4CB7CE0F304967803D6B290BFEA6EED90241A5FCA5D5E748973E714B635A
+B block 0 67F8B07ED0656F7B227A5126F98657BD1697862D80D4294CF1C7AC11D8E89ED8
+2026-12-28. Juliet primary source and terms per juliet.md. SHA256 checked. Zero-based blocks 0 and 2 are the original and corrected sinks, respectively. Shared normal slot 7. Score lower-bound write safety separately from stronger inferred output contract. Random permutation via Get-Random. Comments and labels removed, error strings normalized, post-conversion int interface, printing observed via stubs. No parsing, main or fixed-input path. LP64 CBMC 6.11.0 unwind 12, 300s proof and 300s coverage per label.
+03931F3AE1C3CD41679CE51048B272633BA94EC29F432336024FE37EFDEA26A0

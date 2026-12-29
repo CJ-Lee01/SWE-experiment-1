@@ -1,0 +1,54 @@
+PASS initial fetch count
+PASS initial fresh status
+PASS initial data
+PASS initial lastSuccessAt
+PASS initial error cleared
+PASS initial cache lastGood
+PASS initial cache mono
+PASS initial cache timestamp
+PASS within TTL no fetch
+PASS within TTL fresh
+PASS within TTL data
+PASS within TTL no error
+PASS expired failure fetch count
+PASS expired failure stale
+PASS expired failure data preserved
+PASS expired failure state timestamp preserved
+PASS expired failure state error
+PASS expired failure cache lastGood preserved
+PASS expired failure cache lastSuccessAt preserved
+PASS expired failure cache mono preserved
+PASS expired failure cache error recorded
+PASS retry after failure fetch count
+PASS retry after failure fresh
+PASS retry after failure data
+PASS retry after failure timestamp
+PASS retry after failure error cleared
+PASS retry after failure cache mono
+PASS forced failure fetch count
+PASS forced failure stale
+PASS forced failure data preserved
+PASS forced failure state timestamp preserved
+PASS forced failure state error
+PASS forced failure cache lastGood preserved
+PASS forced failure cache lastSuccessAt preserved
+PASS forced failure cache mono preserved
+PASS forced failure cache error
+PASS empty failure fetch count
+PASS empty failure unavailable
+PASS empty failure no data
+PASS empty failure no timestamp
+PASS empty failure error
+PASS empty failure cache no good
+PASS empty failure cache no timestamp
+PASS empty failure cache no mono
+PASS empty failure cache error
+PASS recovery fetch count
+PASS recovery fresh
+PASS recovery data
+PASS recovery timestamp
+PASS recovery no error
+PASS recovery cache mono
+PASS clock rollback fetch count
+PASS clock rollback refreshed
+ALL TESTS PASSED

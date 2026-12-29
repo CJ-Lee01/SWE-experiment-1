@@ -1,0 +1,17 @@
+arm,trial,call,seconds,total_tokens_incl_cache,usd,model,status,notes
+A,A1,single,76.1,759884,0.032525,deepseek/deepseek-flash,ok,
+A,A2,single,137.8,1390048,0.050324,deepseek/deepseek-flash,ok,
+B,B1,single,115.3,1147020,0.039512,deepseek/deepseek-flash,ok,
+B,B2,single,101.2,771502,0.034175,deepseek/deepseek-flash,ok,
+C,C1,single,138.7,995226,0.042850,deepseek/deepseek-flash,ok,
+C,C2,single,118.7,1612832,0.050854,deepseek/deepseek-flash,ok,
+D,D1,draft,25.3,65611,0.009934,deepseek/deepseek-flash,ok,D1/Draft.md produced
+D,D1,review,60,33366,0.002316,deepseek/deepseek-flash,timeout_killed,no Review.md; 60s timeout; cause unconfirmed
+D,D1,implement,106.4,586470,0.031333,deepseek/deepseek-flash,ok,implemented without Review.md
+D,D2,draft,31.4,74025,0.011281,deepseek/deepseek-flash,ok,D2/Draft.md produced
+D,D2,review,60,30412,0.001750,deepseek/deepseek-flash,timeout_killed,no Review.md; 60s timeout; cause unconfirmed
+D,D2,implement,104.5,1273498,0.044717,deepseek/deepseek-flash,ok,implemented without Review.md
+E,E1,review,48.8,148928,0.018658,deepseek/deepseek-flash,ok,E1/Review.md saved; shared D1/Draft.md
+E,E1,implement,84.8,570173,0.034686,deepseek/deepseek-flash,ok,draft cost not billed here
+E,E2,review,32.6,78024,0.012243,deepseek/deepseek-flash,ok,E2/Review.md saved; shared D2/Draft.md
+E,E2,implement,91.6,712410,0.034520,deepseek/deepseek-flash,ok,draft cost not billed here

@@ -1,0 +1,7 @@
+#[total]
+pub fn plan(title: &[u8]) -> (u8, &[u8])
+    ensures fixed_insert { result.0 ≡ 1 }
+    ensures exact_binding { result.1.now ≡ title.now }
+{
+    (1, title)
+}

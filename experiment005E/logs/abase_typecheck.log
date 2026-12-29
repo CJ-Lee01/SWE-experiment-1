@@ -1,0 +1,56 @@
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: target //slot005e:abase (3 packages loaded)
+Analyzing: target //slot005e:abase (6 packages loaded, 6 targets configured)
+Analyzing: target //slot005e:abase (6 packages loaded, 6 targets configured)
+
+Analyzing: target //slot005e:abase (54 packages loaded, 4502 targets configured)
+
+Analyzing: target //slot005e:abase (70 packages loaded, 4504 targets configured)
+
+Analyzing: target //slot005e:abase (151 packages loaded, 5862 targets configured)
+
+INFO: Analyzed target //slot005e:abase (174 packages loaded, 8153 targets configured).
+[1 / 1] no actions running
+[16 / 34] [Prepa] Running the bodies step of //slot005e:abase
+INFO: Found 1 target...
+Target //slot005e:abase up-to-date:
+  bazel-bin/library/core/core.rtb
+  bazel-bin/library/os/os.rtb
+  bazel-bin/library/access/access.rtb
+  bazel-bin/library/global/global.rtb
+  bazel-bin/library/alloc/alloc.rtb
+  bazel-bin/library/heap/heap.rtb
+  bazel-bin/library/std/std.rtb
+  bazel-bin/slot005e/abase.rtb
+  bazel-bin/library/core/core.rts
+  bazel-bin/library/os/os.rts
+  bazel-bin/library/access/access.rts
+  bazel-bin/library/global/global.rts
+  bazel-bin/library/alloc/alloc.rts
+  bazel-bin/library/heap/heap.rts
+  bazel-bin/library/std/std.rts
+  bazel-bin/slot005e/abase.rts
+  bazel-bin/library/core/core.rtg
+  bazel-bin/library/os/os.rtg
+  bazel-bin/library/access/access.rtg
+  bazel-bin/library/global/global.rtg
+  bazel-bin/library/alloc/alloc.rtg
+  bazel-bin/library/heap/heap.rtg
+  bazel-bin/library/std/std.rtg
+  bazel-bin/slot005e/abase.rtg
+  bazel-bin/library/core/core.rto
+  bazel-bin/library/os/os.rto
+  bazel-bin/library/access/access.rto
+  bazel-bin/library/global/global.rto
+  bazel-bin/library/alloc/alloc.rto
+  bazel-bin/library/heap/heap.rto
+  bazel-bin/library/std/std.rto
+  bazel-bin/slot005e/abase.rto
+  bazel-bin/slot005e/abase.rti
+  bazel-bin/slot005e/abase.rtc
+INFO: Elapsed time: 11.517s, Critical Path: 0.62s
+INFO: 5 processes: 29 action cache hit, 1 internal, 4 linux-sandbox.
+INFO: Build completed successfully, 5 total actions

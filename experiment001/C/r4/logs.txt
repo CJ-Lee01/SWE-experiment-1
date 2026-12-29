@@ -1,0 +1,5 @@
+== lake build Weather.Cache ==
+✔ [5/6] Built Weather.Cache (797ms)
+Build completed successfully (6 jobs).
+== lake env lean --run Test.lean ==
+All weather cache tests passed

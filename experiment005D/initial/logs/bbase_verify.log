@@ -1,0 +1,25 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005d:bbase (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005d:bbase (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005d:bbase (0 packages loaded, 0 targets configured).
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005d/BUILD.bazel:11:15: Checking the contracts of //slot005d:bbase failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //slot005d:bbase) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name bbase --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/slot005d/bbase.contracts --threads 12 ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: carriage return (U+000D): use LF line endings
+ --> slot005d/specs/Lib.antt:1:2
+  |
+1 |  
+  |  ^
+
+found 1 error
+[4 / 5] Checking the theorem of //slot005d:bbase.tests; 1s linux-sandbox
+[4 / 5] Checking the theorem of //slot005d:bbase.tests; 11s linux-sandbox
+INFO: Found 1 target...
+Target //slot005d:bbase failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 21.763s, Critical Path: 21.56s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

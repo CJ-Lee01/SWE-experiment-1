@@ -1,0 +1,25 @@
+**** WARNING: Use --unwinding-assertions to obtain sound verification results
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking harness
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Rewriting existing assertions as assumptions
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+
+** coverage results:
+[main.coverage.1] file ../harness.c line 11 function main condition '(signed int)requester == 7 && (signed int)owner == 7 && allowed != FALSE': SATISFIED
+[main.coverage.2] file ../harness.c line 12 function main condition 'requester != owner && requester_class == owner_class': SATISFIED
+[main.coverage.3] file ../harness.c line 13 function main condition 'requester != owner && requester_class != owner_class && !(allowed != FALSE)': SATISFIED
+[main.coverage.4] file ../harness.c line 14 function main condition '(signed int)requester == 2 && (signed int)owner == 7 && requester_class == owner_class && allowed != FALSE': SATISFIED
+
+** 4 of 4 covered (100.0%)

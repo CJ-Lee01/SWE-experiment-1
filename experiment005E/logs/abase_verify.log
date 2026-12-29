@@ -1,0 +1,49 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005e:abase (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005e:abase (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005e:abase (0 packages loaded, 0 targets configured).
+[6 / 37] checking cached actions
+[29 / 37] [Prepa] Checking the theorem of //slot005e:abase.tests
+[29 / 37] Checking the contracts of //slot005e:abase; 1s linux-sandbox ... (2 actions running)
+[33 / 37] [Prepa] Checking the theorem of //slot005e:abase
+[33 / 37] Checking the theorem of //slot005e:abase; 1s linux-sandbox
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005e/BUILD.bazel:2:15: Checking the theorem of //slot005e:abase failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //slot005e:abase) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name abase --output bazel-out/k8-fastbuild/bin/slot005e/abase.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `win` has goals that its tactic doesn't prove
+ --> slot005e/src/abase.rt:2:1
+  |
+2 | pub fn win(x: i32, y: i32) -> bool {
+  | ^
+      this-call : ThisCall
+      args : { x : ℤ; y : ℤ; }
+      ranges : { x : InRange (int_sort i32) args.x; y : InRange (int_sort i32) args.y; }
+      if-x-eq0 : { is : ¬ (args.x ≡ pos 0); }
+      if-y-eq0 : { is : ¬ (args.y ≡ pos 0); }
+      if-y-eq1 : { is : ¬ (args.y ≡ pos 1); }
+    goal overflow_div-result, line 6 : InRange (int_sort i32) (args.x /ℤ args.y)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ (Prim.Native.Nat.◌+◌ (RattleIntegers.Integer.positive_part (RattleIntegers.Integer.◌/ℤ◌ known.args.x known.args.y)) 0) (Prim.Native.Nat.◌+◌ 2147483647 (RattleIntegers.Integer.negative_part (RattleIntegers.Integer.◌/ℤ◌ known.args.x known.args.y)))`
+      -- at `RattleIntegers.Integer.positive_part (RattleIntegers.Integer.◌/ℤ◌ known.args.x known.args.y)` = `2147483648`
+      -- `RattleIntegers.Integer.negative_part (RattleIntegers.Integer.◌/ℤ◌ known.args.x known.args.y)` = `0`, `known.args.x` = `RattleIntegers.Integer.negsuc 2147483647`, `known.args.y`
+      -- = `RattleIntegers.Integer.negsuc 0`, `RattleIntegers.Integer.◌/ℤ◌ known.args.x known.args.y` = `RattleIntegers.Integer.pos 2147483648`, `RattleIntegers.Integer.negative_part known.args.x` = `2147483648`, `RattleIntegers.Integer.negative_part known.args.y` = `1`, `RattleIntegers.Integer.positive_part known.args.x` = `0`, `RattleIntegers.Integer.positive_part known.args.y` = `0`
+      -- long terms are shown computed here, as a hole's goal is
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.abase.crate.needs use win-overflow_div-result-goal
+      pub win-overflow_div-result {𝓁} : win-overflow_div-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      win-overflow_div-result known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //slot005e:abase failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 13.428s, Critical Path: 12.13s
+INFO: 4 processes: 32 action cache hit, 2 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

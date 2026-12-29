@@ -1,0 +1,19 @@
+from std.Path use refl, ◌≡◌
+from std.Nat use ℕ
+
+-- Title can be any type. Statement 1 is the single-slot INSERT.
+pub record Call (Title : Type 0) : Type 0 where
+  pub statement : ℕ
+  pub binding : Title
+
+abbrev pub plan : {T : Type 0} → T → Call T
+plan x = record { statement = 1; binding = x }
+
+pub independent : {T : Type 0} → (x y : T) → (plan x).statement ≡ (plan y).statement
+independent x y = refl
+
+pub fixed_insert : {T : Type 0} → (x : T) → (plan x).statement ≡ 1
+fixed_insert x = refl
+
+pub exact_binding : {T : Type 0} → (x : T) → (plan x).binding ≡ x
+exact_binding x = refl

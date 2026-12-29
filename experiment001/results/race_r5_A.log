@@ -1,0 +1,8 @@
+RACE release=5
+PASS R5_overlapping_fetches_allowed_count_2
+PASS R5_inner_newer_call_returns_fresh_new
+PASS R5_older_success_does_not_overwrite_newer_cache
+PASS R5_subsequent_read_reuses_new_no_fetch
+PASS R5_older_failure_overlapping_fetches_count_2
+PASS R5_older_failure_does_not_overwrite_newer_cache
+SUMMARY release=5 pass=6 fail=0

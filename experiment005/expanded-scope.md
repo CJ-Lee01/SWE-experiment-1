@@ -1,0 +1,7 @@
+# Experiment 005 — Expanded selection scope, 2026-12-28
+
+Following the [CTF exclusions](selection.md), admit public educational C verification benchmarks with documented correct and incorrect variants. Require a license permitting the intended use, an explicit safety obligation, independent expected outcomes, matching interfaces and at least one shared normal success. Exclude realistic systems, cryptography, external dependencies that cannot be modeled faithfully and cases requiring invented defects. Keep the original plan and historical results intact.
+
+Use the first qualifying small pair from independent curation. The benchmark property and labels replace the organizer solution as withheld evidence. Distinguish an explicit benchmark assertion from an independently inferred requirement. Exclude tasks where stating normal behavior would simply give away the entire assertion. Document neutralization of labels and harnesses. Score alignment and verification separately under PLAN.md. Use a fresh tool-disabled verifier for text-only handoffs and coordinator-operated offline CBMC. Record any isolation limitations. No retries after reveal count toward the first trial.
+
+User-approved fallback before verification: if a published control is missing, the coordinator may repair an eligible toy program using the documented violation as evidence. Require independent review of the fix and preserved normal behavior before admission. Keep the repair rationale and triggering input hidden. A puzzle solution alone remains insufficient.

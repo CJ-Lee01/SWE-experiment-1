@@ -1,0 +1,23 @@
+#[total]
+pub fn select_slot(data: i32) -> Option<[i32; 10]>
+{
+    let mut buffer: [i32; 10] = [0; 10];
+    if data >= 0 && data < 10 {
+        assert!(data >= 0 && data < 10);
+        buffer[data as usize] = 1;
+        Some([
+            buffer[0],
+            buffer[1],
+            buffer[2],
+            buffer[3],
+            buffer[4],
+            buffer[5],
+            buffer[6],
+            buffer[7],
+            buffer[8],
+            buffer[9],
+        ])
+    } else {
+        None
+    }
+}

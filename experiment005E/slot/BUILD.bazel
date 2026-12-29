@@ -1,0 +1,37 @@
+load("//bazel:rules.bzl", "rattle_library")
+rattle_library(
+    name = "abase",
+    root = "src/abase.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+
+rattle_library(
+    name = "bbase",
+    root = "src/bbase.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+
+rattle_library(
+    name = "apolicy",
+    root = "src/apolicy.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+
+rattle_library(
+    name = "bpolicy",
+    root = "src/bpolicy.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+

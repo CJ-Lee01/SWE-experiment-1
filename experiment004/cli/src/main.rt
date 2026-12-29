@@ -1,0 +1,83 @@
+#![dialect(Rust)]
+use std::ptr::{null, null_mut};
+
+type Handle = *mut u8;
+unsafe extern "C" {
+    fn sqlite3_open(path: *const u8, db: *mut Handle) -> i32;
+    fn sqlite3_close(db: Handle) -> i32;
+    fn sqlite3_prepare_v2(db: Handle, sql: *const u8, n: i32,
+                          stmt: *mut Handle, tail: *mut *const u8) -> i32;
+    fn sqlite3_bind_text(stmt: Handle, slot: i32, data: *const u8, n: i32,
+                         destructor: Option<extern "C" fn(Handle)>) -> i32;
+    fn sqlite3_step(stmt: Handle) -> i32;
+    fn sqlite3_finalize(stmt: Handle) -> i32;
+    fn sqlite3_column_text(stmt: Handle, col: i32) -> *const u8;
+    fn sqlite3_column_bytes(stmt: Handle, col: i32) -> i32;
+}
+
+const INIT: &[u8] = b"CREATE TABLE IF NOT EXISTS todos (id INTEGER PRIMARY KEY, title TEXT NOT NULL)";
+const INSERT: &[u8] = b"INSERT INTO todos (title) VALUES (?)";
+const LIST: &[u8] = b"SELECT title FROM todos ORDER BY id";
+
+fn execute(db: Handle, sql: &'static [u8], value: Option<&'static [u8]>) -> bool {
+    let mut stmt: Handle = null_mut();
+    unsafe {
+        if sqlite3_prepare_v2(db, sql.as_ptr(), sql.len() as i32, &mut stmt, null_mut()) != 0 {
+            return false;
+        }
+        // None is SQLITE_STATIC. argv bytes live beyond finalize.
+        let mut ok = true;
+        if let Some(bytes) = value {
+            ok = sqlite3_bind_text(stmt, 1, bytes.as_ptr(), bytes.len() as i32, None) == 0;
+        }
+        while ok {
+            let status = sqlite3_step(stmt);
+            if status == 101 { break; } // SQLITE_DONE
+            if status != 100 { ok = false; break; } // SQLITE_ROW
+            let data = sqlite3_column_text(stmt, 0);
+            if data == null() { ok = false; break; }
+            let size = sqlite3_column_bytes(stmt, 0);
+            // Consume SQLite's borrowed column before stepping again.
+            let bytes = std::slice::from_raw_parts(data, size as usize);
+            match std::str::from_utf8(bytes) {
+                Ok(text) => println!("{}", text),
+                Err(_) => { ok = false; break; }
+            }
+        }
+        sqlite3_finalize(stmt) == 0 && ok
+    }
+}
+
+fn main() -> u8 {
+    let mut args = std::env::args();
+    let _program = args.next_bytes();
+    let cmd = args.next_bytes();
+    let title = args.next_bytes();
+    let listing = cmd == Some(b"list".as_slice()) && title.is_none();
+    let adding = cmd == Some(b"add".as_slice()) && args.next_bytes().is_none()
+        && match title {
+            Some(t) => match std::str::from_utf8(t) {
+                Ok(s) => !s.trim().is_empty() && t.len() <= 2147483647,
+                Err(_) => false,
+            },
+            None => false,
+        };
+    if !listing && !adding {
+        eprintln!("Usage: todos add \"Buy milk\" | todos list");
+        return 2;
+    }
+    let mut db: Handle = null_mut();
+    let mut ok = unsafe { sqlite3_open(b"todos.db\0".as_ptr(), &mut db) } == 0;
+    if ok { ok = execute(db, INIT, None); }
+    if ok {
+        if let Some(bytes) = title {
+            let (id, binding) = todo::plan(bytes);
+            ok = id == 1 && execute(db, INSERT, Some(binding));
+        } else {
+            ok = execute(db, LIST, None);
+        }
+    }
+    if db != null_mut() { ok = unsafe { sqlite3_close(db) } == 0 && ok; }
+    if !ok { eprintln!("SQLite operation failed"); return 1; }
+    0
+}

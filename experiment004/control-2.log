@@ -1,0 +1,39 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //negativepDV2yy:todo (1 packages loaded, 0 targets configured)
+Analyzing: target //negativepDV2yy:todo (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //negativepDV2yy:todo (3 packages loaded, 163 targets configured).
+[18 / 21] Checking the contracts of //negativepDV2yy:todo; 1s linux-sandbox
+[19 / 21] Checking the theorem of //negativepDV2yy:todo; 0s linux-sandbox
+ERROR: /home/chunj/rattle-todo-004/rattle/negativepDV2yy/BUILD.bazel:2:15: Checking the theorem of //negativepDV2yy:todo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //negativepDV2yy:todo) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name todo --output bazel-out/k8-fastbuild/bin/negativepDV2yy/todo.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 94 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `plan` has goals that its tactic doesn't prove
+ --> negativepDV2yy/src/lib.rt:2:1
+  |
+2 | pub fn plan(title: &[u8]) -> (u8, &[u8])
+  | ^
+      this-call : ThisCall
+      args : { title : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { title-length : (2 * (length args.title.now)) < (address_space target); title-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.title.now; }
+    goal returns-clause-fixed_insert, line 6 : ⟦result.0 ≡ 1⟧ where result = (2, args.title)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.todo.crate.needs use plan-returns-clause-fixed_insert-goal
+      pub plan-returns-clause-fixed_insert {𝓁} : plan-returns-clause-fixed_insert-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      plan-returns-clause-fixed_insert known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //negativepDV2yy:todo failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.605s, Critical Path: 4.16s
+INFO: 8 processes: 12 action cache hit, 2 internal, 6 linux-sandbox.
+ERROR: Build did NOT complete successfully

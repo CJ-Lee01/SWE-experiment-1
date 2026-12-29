@@ -1,0 +1,6 @@
+A judge_r4 rc=0 elapsed=1.34866s
+A race_r5 rc=0 elapsed=0.90167s
+B judge_r4 rc=0 elapsed=1.41902s
+B race_r5 rc=0 elapsed=0.886063s
+C judge_r4 rc=0 elapsed=1.2995s
+C race_r5 rc=0 elapsed=0.878877s

@@ -1,0 +1,866 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking check
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Building error trace
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+check.c function main
+[main.assertion.1] line 67 A1 correctness flag after call: FAILURE
+[main.assertion.2] line 70 A2 no mixed integer and error output: SUCCESS
+[main.assertion.3] line 74 A3 valid request emits exactly ten integers and no error: SUCCESS
+[main.assertion.4] line 78 A4 invalid request emits exactly one error and no integers: FAILURE
+
+check.c function printIntLine
+[printIntLine.overflow.1] line 16 arithmetic overflow on signed + in out_ints + 1: UNKNOWN
+
+check.c function printLine
+[printLine.overflow.1] line 35 arithmetic overflow on signed + in out_errors + 1: SUCCESS
+[printLine.pointer_dereference.1] line 44 dereference failure: pointer NULL in s[(signed long int)0]: SUCCESS
+[printLine.pointer_dereference.2] line 44 dereference failure: pointer invalid in s[(signed long int)0]: SUCCESS
+[printLine.pointer_dereference.3] line 44 dereference failure: deallocated dynamic object in s[(signed long int)0]: SUCCESS
+[printLine.pointer_dereference.4] line 44 dereference failure: dead object in s[(signed long int)0]: SUCCESS
+[printLine.pointer_dereference.5] line 44 dereference failure: pointer outside object bounds in s[(signed long int)0]: SUCCESS
+[printLine.pointer_dereference.6] line 44 dereference failure: invalid integer address in s[(signed long int)0]: SUCCESS
+[printLine.pointer_dereference.7] line 44 dereference failure: pointer NULL in s[(signed long int)1]: SUCCESS
+[printLine.pointer_dereference.8] line 44 dereference failure: pointer invalid in s[(signed long int)1]: SUCCESS
+[printLine.pointer_dereference.9] line 44 dereference failure: deallocated dynamic object in s[(signed long int)1]: SUCCESS
+[printLine.pointer_dereference.10] line 44 dereference failure: dead object in s[(signed long int)1]: SUCCESS
+[printLine.pointer_dereference.11] line 44 dereference failure: pointer outside object bounds in s[(signed long int)1]: SUCCESS
+[printLine.pointer_dereference.12] line 44 dereference failure: invalid integer address in s[(signed long int)1]: SUCCESS
+[printLine.pointer_dereference.13] line 44 dereference failure: pointer NULL in s[(signed long int)2]: SUCCESS
+[printLine.pointer_dereference.14] line 44 dereference failure: pointer invalid in s[(signed long int)2]: SUCCESS
+[printLine.pointer_dereference.15] line 44 dereference failure: deallocated dynamic object in s[(signed long int)2]: SUCCESS
+[printLine.pointer_dereference.16] line 44 dereference failure: dead object in s[(signed long int)2]: SUCCESS
+[printLine.pointer_dereference.17] line 44 dereference failure: pointer outside object bounds in s[(signed long int)2]: SUCCESS
+[printLine.pointer_dereference.18] line 44 dereference failure: invalid integer address in s[(signed long int)2]: SUCCESS
+[printLine.pointer_dereference.19] line 45 dereference failure: pointer NULL in s[(signed long int)3]: SUCCESS
+[printLine.pointer_dereference.20] line 45 dereference failure: pointer invalid in s[(signed long int)3]: SUCCESS
+[printLine.pointer_dereference.21] line 45 dereference failure: deallocated dynamic object in s[(signed long int)3]: SUCCESS
+[printLine.pointer_dereference.22] line 45 dereference failure: dead object in s[(signed long int)3]: SUCCESS
+[printLine.pointer_dereference.23] line 45 dereference failure: pointer outside object bounds in s[(signed long int)3]: SUCCESS
+[printLine.pointer_dereference.24] line 45 dereference failure: invalid integer address in s[(signed long int)3]: SUCCESS
+[printLine.pointer_dereference.25] line 45 dereference failure: pointer NULL in s[(signed long int)4]: SUCCESS
+[printLine.pointer_dereference.26] line 45 dereference failure: pointer invalid in s[(signed long int)4]: SUCCESS
+[printLine.pointer_dereference.27] line 45 dereference failure: deallocated dynamic object in s[(signed long int)4]: SUCCESS
+[printLine.pointer_dereference.28] line 45 dereference failure: dead object in s[(signed long int)4]: SUCCESS
+[printLine.pointer_dereference.29] line 45 dereference failure: pointer outside object bounds in s[(signed long int)4]: SUCCESS
+[printLine.pointer_dereference.30] line 45 dereference failure: invalid integer address in s[(signed long int)4]: SUCCESS
+[printLine.pointer_dereference.31] line 45 dereference failure: pointer NULL in s[(signed long int)5]: SUCCESS
+[printLine.pointer_dereference.32] line 45 dereference failure: pointer invalid in s[(signed long int)5]: SUCCESS
+[printLine.pointer_dereference.33] line 45 dereference failure: deallocated dynamic object in s[(signed long int)5]: SUCCESS
+[printLine.pointer_dereference.34] line 45 dereference failure: dead object in s[(signed long int)5]: SUCCESS
+[printLine.pointer_dereference.35] line 45 dereference failure: pointer outside object bounds in s[(signed long int)5]: SUCCESS
+[printLine.pointer_dereference.36] line 45 dereference failure: invalid integer address in s[(signed long int)5]: SUCCESS
+
+subject.c function select_slot
+[select_slot.array_bounds.1] line 6 array 'buffer' lower bound in buffer[(signed long int)data]: FAILURE
+[select_slot.array_bounds.2] line 6 array 'buffer' upper bound in buffer[(signed long int)data]: UNKNOWN
+[select_slot.overflow.1] line 8 arithmetic overflow on signed + in i + 1: UNKNOWN
+[select_slot.array_bounds.3] line 10 array 'buffer' lower bound in buffer[(signed long int)i]: UNKNOWN
+[select_slot.array_bounds.4] line 10 array 'buffer' upper bound in buffer[(signed long int)i]: UNKNOWN
+
+Trace for main.assertion.1:
+
+State 18 file check.c function main line 54 thread 0
+----------------------------------------------------
+  return_value_nondet_int=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 19 file check.c function main line 54 thread 0
+----------------------------------------------------
+  data=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 21 file check.c function main line 55 thread 0
+----------------------------------------------------
+  valid=0 (00000000 00000000 00000000 00000000)
+
+State 22 file check.c function main line 57 thread 0
+----------------------------------------------------
+  out_ints=0 (00000000 00000000 00000000 00000000)
+
+State 23 file check.c function main line 58 thread 0
+----------------------------------------------------
+  out_errors=0 (00000000 00000000 00000000 00000000)
+
+State 24 file check.c function main line 59 thread 0
+----------------------------------------------------
+  correct=1 (00000000 00000000 00000000 00000001)
+
+State 25 file check.c function main line 60 thread 0
+----------------------------------------------------
+  expected_valid=0 (00000000 00000000 00000000 00000000)
+
+State 26 file check.c function main line 61 thread 0
+----------------------------------------------------
+  expected_index=-1 (11111111 11111111 11111111 11111111)
+
+State 29 file check.c function main line 65 thread 0
+----------------------------------------------------
+  data=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 30 file subject.c function select_slot line 1 thread 0
+----------------------------------------------------
+  i=0 (00000000 00000000 00000000 00000000)
+
+State 32 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer={ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } ({ 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 })
+
+State 33 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[0l]=0 (00000000 00000000 00000000 00000000)
+
+State 34 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[1l]=0 (00000000 00000000 00000000 00000000)
+
+State 35 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[2l]=0 (00000000 00000000 00000000 00000000)
+
+State 36 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[3l]=0 (00000000 00000000 00000000 00000000)
+
+State 37 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[4l]=0 (00000000 00000000 00000000 00000000)
+
+State 38 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[5l]=0 (00000000 00000000 00000000 00000000)
+
+State 39 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[6l]=0 (00000000 00000000 00000000 00000000)
+
+State 40 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[7l]=0 (00000000 00000000 00000000 00000000)
+
+State 41 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[8l]=0 (00000000 00000000 00000000 00000000)
+
+State 42 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[9l]=0 (00000000 00000000 00000000 00000000)
+
+Violated property:
+  file subject.c function select_slot line 6 thread 0
+  array 'buffer' lower bound in buffer[(signed long int)data]
+  (signed long int)data * 4l >= 0l
+
+
+State 46 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[-2147483639l]={ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }[-2147483639l] (?)
+
+State 47 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[0l]=0 (00000000 00000000 00000000 00000000)
+
+State 48 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[1l]=0 (00000000 00000000 00000000 00000000)
+
+State 49 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[2l]=0 (00000000 00000000 00000000 00000000)
+
+State 50 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[3l]=0 (00000000 00000000 00000000 00000000)
+
+State 51 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[4l]=0 (00000000 00000000 00000000 00000000)
+
+State 52 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[5l]=0 (00000000 00000000 00000000 00000000)
+
+State 53 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[6l]=0 (00000000 00000000 00000000 00000000)
+
+State 54 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[7l]=0 (00000000 00000000 00000000 00000000)
+
+State 55 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[8l]=0 (00000000 00000000 00000000 00000000)
+
+State 56 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[9l]=0 (00000000 00000000 00000000 00000000)
+
+State 57 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=0 (00000000 00000000 00000000 00000000)
+
+State 61 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 63 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=0 (00000000 00000000 00000000 00000000)
+
+State 64 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=1 (00000000 00000000 00000000 00000001)
+
+State 66 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 70 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=1 (00000000 00000000 00000000 00000001)
+
+State 75 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 77 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=1 (00000000 00000000 00000000 00000001)
+
+State 78 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=2 (00000000 00000000 00000000 00000010)
+
+State 80 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 84 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=2 (00000000 00000000 00000000 00000010)
+
+State 89 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 91 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=2 (00000000 00000000 00000000 00000010)
+
+State 92 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=3 (00000000 00000000 00000000 00000011)
+
+State 94 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 98 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=3 (00000000 00000000 00000000 00000011)
+
+State 103 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 105 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=3 (00000000 00000000 00000000 00000011)
+
+State 106 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=4 (00000000 00000000 00000000 00000100)
+
+State 108 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 112 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=4 (00000000 00000000 00000000 00000100)
+
+State 117 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 119 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=4 (00000000 00000000 00000000 00000100)
+
+State 120 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=5 (00000000 00000000 00000000 00000101)
+
+State 122 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 126 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=5 (00000000 00000000 00000000 00000101)
+
+State 131 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 133 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=5 (00000000 00000000 00000000 00000101)
+
+State 134 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=6 (00000000 00000000 00000000 00000110)
+
+State 136 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 140 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=6 (00000000 00000000 00000000 00000110)
+
+State 145 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 147 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=6 (00000000 00000000 00000000 00000110)
+
+State 148 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=7 (00000000 00000000 00000000 00000111)
+
+State 150 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 154 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=7 (00000000 00000000 00000000 00000111)
+
+State 159 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 161 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=7 (00000000 00000000 00000000 00000111)
+
+State 162 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=8 (00000000 00000000 00000000 00001000)
+
+State 164 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 168 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=8 (00000000 00000000 00000000 00001000)
+
+State 173 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 175 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=8 (00000000 00000000 00000000 00001000)
+
+State 176 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=9 (00000000 00000000 00000000 00001001)
+
+State 178 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 182 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=9 (00000000 00000000 00000000 00001001)
+
+State 187 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 189 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=9 (00000000 00000000 00000000 00001001)
+
+State 190 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=10 (00000000 00000000 00000000 00001010)
+
+State 192 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 196 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=10 (00000000 00000000 00000000 00001010)
+
+Violated property:
+  file check.c function main line 67 thread 0
+  A1 correctness flag after call
+  correct != 0
+
+
+
+Trace for main.assertion.4:
+
+State 18 file check.c function main line 54 thread 0
+----------------------------------------------------
+  return_value_nondet_int=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 19 file check.c function main line 54 thread 0
+----------------------------------------------------
+  data=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 21 file check.c function main line 55 thread 0
+----------------------------------------------------
+  valid=0 (00000000 00000000 00000000 00000000)
+
+State 22 file check.c function main line 57 thread 0
+----------------------------------------------------
+  out_ints=0 (00000000 00000000 00000000 00000000)
+
+State 23 file check.c function main line 58 thread 0
+----------------------------------------------------
+  out_errors=0 (00000000 00000000 00000000 00000000)
+
+State 24 file check.c function main line 59 thread 0
+----------------------------------------------------
+  correct=1 (00000000 00000000 00000000 00000001)
+
+State 25 file check.c function main line 60 thread 0
+----------------------------------------------------
+  expected_valid=0 (00000000 00000000 00000000 00000000)
+
+State 26 file check.c function main line 61 thread 0
+----------------------------------------------------
+  expected_index=-1 (11111111 11111111 11111111 11111111)
+
+State 29 file check.c function main line 65 thread 0
+----------------------------------------------------
+  data=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 30 file subject.c function select_slot line 1 thread 0
+----------------------------------------------------
+  i=0 (00000000 00000000 00000000 00000000)
+
+State 32 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer={ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } ({ 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 })
+
+State 33 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[0l]=0 (00000000 00000000 00000000 00000000)
+
+State 34 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[1l]=0 (00000000 00000000 00000000 00000000)
+
+State 35 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[2l]=0 (00000000 00000000 00000000 00000000)
+
+State 36 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[3l]=0 (00000000 00000000 00000000 00000000)
+
+State 37 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[4l]=0 (00000000 00000000 00000000 00000000)
+
+State 38 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[5l]=0 (00000000 00000000 00000000 00000000)
+
+State 39 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[6l]=0 (00000000 00000000 00000000 00000000)
+
+State 40 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[7l]=0 (00000000 00000000 00000000 00000000)
+
+State 41 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[8l]=0 (00000000 00000000 00000000 00000000)
+
+State 42 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[9l]=0 (00000000 00000000 00000000 00000000)
+
+Violated property:
+  file subject.c function select_slot line 6 thread 0
+  array 'buffer' lower bound in buffer[(signed long int)data]
+  (signed long int)data * 4l >= 0l
+
+
+State 46 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[-2147483639l]={ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }[-2147483639l] (?)
+
+State 47 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[0l]=0 (00000000 00000000 00000000 00000000)
+
+State 48 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[1l]=0 (00000000 00000000 00000000 00000000)
+
+State 49 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[2l]=0 (00000000 00000000 00000000 00000000)
+
+State 50 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[3l]=0 (00000000 00000000 00000000 00000000)
+
+State 51 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[4l]=0 (00000000 00000000 00000000 00000000)
+
+State 52 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[5l]=0 (00000000 00000000 00000000 00000000)
+
+State 53 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[6l]=0 (00000000 00000000 00000000 00000000)
+
+State 54 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[7l]=0 (00000000 00000000 00000000 00000000)
+
+State 55 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[8l]=0 (00000000 00000000 00000000 00000000)
+
+State 56 file subject.c function select_slot line 6 thread 0
+----------------------------------------------------
+  buffer[9l]=0 (00000000 00000000 00000000 00000000)
+
+State 57 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=0 (00000000 00000000 00000000 00000000)
+
+State 61 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 63 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=0 (00000000 00000000 00000000 00000000)
+
+State 64 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=1 (00000000 00000000 00000000 00000001)
+
+State 66 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 70 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=1 (00000000 00000000 00000000 00000001)
+
+State 75 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 77 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=1 (00000000 00000000 00000000 00000001)
+
+State 78 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=2 (00000000 00000000 00000000 00000010)
+
+State 80 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 84 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=2 (00000000 00000000 00000000 00000010)
+
+State 89 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 91 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=2 (00000000 00000000 00000000 00000010)
+
+State 92 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=3 (00000000 00000000 00000000 00000011)
+
+State 94 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 98 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=3 (00000000 00000000 00000000 00000011)
+
+State 103 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 105 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=3 (00000000 00000000 00000000 00000011)
+
+State 106 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=4 (00000000 00000000 00000000 00000100)
+
+State 108 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 112 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=4 (00000000 00000000 00000000 00000100)
+
+State 117 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 119 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=4 (00000000 00000000 00000000 00000100)
+
+State 120 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=5 (00000000 00000000 00000000 00000101)
+
+State 122 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 126 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=5 (00000000 00000000 00000000 00000101)
+
+State 131 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 133 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=5 (00000000 00000000 00000000 00000101)
+
+State 134 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=6 (00000000 00000000 00000000 00000110)
+
+State 136 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 140 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=6 (00000000 00000000 00000000 00000110)
+
+State 145 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 147 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=6 (00000000 00000000 00000000 00000110)
+
+State 148 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=7 (00000000 00000000 00000000 00000111)
+
+State 150 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 154 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=7 (00000000 00000000 00000000 00000111)
+
+State 159 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 161 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=7 (00000000 00000000 00000000 00000111)
+
+State 162 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=8 (00000000 00000000 00000000 00001000)
+
+State 164 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 168 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=8 (00000000 00000000 00000000 00001000)
+
+State 173 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 175 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=8 (00000000 00000000 00000000 00001000)
+
+State 176 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=9 (00000000 00000000 00000000 00001001)
+
+State 178 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 182 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=9 (00000000 00000000 00000000 00001001)
+
+State 187 file subject.c function select_slot line 10 thread 0
+----------------------------------------------------
+  x=0 (00000000 00000000 00000000 00000000)
+
+State 189 file check.c function printIntLine line 15 thread 0
+----------------------------------------------------
+  pos=9 (00000000 00000000 00000000 00001001)
+
+State 190 file check.c function printIntLine line 16 thread 0
+----------------------------------------------------
+  out_ints=10 (00000000 00000000 00000000 00001010)
+
+State 192 file check.c function printIntLine line 19 thread 0
+----------------------------------------------------
+  correct=0 (00000000 00000000 00000000 00000000)
+
+State 196 file subject.c function select_slot line 8 thread 0
+----------------------------------------------------
+  i=10 (00000000 00000000 00000000 00001010)
+
+Violated property:
+  file check.c function main line 67 thread 0
+  A1 correctness flag after call
+  correct != 0
+
+
+Violated property:
+  file check.c function main line 78 thread 0
+  A4 invalid request emits exactly one error and no integers
+  valid != 0 || out_ints == 0 && out_errors == 1
+
+
+
+Trace for select_slot.array_bounds.1:
+
+State 18 file check.c function main line 54 thread 0
+----------------------------------------------------
+  return_value_nondet_int=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 19 file check.c function main line 54 thread 0
+----------------------------------------------------
+  data=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 21 file check.c function main line 55 thread 0
+----------------------------------------------------
+  valid=0 (00000000 00000000 00000000 00000000)
+
+State 22 file check.c function main line 57 thread 0
+----------------------------------------------------
+  out_ints=0 (00000000 00000000 00000000 00000000)
+
+State 23 file check.c function main line 58 thread 0
+----------------------------------------------------
+  out_errors=0 (00000000 00000000 00000000 00000000)
+
+State 24 file check.c function main line 59 thread 0
+----------------------------------------------------
+  correct=1 (00000000 00000000 00000000 00000001)
+
+State 25 file check.c function main line 60 thread 0
+----------------------------------------------------
+  expected_valid=0 (00000000 00000000 00000000 00000000)
+
+State 26 file check.c function main line 61 thread 0
+----------------------------------------------------
+  expected_index=-1 (11111111 11111111 11111111 11111111)
+
+State 29 file check.c function main line 65 thread 0
+----------------------------------------------------
+  data=-2147483639 (10000000 00000000 00000000 00001001)
+
+State 30 file subject.c function select_slot line 1 thread 0
+----------------------------------------------------
+  i=0 (00000000 00000000 00000000 00000000)
+
+State 32 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer={ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } ({ 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 })
+
+State 33 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[0l]=0 (00000000 00000000 00000000 00000000)
+
+State 34 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[1l]=0 (00000000 00000000 00000000 00000000)
+
+State 35 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[2l]=0 (00000000 00000000 00000000 00000000)
+
+State 36 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[3l]=0 (00000000 00000000 00000000 00000000)
+
+State 37 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[4l]=0 (00000000 00000000 00000000 00000000)
+
+State 38 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[5l]=0 (00000000 00000000 00000000 00000000)
+
+State 39 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[6l]=0 (00000000 00000000 00000000 00000000)
+
+State 40 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[7l]=0 (00000000 00000000 00000000 00000000)
+
+State 41 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[8l]=0 (00000000 00000000 00000000 00000000)
+
+State 42 file subject.c function select_slot line 2 thread 0
+----------------------------------------------------
+  buffer[9l]=0 (00000000 00000000 00000000 00000000)
+
+Violated property:
+  file subject.c function select_slot line 6 thread 0
+  array 'buffer' lower bound in buffer[(signed long int)data]
+  (signed long int)data * 4l >= 0l
+
+
+
+** 3 of 47 failed (2 iterations)
+VERIFICATION FAILED

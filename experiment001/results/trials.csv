@@ -1,0 +1,19 @@
+arm,release,pi_seconds,total_tokens,usd,independent_checks,race_checks,notes
+A,R1,38.6,192486,0.012666,11/11,,A anticipated retry (R2 behavior implemented at R1)
+A,R2,23.4,141274,0.007176,17/17,,
+A,R3,57.3,386157,0.020813,31/31,,
+A,R4,42.1,230602,0.015003,37/37,,
+A,R5,63.9,297265,0.015697,37/37,6/6,R5 regression 37/37 plus Race 6/6
+A,TOTAL,225.3,1247784,0.071355,133/133,6/6,Sum R1-R5; setup judge report excluded
+B,R1,49.7,227210,0.015813,11/11,,B anticipated retry (R2 behavior implemented at R1)
+B,R2,26.7,152247,0.008655,17/17,,
+B,R3,49.4,275701,0.018751,31/31,,
+B,R4,34.9,176716,0.013482,37/37,,
+B,R5,96.4,818524,0.033413,37/37,6/6,R5 regression 37/37 plus Race 6/6
+B,TOTAL,257.1,1650398,0.090114,133/133,6/6,Sum R1-R5; setup judge report excluded
+C,R1,47.9,253870,0.016014,11/11,,
+C,R2,30.7,188849,0.011496,17/17,,
+C,R3,115.3,642536,0.043403,31/31,,
+C,R4,75.3,675809,0.027806,37/37,,
+C,R5,106.5,1098718,0.040283,37/37,3/6,R5 regression 37/37 plus Race 3/6 due equal-ms tie
+C,TOTAL,375.7,2859782,0.139002,133/133,3/6,Sum R1-R5; setup judge report excluded

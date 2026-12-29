@@ -1,0 +1,12 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("//bazel:rules.bzl", "rattle_binary")
+
+cc_library(name = "sqlite", srcs = ["adapter.c"], linkopts = ["-l:libsqlite3.so.0"])
+
+rattle_binary(
+    name = "secure",
+    deps = ["//todo:todo", "//library/std"],
+    cc_deps = [":sqlite"],
+    axioms = ["secure::todo_init", "secure::todo_add", "secure::todo_list"],
+    foreign_stack = 1048576,
+)

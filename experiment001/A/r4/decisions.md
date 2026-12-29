@@ -1,0 +1,5 @@
+# Decisions (sequential roles)
+- Analyze: Release 3 exposes stale values whenever `lastGood` and `lastError` exist, indefinitely if backoff refreshes keep failing. Release 4 requires hiding stale data once its success timestamp is at least 60000ms old, inclusive, while keeping the cache for recovery. Fresh values within TTL remain fresh per prior TTL requirement.
+- Develop: Added `FeedCache.maxStaleAgeMs := 60000`, `FeedCache.staleSuppressed` (requires a prior good value, an error, and success timestamp; clock regression guarded by `nowMs >= successMs`), and `FeedCache.toStateAt`. `resolveFeed` now returns `entry.toStateAt nowMs`; `resolveFeed` signature and `toState` unchanged. Suppressed state is `unavailable`, `data := none`, preserving `lastSuccessAt` and `error`.
+- QA: Added release 4 tests for stale at age 59999, suppression at exact 60000 during active backoff with no fetch, continued suppression at 60001, cache retention, recovery at next backoff deadline, and fresh-within-TTL preservation. Existing release 1-3 tests unchanged.
+- Review: Checked signature, Domain.lean hash unchanged, tests import Weather.Cache, only executable tests, all checks pass.

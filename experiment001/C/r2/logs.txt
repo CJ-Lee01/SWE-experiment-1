@@ -1,0 +1,8 @@
+$ lake build Weather.Cache
+Build completed successfully (6 jobs).
+
+$ lake env lean --run Test.lean
+All weather cache tests passed
+
+$ grep -nE "\\b(sorry|axiom|unsafe)\\b" Weather/Cache.lean Test.lean
+(no matches)

@@ -1,0 +1,8 @@
+#[total]
+pub fn decide(requester: u8, owner: u8, requester_class: u8, owner_class: u8) -> bool {
+    let allowed = requester_class == owner_class;
+    if requester != owner || requester_class == owner_class {
+
+    }
+    allowed
+}

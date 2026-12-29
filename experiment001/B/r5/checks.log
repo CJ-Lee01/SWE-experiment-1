@@ -1,0 +1,6 @@
+$ lake build Weather.Cache
+Build completed successfully (6 jobs).
+exit=0
+$ lake env lean --run Test.lean
+All Weather.Cache release-5 tests passed (12 groups).
+exit=0

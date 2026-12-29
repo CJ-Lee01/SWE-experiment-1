@@ -1,0 +1,314 @@
+import Weather.Domain
+
+namespace Weather
+
+/-- Cached state for one feed. `lastSuccessMonoMs` records when the last
+successful fetch happened; failed refreshes leave it unchanged and track
+consecutive failures for exponential backoff. -/
+structure FeedCache (α : Type) where
+  lastGood : Option α := none
+  lastSuccessAt : Option String := none
+  lastSuccessMonoMs : Option Nat := none
+  lastError : Option String := none
+  failureCount : Nat := 0
+  lastFailureMonoMs : Option Nat := none
+  deriving Repr
+
+/-- Exponential backoff in milliseconds from a failed attempt: 1000 ms for
+failure counts 0 or 1, then doubling (2000, 4000) capped at 8000 ms. -/
+def backoffMs (failures : Nat) : Nat :=
+  match failures with
+  | 0 => 1000
+  | n + 1 => min 8000 (1000 * 2 ^ n)
+
+namespace FeedCache
+
+/-- True when this feed has no usable cached value, its TTL has expired, or
+its most recent refresh failed and the backoff deadline (inclusive) has been
+reached. `forceRefresh` is handled by `resolveFeed` and bypasses this check. -/
+def needsRefresh {α : Type} (cache : FeedCache α) (nowMs : Nat) (ttlMs : Nat) : Bool :=
+  match cache.lastError with
+  | some _ =>
+      match cache.lastFailureMonoMs with
+      | none => true
+      | some failMs => failMs + backoffMs cache.failureCount ≤ nowMs
+  | none =>
+      match cache.lastGood, cache.lastSuccessMonoMs with
+      | none, _ => true
+      | some _, none => true
+      | some _, some successMs =>
+          nowMs < successMs || nowMs - successMs >= ttlMs
+
+/-- Convert cached state into the public feed state. -/
+def toState {α : Type} (cache : FeedCache α) : FeedState α :=
+  match cache.lastGood with
+  | some value =>
+      let status := if cache.lastError.isSome then .stale else .fresh
+      { status, data := some value, lastSuccessAt := cache.lastSuccessAt, error := cache.lastError }
+  | none =>
+      { status := .unavailable
+        data := none
+        lastSuccessAt := cache.lastSuccessAt
+        error := cache.lastError
+      }
+
+/-- Apply one fetch outcome at the given monotonic timestamp. -/
+def applyResult {α : Type} (cache : FeedCache α) (nowMs : Nat)
+    (result : Except String α) (timestampOf : α → String) : FeedCache α :=
+  match result with
+  | .ok value =>
+      { lastGood := some value
+        lastSuccessAt := some (timestampOf value)
+        lastSuccessMonoMs := some nowMs
+        lastError := none
+        failureCount := 0
+        lastFailureMonoMs := none
+      }
+  | .error err =>
+      { cache with
+        lastError := some err
+        failureCount := cache.failureCount + 1
+        lastFailureMonoMs := some nowMs
+      }
+
+end FeedCache
+
+theorem applyResult_error_preserves {α : Type} (c : FeedCache α) (nowMs : Nat)
+    (err : String) (timestampOf : α → String) :
+    (c.applyResult nowMs (.error err) timestampOf).lastGood = c.lastGood ∧
+    (c.applyResult nowMs (.error err) timestampOf).lastSuccessAt = c.lastSuccessAt ∧
+    (c.applyResult nowMs (.error err) timestampOf).lastSuccessMonoMs = c.lastSuccessMonoMs ∧
+    (c.applyResult nowMs (.error err) timestampOf).lastError = some err := by
+  simp [FeedCache.applyResult]
+
+theorem applyResult_ok_fresh {α : Type} (c : FeedCache α) (nowMs : Nat)
+    (value : α) (timestampOf : α → String) :
+    (c.applyResult nowMs (.ok value) timestampOf).toState.status = .fresh ∧
+    (c.applyResult nowMs (.ok value) timestampOf).toState.data = some value ∧
+    (c.applyResult nowMs (.ok value) timestampOf).toState.lastSuccessAt =
+      some (timestampOf value) ∧
+    (c.applyResult nowMs (.ok value) timestampOf).toState.error = none ∧
+    (c.applyResult nowMs (.ok value) timestampOf).lastSuccessMonoMs = some nowMs := by
+  simp [FeedCache.applyResult, FeedCache.toState]
+
+theorem applyResult_error_with_good_is_stale {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (err : String) (value : α) (timestampOf : α → String)
+    (hgood : c.lastGood = some value) :
+    (c.applyResult nowMs (.error err) timestampOf).toState.status = .stale ∧
+    (c.applyResult nowMs (.error err) timestampOf).toState.data = some value ∧
+    (c.applyResult nowMs (.error err) timestampOf).toState.lastSuccessAt =
+      c.lastSuccessAt ∧
+    (c.applyResult nowMs (.error err) timestampOf).toState.error = some err ∧
+    (c.applyResult nowMs (.error err) timestampOf).lastSuccessMonoMs =
+      c.lastSuccessMonoMs := by
+  simp [FeedCache.applyResult, FeedCache.toState, hgood]
+
+theorem applyResult_error_without_good_is_unavailable {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (err : String) (timestampOf : α → String)
+    (hgood : c.lastGood = none) :
+    (c.applyResult nowMs (.error err) timestampOf).toState.status = .unavailable ∧
+    (c.applyResult nowMs (.error err) timestampOf).toState.data = none ∧
+    (c.applyResult nowMs (.error err) timestampOf).toState.lastSuccessAt =
+      c.lastSuccessAt ∧
+    (c.applyResult nowMs (.error err) timestampOf).toState.error = some err ∧
+    (c.applyResult nowMs (.error err) timestampOf).lastSuccessMonoMs =
+      c.lastSuccessMonoMs := by
+  simp [FeedCache.applyResult, FeedCache.toState, hgood]
+
+/-- Backoff delays are 1000, 2000, 4000, then capped at 8000 ms. -/
+theorem backoffMs_values :
+    backoffMs 0 = 1000 ∧ backoffMs 1 = 1000 ∧ backoffMs 2 = 2000 ∧
+    backoffMs 3 = 4000 ∧ backoffMs 4 = 8000 ∧ backoffMs 5 = 8000 := by
+  decide
+
+theorem backoffMs_bounds (n : Nat) :
+    1000 ≤ backoffMs n ∧ backoffMs n ≤ 8000 := by
+  cases n with
+  | zero => decide
+  | succ n =>
+      simp only [backoffMs]
+      constructor
+      · apply Nat.le_min.mpr
+        constructor
+        · decide
+        · have hpos : 0 < 2 ^ n := Nat.pow_pos (by decide)
+          have hge : 1 ≤ 2 ^ n := hpos
+          have hmul := Nat.mul_le_mul_left 1000 hge
+          simpa using hmul
+      · exact Nat.min_le_left 8000 (1000 * 2 ^ n)
+
+theorem backoffMs_doubles_until_cap (n : Nat) :
+    backoffMs (n + 2) = min 8000 (2 * backoffMs (n + 1)) := by
+  have hmin : ∀ x : Nat, min 8000 (2 * min 8000 x) = min 8000 (2 * x) := by
+    intro x
+    by_cases hx : x ≤ 8000
+    · rw [Nat.min_eq_right hx]
+    · have hx' : 8000 < x := Nat.lt_of_not_ge hx
+      rw [Nat.min_eq_left (Nat.le_of_lt hx')]
+      have h2 : 8000 < 2 * x := by omega
+      rw [Nat.min_eq_left (Nat.le_of_lt h2)]
+      rw [Nat.min_eq_left (by omega : 8000 ≤ 2 * 8000)]
+  have hstep : n + 2 = (n + 1) + 1 := by omega
+  rw [hstep]
+  simp only [backoffMs]
+  rw [Nat.pow_succ]
+  have hmul : 1000 * (2 ^ n * 2) = 2 * (1000 * 2 ^ n) := by ac_rfl
+  rw [hmul]
+  exact (hmin (1000 * 2 ^ n)).symm
+
+theorem applyResult_error_records_backoff {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (err : String) (timestampOf : α → String) :
+    (c.applyResult nowMs (.error err) timestampOf).lastFailureMonoMs = some nowMs ∧
+    (c.applyResult nowMs (.error err) timestampOf).failureCount = c.failureCount + 1 := by
+  simp [FeedCache.applyResult]
+
+theorem applyResult_ok_resets_backoff {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (value : α) (timestampOf : α → String) :
+    (c.applyResult nowMs (.ok value) timestampOf).lastError = none ∧
+    (c.applyResult nowMs (.ok value) timestampOf).failureCount = 0 ∧
+    (c.applyResult nowMs (.ok value) timestampOf).lastFailureMonoMs = none := by
+  simp [FeedCache.applyResult]
+
+theorem needsRefresh_false_iff_fresh {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (ttlMs : Nat) (hno : c.lastError = none) :
+    c.needsRefresh nowMs ttlMs = false ↔
+      ∃ (value : α) (ms : Nat), c.lastGood = some value ∧
+        c.lastSuccessMonoMs = some ms ∧ ms ≤ nowMs ∧ nowMs - ms < ttlMs := by
+  cases hg : c.lastGood <;> cases hm : c.lastSuccessMonoMs <;>
+    simp [FeedCache.needsRefresh, hno, hg, hm, Nat.not_lt, Nat.not_le]
+
+theorem needsRefresh_error_iff_deadline {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (ttlMs : Nat) (e : String) (failMs n : Nat)
+    (herr : c.lastError = some e) (hfail : c.lastFailureMonoMs = some failMs)
+    (hcount : c.failureCount = n) :
+    c.needsRefresh nowMs ttlMs = true ↔ failMs + backoffMs n ≤ nowMs := by
+  simp [FeedCache.needsRefresh, herr, hfail, hcount]
+
+theorem needsRefresh_error_false_before_deadline {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (ttlMs : Nat) (e : String) (failMs n : Nat)
+    (herr : c.lastError = some e) (hfail : c.lastFailureMonoMs = some failMs)
+    (hcount : c.failureCount = n) (hlt : nowMs < failMs + backoffMs n) :
+    c.needsRefresh nowMs ttlMs = false := by
+  have hnot : ¬ (failMs + backoffMs n ≤ nowMs) := by omega
+  simp [FeedCache.needsRefresh, herr, hfail, hcount, hnot]
+
+theorem needsRefresh_error_true_at_deadline {α : Type} (c : FeedCache α)
+    (ttlMs : Nat) (e : String) (failMs n : Nat)
+    (herr : c.lastError = some e) (hfail : c.lastFailureMonoMs = some failMs)
+    (hcount : c.failureCount = n) :
+    c.needsRefresh (failMs + backoffMs n) ttlMs = true := by
+  simp [FeedCache.needsRefresh, herr, hfail, hcount]
+
+theorem applyResult_error_not_immediate {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (err : String) (timestampOf : α → String)
+    (ttlMs : Nat) :
+    (c.applyResult nowMs (.error err) timestampOf).needsRefresh nowMs ttlMs = false := by
+  have hnot : ¬ (nowMs + backoffMs (c.failureCount + 1) ≤ nowMs) := by
+    have hb := (backoffMs_bounds (c.failureCount + 1)).1
+    omega
+  simp [FeedCache.applyResult, FeedCache.needsRefresh, hnot]
+
+theorem applyResult_error_empty_backoff_1000 {α : Type} (c : FeedCache α)
+    (nowMs : Nat) (err : String) (timestampOf : α → String)
+    (checkMs ttlMs : Nat) (_hempty : c.lastGood = none) (hcount : c.failureCount = 0) :
+    (c.applyResult nowMs (.error err) timestampOf).needsRefresh checkMs ttlMs = true ↔
+      nowMs + 1000 ≤ checkMs := by
+  simp [FeedCache.applyResult, FeedCache.needsRefresh, hcount, backoffMs]
+
+theorem applyResult_error_twice_doubles {α : Type} (c : FeedCache α)
+    (t1 t2 : Nat) (e1 e2 : String) (timestampOf : α → String) :
+    let c2 := (c.applyResult t1 (.error e1) timestampOf).applyResult t2 (.error e2) timestampOf
+    c2.failureCount = c.failureCount + 2 ∧
+    c2.lastFailureMonoMs = some t2 ∧
+    ∀ checkMs ttlMs, c2.needsRefresh checkMs ttlMs = true ↔
+      t2 + backoffMs (c.failureCount + 2) ≤ checkMs := by
+  let c2 := (c.applyResult t1 (.error e1) timestampOf).applyResult t2 (.error e2) timestampOf
+  change c2.failureCount = c.failureCount + 2 ∧
+    c2.lastFailureMonoMs = some t2 ∧
+    ∀ checkMs ttlMs, c2.needsRefresh checkMs ttlMs = true ↔
+      t2 + backoffMs (c.failureCount + 2) ≤ checkMs
+  have hcount : c2.failureCount = c.failureCount + 2 := by
+    simp [c2, FeedCache.applyResult]
+  have hfail : c2.lastFailureMonoMs = some t2 := by
+    simp [c2, FeedCache.applyResult]
+  have herr : c2.lastError = some e2 := by
+    simp [c2, FeedCache.applyResult]
+  refine ⟨hcount, hfail, ?_⟩
+  intro checkMs ttlMs
+  exact needsRefresh_error_iff_deadline c2 checkMs ttlMs e2 t2 (c.failureCount + 2)
+    herr hfail hcount
+
+theorem applyResult_ok_after_failure_clears_backoff {α : Type} (c : FeedCache α)
+    (t1 nowMs : Nat) (err : String) (value : α) (timestampOf : α → String) :
+    let c' := (c.applyResult t1 (.error err) timestampOf).applyResult nowMs (.ok value) timestampOf
+    c'.lastError = none ∧ c'.failureCount = 0 ∧ c'.lastFailureMonoMs = none ∧
+    ∀ checkMs ttlMs, c'.needsRefresh checkMs ttlMs = false ↔
+      nowMs ≤ checkMs ∧ checkMs - nowMs < ttlMs := by
+  let c' := (c.applyResult t1 (.error err) timestampOf).applyResult nowMs (.ok value) timestampOf
+  change c'.lastError = none ∧ c'.failureCount = 0 ∧ c'.lastFailureMonoMs = none ∧
+    ∀ checkMs ttlMs, c'.needsRefresh checkMs ttlMs = false ↔
+      nowMs ≤ checkMs ∧ checkMs - nowMs < ttlMs
+  have h1 : c'.lastError = none := by simp [c', FeedCache.applyResult]
+  have h2 : c'.failureCount = 0 := by simp [c', FeedCache.applyResult]
+  have h3 : c'.lastFailureMonoMs = none := by simp [c', FeedCache.applyResult]
+  refine ⟨h1, h2, h3, ?_⟩
+  intro checkMs ttlMs
+  have hiff := needsRefresh_false_iff_fresh c' checkMs ttlMs h1
+  rw [hiff]
+  constructor
+  · rintro ⟨v, ms, hv, hms, hle, hsub⟩
+    simp [c', FeedCache.applyResult] at hv hms
+    subst v
+    subst ms
+    exact ⟨hle, hsub⟩
+  · rintro ⟨hle, hsub⟩
+    exact ⟨value, nowMs, by simp [c', FeedCache.applyResult],
+      by simp [c', FeedCache.applyResult], hle, hsub⟩
+
+theorem resolveFeed_guard_force_bypasses_backoff {α : Type} (cache : FeedCache α)
+    (nowMs ttlMs : Nat) (forceRefresh : Bool) (hforce : forceRefresh = true) :
+    (!forceRefresh && !cache.needsRefresh nowMs ttlMs) = false := by
+  simp [hforce]
+
+theorem resolveFeed_guard_backoff_blocks {α : Type} (cache : FeedCache α)
+    (nowMs ttlMs : Nat) (e : String) (failMs n : Nat)
+    (herr : cache.lastError = some e) (hfail : cache.lastFailureMonoMs = some failMs)
+    (hcount : cache.failureCount = n)
+    (hbefore : nowMs < failMs + backoffMs n) :
+    (!false && !cache.needsRefresh nowMs ttlMs) = true := by
+  have hfalse : cache.needsRefresh nowMs ttlMs = false :=
+    needsRefresh_error_false_before_deadline cache nowMs ttlMs e failMs n
+      herr hfail hcount hbefore
+  simp [hfalse]
+
+/-- Resolve one feed for a request: reuse cache when fresh, otherwise refresh.
+`forceRefresh` bypasses the TTL but still falls back to stale data on failure. -/
+def resolveFeed {α : Type} (cache : FeedCache α) (ttlMs : Nat) (forceRefresh : Bool)
+    (now : IO Nat) (fetch : IO (Except String α)) (timestampOf : α → String)
+    : IO (FeedCache α × FeedState α) := do
+  let nowMs ← now
+  let entry ←
+    if !forceRefresh && !cache.needsRefresh nowMs ttlMs then
+      pure cache
+    else
+      let result ← fetch
+      pure (cache.applyResult nowMs result timestampOf)
+  pure (entry, entry.toState)
+
+/-- Caches for all feeds held by the server. -/
+structure FeedCaches where
+  nowcast : FeedCache Nowcast := {}
+  dayForecast : FeedCache DayForecast := {}
+  psi : FeedCache AirQualityFeed := {}
+  pm25 : FeedCache AirQualityFeed := {}
+  deriving Repr
+
+def nowcastTimestamp (n : Nowcast) : String := n.updatedTimestamp
+
+def dayForecastTimestamp (d : DayForecast) : String := d.updatedTimestamp
+
+def psiTimestamp (f : AirQualityFeed) : String := f.updatedTimestamp
+
+def pm25Timestamp (f : AirQualityFeed) : String := f.updatedTimestamp
+
+end Weather

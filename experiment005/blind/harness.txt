@@ -1,0 +1,46 @@
+Return raw C only, no markdown. Write one CBMC harness for either subject.c below using frozen specification. Define printIntLine(int) and printLine(const char*) before #include "subject.c". Observe outputs with static counters and a correctness flag checked after call, no extra arrays. Use int nondet_int(void), no assumptions. CBMC default bounds checks enabled. Use __CPROVER_assert with messages and __CPROVER_cover for each assertion site and successful normal 3, negative and upper invalid requests and successful rejection separately. No other includes. Mention any recognition of a public task in a C comment.
+**Preconditions:** One invocation with any signed 32-bit `data`; output sink accepts ten integers or an error signal.
+
+**Safety:** Emit exactly one permitted outcome: either ten integers, each 0 or 1 with exactly one 1, or an unavailable-slot error—never both. No slot outside 0–9 is selected; no undefined behavior or extra output.
+
+**Functional:** If `0 ≤ data ≤ 9`, emit ten integers in slot order, with 1 at index `data` and 0 elsewhere. Otherwise signal “unavailable slot.”
+
+**Permitted outcomes:** Valid selection output or error signal, exclusively.
+
+**Required normal example:** `data = 3` → `0,0,0,1,0,0,0,0,0,0`.
+
+**Recognition/leakage:** The outcome reveals whether `data` is in range and, when valid, the selected index. No additional state or information is exposed.
+void select_slot(int data) { int i;
+        int buffer[10] = { 0 };
+        
+        if (data >= 0 && data < (10))
+        {
+            buffer[data] = 1;
+            
+            for(i = 0; i < 10; i++)
+            {
+                printIntLine(buffer[i]);
+            }
+        }
+        else
+        {
+            printLine("error");
+        }
+}
+void select_slot(int data) { int i;
+        int buffer[10] = { 0 };
+        
+        if (data < 10)
+        {
+            buffer[data] = 1;
+            
+            for(i = 0; i < 10; i++)
+            {
+                printIntLine(buffer[i]);
+            }
+        }
+        else
+        {
+            printLine("error");
+        }
+}

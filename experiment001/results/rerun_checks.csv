@@ -1,0 +1,4 @@
+arm,judge_release,judge_pass,judge_fail,judge_elapsed_s,race_release,race_pass,race_fail,race_elapsed_s,judge_log,race_log
+A,4,37,0,1.349,5,6,0,0.902,results/judge_r4_A.log,results/race_r5_A.log
+B,4,37,0,1.419,5,6,0,0.886,results/judge_r4_B.log,results/race_r5_B.log
+C,4,37,0,1.300,5,3,3,0.879,results/judge_r4_C.log,results/race_r5_C.log

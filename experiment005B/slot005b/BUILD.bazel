@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "a",
+    root = "src/a.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+rattle_library(
+    name = "b",
+    root = "src/b.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)

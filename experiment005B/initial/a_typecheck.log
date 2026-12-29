@@ -1,0 +1,86 @@
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Loading: 1 packages loaded
+    currently loading: slot005b
+Analyzing: target //slot005b:a (2 packages loaded)
+Analyzing: target //slot005b:a (6 packages loaded, 6 targets configured)
+Analyzing: target //slot005b:a (6 packages loaded, 6 targets configured)
+
+Analyzing: target //slot005b:a (54 packages loaded, 4500 targets configured)
+
+Analyzing: target //slot005b:a (108 packages loaded, 4502 targets configured)
+
+Analyzing: target //slot005b:a (158 packages loaded, 7702 targets configured)
+
+Analyzing: target //slot005b:a (160 packages loaded, 7712 targets configured)
+
+Analyzing: target //slot005b:a (160 packages loaded, 7712 targets configured)
+
+Analyzing: target //slot005b:a (170 packages loaded, 7875 targets configured)
+
+Analyzing: target //slot005b:a (170 packages loaded, 7875 targets configured)
+
+Analyzing: target //slot005b:a (170 packages loaded, 7875 targets configured)
+
+Analyzing: target //slot005b:a (170 packages loaded, 7875 targets configured)
+
+Analyzing: target //slot005b:a (170 packages loaded, 7875 targets configured)
+
+Analyzing: target //slot005b:a (172 packages loaded, 8009 targets configured)
+
+INFO: Analyzed target //slot005b:a (174 packages loaded, 8151 targets configured).
+[1 / 34] Executing genrule //:bootstrapped; 0s linux-sandbox
+[3 / 34] Running the interface step of //library/core:core; 0s linux-sandbox ... (2 actions running)
+[26 / 34] Running the interface step of //library/std:std; 0s linux-sandbox ... (2 actions running)
+[32 / 34] Running the object step of //library/std:std; 0s linux-sandbox
+INFO: Found 1 target...
+Target //slot005b:a up-to-date:
+  bazel-bin/library/core/core.rtb
+  bazel-bin/library/os/os.rtb
+  bazel-bin/library/access/access.rtb
+  bazel-bin/library/global/global.rtb
+  bazel-bin/library/alloc/alloc.rtb
+  bazel-bin/library/heap/heap.rtb
+  bazel-bin/library/std/std.rtb
+  bazel-bin/slot005b/a.rtb
+  bazel-bin/library/core/core.rts
+  bazel-bin/library/os/os.rts
+  bazel-bin/library/access/access.rts
+  bazel-bin/library/global/global.rts
+  bazel-bin/library/alloc/alloc.rts
+  bazel-bin/library/heap/heap.rts
+  bazel-bin/library/std/std.rts
+  bazel-bin/slot005b/a.rts
+  bazel-bin/library/core/core.rtg
+  bazel-bin/library/os/os.rtg
+  bazel-bin/library/access/access.rtg
+  bazel-bin/library/global/global.rtg
+  bazel-bin/library/alloc/alloc.rtg
+  bazel-bin/library/heap/heap.rtg
+  bazel-bin/library/std/std.rtg
+  bazel-bin/slot005b/a.rtg
+  bazel-bin/library/core/core.rto
+  bazel-bin/library/os/os.rto
+  bazel-bin/library/access/access.rto
+  bazel-bin/library/global/global.rto
+  bazel-bin/library/alloc/alloc.rto
+  bazel-bin/library/heap/heap.rto
+  bazel-bin/library/std/std.rto
+  bazel-bin/slot005b/a.rto
+  bazel-bin/slot005b/a.rti
+  bazel-bin/slot005b/a.rtc
+INFO: Elapsed time: 34.163s, Critical Path: 3.27s
+INFO: 34 processes: 8 internal, 26 linux-sandbox.
+INFO: Build completed successfully, 34 total actions

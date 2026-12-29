@@ -1,0 +1,12 @@
+# Requirements — Release 3
+- Replace immediate retry after a failed refresh with exponential backoff.
+- Backoff delays: 1000 ms initially, doubling per consecutive failure, capped at 8000 ms (1000, 2000, 4000, 8000, 8000, ...).
+- Backoff is measured from the failed attempt's monotonic timestamp; the retry deadline is inclusive (`nowMs >= failedAt + backoff`).
+- `forceRefresh` bypasses the backoff deadline (and TTL) and always fetches.
+- A successful refresh resets consecutive-failure count and failure timestamp, clearing `lastError`.
+- Backoff applies even to an initially empty cache (cold failure): no retry before deadline, retry at/after deadline.
+- Preserve prior requirements unless superseded: failure preserves lastGood/lastSuccessAt/lastSuccessMonoMs and records lastError; toState yields stale with data or unavailable without it; missing data/time, TTL expiry, and clock rollback trigger refresh for non-failed caches; success clears error and refreshes freshness.
+- Supersedes R2 immediate retry; for failed caches clock rollback before failedAt is before the deadline and does not retry (documented).
+- Preserve public `resolveFeed` signature and `Weather.Domain` unchanged.
+- Write Lean theorem statements before implementation; proofs universal over actual cache functions; no sorry/axioms/unsafe; tests in Test.lean importing Weather.Cache.
+- Record requirements, decisions, checks, limitations, logs in r3/; snapshot Weather/Cache.lean and Test.lean in r3/ after checks.

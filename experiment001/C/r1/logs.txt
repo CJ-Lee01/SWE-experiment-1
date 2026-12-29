@@ -1,0 +1,6 @@
+=== lake build Weather.Cache ===
+Build completed successfully (6 jobs).
+=== lake env lean --run Test.lean ===
+All weather cache tests passed
+=== grep hygiene ===
+none found

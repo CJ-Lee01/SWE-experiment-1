@@ -1,0 +1,52 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005e:apolicy (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005e:apolicy (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005e:apolicy (0 packages loaded, 0 targets configured).
+[3 / 5] [Prepa] Checking the theorem of //slot005e:apolicy
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005e/BUILD.bazel:20:15: Checking the theorem of //slot005e:apolicy failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //slot005e:apolicy) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name apolicy --output bazel-out/k8-fastbuild/bin/slot005e/apolicy.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `win` has goals that its tactic doesn't prove
+ --> slot005e/src/apolicy.rt:2:1
+  |
+2 | pub fn win(x: i32, y: i32) -> bool {
+  | ^
+      this-call : ThisCall
+      args : { x : ℤ; y : ℤ; }
+      ranges : { x : InRange (int_sort i32) args.x; y : InRange (int_sort i32) args.y; }
+      if-x-eq0 : { is : ¬ (args.x ≡ pos 0); }
+      if-y-eq0 : { is : ¬ (args.y ≡ pos 0); }
+      if-y-eq1 : { is : ¬ (args.y ≡ pos 1); }
+      assert!if-y-ne0 : { is : ¬ (args.y ≡ pos 0); }
+      -- no longer known: assert!if-y-ne0
+      assert!not-then-y-ne0 : { branch :
+      | inl way
+        assert!if-y-ne0 : { is : args.y ≡ pos 0; }
+      | inr way
+        assert!if-y-ne0 : { is : ¬ (args.y ≡ pos 0); }
+        assert!if-x-then-y-ne0 : { is : args.x ≡ (neg_ℤ (pos 2147483647)) -ℤ (pos 1); }
+        assert!if-y-eq-then-x : { is : args.y ≡ neg_ℤ (pos 1); }
+      }
+    goal assert!abort-else-y-ne0-allowed, line 5 : (⟦⊤⟧) → (win-panics_only_if this-call args.x args.y)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `⊥`, at `known.args.y` = `RattleIntegers.Integer.negsuc 0`, `known.args.x` = `RattleIntegers.Integer.negsuc 2147483647`, `RattleIntegers.Integer.negative_part known.args.x` = `2147483648`, `RattleIntegers.Integer.negative_part known.args.y` = `1`, `RattleIntegers.Integer.positive_part known.args.x` = `0`,
+      -- `RattleIntegers.Integer.positive_part known.args.y` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.apolicy.crate.needs use win-assert!abort-else-y-ne0-allowed-goal
+      pub win-assert!abort-else-y-ne0-allowed {𝓁} : win-assert!abort-else-y-ne0-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      win-assert!abort-else-y-ne0-allowed known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //slot005e:apolicy failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.916s, Critical Path: 2.57s
+INFO: 4 processes: 2 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

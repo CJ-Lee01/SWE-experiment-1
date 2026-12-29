@@ -1,0 +1,92 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //slot005b:a (0 packages loaded, 0 targets configured)
+Analyzing: target //slot005b:a (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //slot005b:a (0 packages loaded, 0 targets configured).
+[6 / 37] checking cached actions
+[29 / 37] [Prepa] Checking the theorem of //library/std:std
+[32 / 37] Checking the theorem of //slot005b:a; 1s linux-sandbox ... (3 actions, 2 running)
+[32 / 37] Checking the theorem of //slot005b:a; 2s linux-sandbox ... (3 actions, 2 running)
+[32 / 37] Checking the theorem of //slot005b:a; 4s linux-sandbox ... (3 actions running)
+ERROR: /home/chunj/rattle-todo-004/rattle/slot005b/BUILD.bazel:3:15: Checking the theorem of //slot005b:a failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //slot005b:a) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name a --output bazel-out/k8-fastbuild/bin/slot005b/a.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `select_slot` has goals that its tactic doesn't prove
+ --> slot005b/src/a.rt:2:1
+  |
+2 | pub fn select_slot(data: i32) -> Option<[i32; 10]>
+  | ^
+      this-call : ThisCall
+      args : { data : ℤ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { data : InRange (int_sort i32) args.data; }
+      if-data-ge0 : { is : (pos 0) ≤ℤ args.data; }
+      if-data-lt10 : { is : args.data <ℤ (pos 10); }
+      -- no longer known: if-data-ge0, if-data-lt10
+      after-if-data-ge0 : { buffer : List ℤ; value : option-Option-Value (List ℤ); branch :
+      | inl way
+        if-data-ge0 : { is : (pos 0) ≤ℤ args.data; }
+        if-data-lt10 : { is : args.data <ℤ (pos 10); }
+        element-buffer : { value : ℤ; is : get_elem? (replicate 10 (pos 0)) (positive_part args.data) ≡ Some element-buffer.value; }
+        element-buffer-2 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 0 ≡ Some element-buffer-2.value; }
+        ranges-buffer : { value : InRange (int_sort i32) element-buffer-2.value; }
+        element-buffer-3 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 1 ≡ Some element-buffer-3.value; }
+        ranges-buffer-2 : { value : InRange (int_sort i32) element-buffer-3.value; }
+        element-buffer-4 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 2 ≡ Some element-buffer-4.value; }
+        ranges-buffer-3 : { value : InRange (int_sort i32) element-buffer-4.value; }
+        element-buffer-5 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 3 ≡ Some element-buffer-5.value; }
+        ranges-buffer-4 : { value : InRange (int_sort i32) element-buffer-5.value; }
+        element-buffer-6 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 4 ≡ Some element-buffer-6.value; }
+        ranges-buffer-5 : { value : InRange (int_sort i32) element-buffer-6.value; }
+        element-buffer-7 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 5 ≡ Some element-buffer-7.value; }
+        ranges-buffer-6 : { value : InRange (int_sort i32) element-buffer-7.value; }
+        element-buffer-8 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 6 ≡ Some element-buffer-8.value; }
+        ranges-buffer-7 : { value : InRange (int_sort i32) element-buffer-8.value; }
+        element-buffer-9 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 7 ≡ Some element-buffer-9.value; }
+        ranges-buffer-8 : { value : InRange (int_sort i32) element-buffer-9.value; }
+        element-buffer-10 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 8 ≡ Some element-buffer-10.value; }
+        ranges-buffer-9 : { value : InRange (int_sort i32) element-buffer-10.value; }
+        element-buffer-11 : { value : ℤ; is : get_elem? (set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)) 9 ≡ Some element-buffer-11.value; }
+        ranges-buffer-10 : { value : InRange (int_sort i32) element-buffer-11.value; }
+        buffer-is : after-if-data-ge0.buffer ≡ set (replicate 10 (pos 0)) (positive_part args.data) (pos 1)
+        value-is : after-if-data-ge0.value ≡ option-Option-make-Some (List ℤ) (element-buffer-2.value ∷ (element-buffer-3.value ∷ (element-buffer-4.value ∷ (element-buffer-5.value ∷ (element-buffer-6.value ∷ (element-buffer-7.value ∷ (element-buffer-8.value ∷ (element-buffer-9.value ∷ (element-buffer-10.value ∷ (element-buffer-11.value ∷ []))))))))))
+      | inr way
+        not-then-data-ge0 : { branch :
+        | inl way
+          if-data-ge0 : { is : args.data <ℤ (pos 0); }
+        | inr way
+          if-data-ge0 : { is : (pos 0) ≤ℤ args.data; }
+          if-data-lt10 : { is : (pos 10) ≤ℤ args.data; }
+        }
+        buffer-is : after-if-data-ge0.buffer ≡ replicate 10 (pos 0)
+        value-is : after-if-data-ge0.value ≡ option-Option-make-None (List ℤ)
+      }
+      ranges-after-if-data-ge0 : { buffer-length : length after-if-data-ge0.buffer ≡ 10; buffer-items : EachItem ℤ (λ item. InRange (int_sort i32) item) after-if-data-ge0.buffer; value-variants : { Some : (this-field-0 : List ℤ) → (after-if-data-ge0.value ≡ option-Option-make-Some (List ℤ) this-field-0) → BothFacts (length this-field-0 ≡ 10) (EachItem ℤ (λ item. InRange (int_sort i32) item) this-field-0); }; }
+    goal returns, line 22 : ⟦result ≡ specs.expected «data»⟧ where data = args.data, result = after-if-data-ge0.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.a.crate.needs use select_slot-returns-goal
+      pub select_slot-returns {𝓁} : select_slot-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      select_slot-returns known = grind_qf
+
+found 1 error
+[34 / 37] Checking the theorem of //library/std:std; 5s linux-sandbox ... (2 actions running)
+[34 / 37] Checking the theorem of //library/std:std; 15s linux-sandbox ... (2 actions running)
+[35 / 37] Checking the theorem of //library/std:std; 17s linux-sandbox
+[35 / 37] Checking the theorem of //library/std:std; 28s linux-sandbox
+[35 / 37] Checking the theorem of //library/std:std; 58s linux-sandbox
+[35 / 37] Checking the theorem of //library/std:std; 118s linux-sandbox
+[36 / 37] Checking the typing of //library/std:std; 1s linux-sandbox
+INFO: Found 1 target...
+Target //slot005b:a failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+[37 / 37] no actions running
+INFO: Elapsed time: 131.290s, Critical Path: 130.46s
+INFO: 5 processes: 31 action cache hit, 2 internal, 3 linux-sandbox.
+ERROR: Build did NOT complete successfully

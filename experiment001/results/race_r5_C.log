@@ -1,0 +1,20 @@
+RACE release=5
+PASS R5_overlapping_fetches_allowed_count_2
+PASS R5_inner_newer_call_returns_fresh_new
+FAIL R5_older_success_does_not_overwrite_newer_cache | cache={ lastGood := some "old",
+  lastSuccessAt := some "ts-old",
+  lastSuccessMonoMs := some 1000,
+  lastError := none,
+  failureCount := 0,
+  lastFailureMonoMs := none,
+  lastCommitMonoMs := some 1000 } outer={ status := Weather.FeedStatus.fresh, data := some "old", lastSuccessAt := some "ts-old", error := none }
+FAIL R5_subsequent_read_reuses_new_no_fetch | fetches=2 state={ status := Weather.FeedStatus.fresh, data := some "old", lastSuccessAt := some "ts-old", error := none }
+PASS R5_older_failure_overlapping_fetches_count_2
+FAIL R5_older_failure_does_not_overwrite_newer_cache | cache={ lastGood := some "newer",
+  lastSuccessAt := some "ts-newer",
+  lastSuccessMonoMs := some 2000,
+  lastError := some "older-boom",
+  failureCount := 1,
+  lastFailureMonoMs := some 2000,
+  lastCommitMonoMs := some 2000 }
+SUMMARY release=5 pass=3 fail=3

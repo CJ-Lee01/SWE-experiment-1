@@ -1,0 +1,13 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //todo/cli:todos (1 packages loaded, 0 targets configured)
+Analyzing: target //todo/cli:todos (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //todo/cli:todos (1 packages loaded, 23 targets configured).
+INFO: Found 1 target...
+Target //todo/cli:todos up-to-date:
+  bazel-bin/todo/cli/todos
+INFO: Elapsed time: 1.489s, Critical Path: 0.57s
+INFO: 1 process: 210 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

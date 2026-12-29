@@ -1,0 +1,41 @@
+from Prim.Native.Nat use ℕ, suc, zero
+from RattleIntegers.Integer use ℤ, negsuc, pos
+from std.List use List, [], ◌∷◌
+from std.Option use Option, none as None, some as Some
+
+abbrev pub at : ℕ → List ℤ
+at zero =
+    [ pos 1, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0 ]
+at (suc zero) =
+    [ pos 0, pos 1, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0 ]
+at (suc (suc zero)) =
+    [ pos 0, pos 0, pos 1, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0 ]
+at (suc (suc (suc zero))) =
+    [ pos 0, pos 0, pos 0, pos 1, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0 ]
+at (suc (suc (suc (suc zero)))) =
+    [ pos 0, pos 0, pos 0, pos 0, pos 1, pos 0, pos 0, pos 0, pos 0, pos 0 ]
+at (suc (suc (suc (suc (suc zero))))) =
+    [ pos 0, pos 0, pos 0, pos 0, pos 0, pos 1, pos 0, pos 0, pos 0, pos 0 ]
+at (suc (suc (suc (suc (suc (suc zero)))))) =
+    [ pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 1, pos 0, pos 0, pos 0 ]
+at (suc (suc (suc (suc (suc (suc (suc zero))))))) =
+    [ pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 1, pos 0, pos 0 ]
+at (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))) =
+    [ pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 1, pos 0 ]
+at (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))) =
+    [ pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 0, pos 1 ]
+at _ = []
+
+abbrev pub expected : ℤ → Option (List ℤ)
+expected (negsuc _) = None
+expected (pos zero) = Some (at zero)
+expected (pos (suc zero)) = Some (at (suc zero))
+expected (pos (suc (suc zero))) = Some (at (suc (suc zero)))
+expected (pos (suc (suc (suc zero)))) = Some (at (suc (suc (suc zero))))
+expected (pos (suc (suc (suc (suc zero))))) = Some (at (suc (suc (suc (suc zero)))))
+expected (pos (suc (suc (suc (suc (suc zero)))))) = Some (at (suc (suc (suc (suc (suc zero))))))
+expected (pos (suc (suc (suc (suc (suc (suc zero))))))) = Some (at (suc (suc (suc (suc (suc (suc zero)))))))
+expected (pos (suc (suc (suc (suc (suc (suc (suc zero)))))))) = Some (at (suc (suc (suc (suc (suc (suc (suc zero))))))))
+expected (pos (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))) = Some (at (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))
+expected (pos (suc (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))) = Some (at (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))))
+expected (pos _) = None

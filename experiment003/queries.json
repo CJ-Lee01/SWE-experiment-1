@@ -1,0 +1,4 @@
+{"list": "SELECT title FROM todos ORDER BY id",
+ "init":
+ "CREATE TABLE IF NOT EXISTS todos (id INTEGER PRIMARY KEY, title TEXT NOT NULL)",
+ "add": "INSERT INTO todos (title) VALUES (?)"}

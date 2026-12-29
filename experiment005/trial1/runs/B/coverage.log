@@ -1,0 +1,33 @@
+**** WARNING: Use --unwinding-assertions to obtain sound verification results
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking check
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Rewriting existing assertions as assumptions
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker inconsistent: instance is UNSATISFIABLE
+
+** coverage results:
+[main.coverage.1] file check.c line 60 function main condition 'data < 0': SATISFIED
+[main.coverage.2] file check.c line 61 function main condition 'data >= 10': SATISFIED
+[main.coverage.3] file check.c line 65 function main condition 'correct != 0': SATISFIED
+[main.coverage.4] file check.c line 69 function main condition '!(out_ints > 0 && out_errors > 0)': SATISFIED
+[main.coverage.5] file check.c line 73 function main condition '!(valid != 0) || out_ints == 10 && out_errors == 0': SATISFIED
+[main.coverage.6] file check.c line 77 function main condition 'valid != 0 || out_ints == 0 && out_errors == 1': SATISFIED
+[main.coverage.7] file check.c line 79 function main condition 'data == 3 && valid != 0 && correct != 0 && out_ints == 10 && out_errors == 0': SATISFIED
+[main.coverage.8] file check.c line 81 function main condition 'data == -1 && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': FAILED
+[main.coverage.9] file check.c line 83 function main condition 'data == 10 && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': SATISFIED
+[main.coverage.10] file check.c line 85 function main condition '(data < 0 || data > 9) && !(valid != 0) && correct != 0 && out_ints == 0 && out_errors == 1': SATISFIED
+
+** 9 of 10 covered (90.0%)
