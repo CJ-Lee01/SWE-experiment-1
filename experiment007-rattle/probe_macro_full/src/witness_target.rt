@@ -1,0 +1,20 @@
+fn main() {
+    let mut input = [0u8; 64];
+    input[0] = 0x78u8;
+    input[1] = 0x56u8;
+    input[2] = 0x34u8;
+    input[3] = 0x12u8;
+    input[4] = 0xefu8;
+    let mut storage = [10u32; 16];
+    let before = storage;
+    let ret = target::exp007_decode!(&input, 8usize, &mut storage, 1usize);
+    if ret != 1usize {
+        core::process::abort();
+    }
+    if storage[0] != 0x12345678u32 {
+        core::process::abort();
+    }
+    if storage[1] == before[1] {
+        core::process::abort();
+    }
+}

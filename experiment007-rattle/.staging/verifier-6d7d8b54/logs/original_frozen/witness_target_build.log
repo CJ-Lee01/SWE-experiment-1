@@ -1,0 +1,23 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp007r:witness (1 packages loaded, 0 targets configured)
+Analyzing: target //exp007r:witness (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp007r:witness (1 packages loaded, 8 targets configured).
+ERROR: /home/chunj/rattle-todo-004/rattle/exp007r/BUILD.bazel:21:14: Running the bodies step of //exp007r:witness failed: (Exit 1): rattle failed: error executing RattleBodies command (from _binary rule target //exp007r:witness) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name witness --threads 1 --output bazel-out/k8-fastbuild/bin/exp007r/witness.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 13 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an expression
+  --> exp007r/src/witness.rt:14:20
+   |
+14 |     let zero_ret = impl::exp007_decode!(&input, 0usize, &mut zero_storage, 4usize);
+   |                    ^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //exp007r:witness failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.438s, Critical Path: 0.02s
+INFO: 5 processes: 3 action cache hit, 5 internal.
+ERROR: Build did NOT complete successfully

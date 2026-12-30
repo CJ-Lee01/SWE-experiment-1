@@ -1,0 +1,51 @@
+{
+  "experiment": "007R",
+  "staging_nonce": "6d7d8b54",
+  "frozen_before_role_execution": true,
+  "frozen_manifest": "logs/frozen.sha256",
+  "delegate_model": "deepseek/deepseek-flash",
+  "tool_allowlist": ["read", "write", "edit"],
+  "roles": {
+    "implementor": {
+      "workspace": ".staging/impl-6d7d8b54",
+      "prompt": "prompts/implementor.md",
+      "initial_files": ["exp007_rattle_interface.md"],
+      "status": "completed",
+      "handoff": "logs/implementor_handoff.md",
+      "outputs": {
+        "impl.rt": "55d53bba72d3e6a6198d1033ff158868560c0ade5953cde5fbcb1bf32a41dc11",
+        "implementation_notes.md": "110b2eed0403cc4089bb243baa8b379167888ad0ae9ddec3691ca15daa5f62b5"
+      },
+      "session_id": null
+    },
+    "tester": {
+      "workspace": ".staging/tester-6d7d8b54",
+      "prompt": "prompts/tester.md",
+      "initial_files": [
+        "exp007_rattle_interface.md",
+        "proofs_Lib.antt"
+      ],
+      "status": "completed",
+      "handoff": [
+        "logs/tester_handoff.md",
+        "logs/tester_notes_handoff.md"
+      ],
+      "outputs": {
+        "check.rt": "0cfc89109baa0daa55b13155eaa674000a8496664feb205408d133f95188ca47",
+        "invariant_notes.md": "93217dfd2e80e33478c8f3277d628e2ba05be615a344b2f74814d3d378168b9f"
+      },
+      "follow_up": "Initial run omitted invariant_notes.md; a fresh tester-only session created it without modifying check.rt.",
+      "session_id": null
+    },
+    "verifier": {
+      "workspace": ".staging/verifier-6d7d8b54",
+      "prompt": "prompts/verifier.md",
+      "status": "completed",
+      "handoff": "logs/verifier_handoff.md",
+      "verdict": "INCONCLUSIVE",
+      "report": "results_v1/verification_report.md",
+      "reason": "Frozen check.rt used reserved crate name impl and non-body Unicode <= operators; the auxiliary syntax-equivalent diagnostic passed.",
+      "session_id": null
+    }
+  }
+}

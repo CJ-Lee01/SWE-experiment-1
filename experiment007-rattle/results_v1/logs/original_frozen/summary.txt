@@ -1,0 +1,9 @@
+typecheck_target_rc=1
+target_proof_rc=1
+target_named_goal_count=0
+witness_target_build_rc=1
+witness_target_run_rc=255
+typecheck_safe_rc=1
+safe_proof_rc=1
+witness_safe_build_rc=1
+witness_safe_run_rc=255

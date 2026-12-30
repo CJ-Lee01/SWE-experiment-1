@@ -1,0 +1,51 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "target",
+    root = "src/target.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+rattle_library(
+    name = "safe",
+    root = "src/safe.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+rattle_library(
+    name = "check_target",
+    root = "src/check_target.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":target", "//library/std"],
+)
+
+rattle_library(
+    name = "check_safe",
+    root = "src/check_safe.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":safe", "//library/std"],
+)
+
+rattle_binary(
+    name = "witness_target",
+    root = "src/witness_target.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":target", "//library/std"],
+    proved = False,
+)
+
+rattle_binary(
+    name = "witness_safe",
+    root = "src/witness_safe.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":safe", "//library/std"],
+    proved = False,
+)

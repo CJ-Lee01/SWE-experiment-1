@@ -1,0 +1,282 @@
+// Rattle verification crate for Experiment 007R.
+// Invokes only the public macro impl::exp007_decode! on all legal symbolic inputs.
+
+#[total]
+pub fn verify_exp007_guard_0(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_0_ASSERTION =
+        if dst_words ≤ 0 { storage[0] == before[0] } else { true };
+    assert!(EXP007_GUARD_0_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_1(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_1_ASSERTION =
+        if dst_words ≤ 1 { storage[1] == before[1] } else { true };
+    assert!(EXP007_GUARD_1_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_2(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_2_ASSERTION =
+        if dst_words ≤ 2 { storage[2] == before[2] } else { true };
+    assert!(EXP007_GUARD_2_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_3(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_3_ASSERTION =
+        if dst_words ≤ 3 { storage[3] == before[3] } else { true };
+    assert!(EXP007_GUARD_3_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_4(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_4_ASSERTION =
+        if dst_words ≤ 4 { storage[4] == before[4] } else { true };
+    assert!(EXP007_GUARD_4_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_5(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_5_ASSERTION =
+        if dst_words ≤ 5 { storage[5] == before[5] } else { true };
+    assert!(EXP007_GUARD_5_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_6(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_6_ASSERTION =
+        if dst_words ≤ 6 { storage[6] == before[6] } else { true };
+    assert!(EXP007_GUARD_6_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_7(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_7_ASSERTION =
+        if dst_words ≤ 7 { storage[7] == before[7] } else { true };
+    assert!(EXP007_GUARD_7_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_8(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_8_ASSERTION = storage[8] == before[8];
+    assert!(EXP007_GUARD_8_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_9(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_9_ASSERTION = storage[9] == before[9];
+    assert!(EXP007_GUARD_9_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_10(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_10_ASSERTION = storage[10] == before[10];
+    assert!(EXP007_GUARD_10_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_11(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_11_ASSERTION = storage[11] == before[11];
+    assert!(EXP007_GUARD_11_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_12(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_12_ASSERTION = storage[12] == before[12];
+    assert!(EXP007_GUARD_12_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_13(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_13_ASSERTION = storage[13] == before[13];
+    assert!(EXP007_GUARD_13_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_14(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_14_ASSERTION = storage[14] == before[14];
+    assert!(EXP007_GUARD_14_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_guard_15(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_GUARD_15_ASSERTION = storage[15] == before[15];
+    assert!(EXP007_GUARD_15_ASSERTION);
+}
+
+#[total]
+pub fn verify_exp007_return_bound(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    let EXP007_RETURN_AT_MOST_DST_WORDS_ASSERTION = ret ≤ dst_words;
+    assert!(EXP007_RETURN_AT_MOST_DST_WORDS_ASSERTION);
+}

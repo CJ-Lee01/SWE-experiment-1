@@ -1,0 +1,442 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp007r:check (0 packages loaded, 0 targets configured)
+Analyzing: target //exp007r:check (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp007r:check (0 packages loaded, 0 targets configured).
+ERROR: /home/chunj/rattle-todo-004/rattle/exp007r/BUILD.bazel:12:15: Running the object step of //exp007r:check failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //exp007r:check) bazel-out/k8-fastbuild/bin/rattle object --crate-name check --threads 1 --output bazel-out/k8-fastbuild/bin/exp007r/check.rto --baseline --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 11 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an expression
+  --> exp007r/src/check.rt:15:15
+   |
+15 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:32:15
+   |
+32 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:49:15
+   |
+49 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:66:15
+   |
+66 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:83:15
+   |
+83 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:100:15
+    |
+100 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:117:15
+    |
+117 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:134:15
+    |
+134 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:151:15
+    |
+151 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:167:15
+    |
+167 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:183:15
+    |
+183 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:199:15
+    |
+199 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:215:15
+    |
+215 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:231:15
+    |
+231 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:247:15
+    |
+247 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:263:15
+    |
+263 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:279:15
+    |
+279 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+found 17 errors
+ERROR: /home/chunj/rattle-todo-004/rattle/exp007r/BUILD.bazel:12:15: Running the bodies step of //exp007r:check failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //exp007r:check) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name check --threads 1 --output bazel-out/k8-fastbuild/bin/exp007r/check.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface ... (remaining 12 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an expression
+  --> exp007r/src/check.rt:15:15
+   |
+15 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:32:15
+   |
+32 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:49:15
+   |
+49 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:66:15
+   |
+66 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:83:15
+   |
+83 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:100:15
+    |
+100 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:117:15
+    |
+117 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:134:15
+    |
+134 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:151:15
+    |
+151 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:167:15
+    |
+167 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:183:15
+    |
+183 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:199:15
+    |
+199 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:215:15
+    |
+215 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:231:15
+    |
+231 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:247:15
+    |
+247 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:263:15
+    |
+263 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:279:15
+    |
+279 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+found 17 errors
+[37 / 44] Checking the contracts of //exp007r:impl; 1s linux-sandbox
+[38 / 44] [Prepa] Checking the contracts of //exp007r:check
+ERROR: /home/chunj/rattle-todo-004/rattle/exp007r/BUILD.bazel:12:15: Checking the contracts of //exp007r:check failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //exp007r:check) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name check --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/exp007r/check.contracts --threads 12 ... (remaining 112 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an expression
+  --> exp007r/src/check.rt:15:15
+   |
+15 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:32:15
+   |
+32 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:49:15
+   |
+49 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:66:15
+   |
+66 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:83:15
+   |
+83 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:100:15
+    |
+100 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:117:15
+    |
+117 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:134:15
+    |
+134 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:151:15
+    |
+151 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:167:15
+    |
+167 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:183:15
+    |
+183 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:199:15
+    |
+199 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:215:15
+    |
+215 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:231:15
+    |
+231 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:247:15
+    |
+247 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:263:15
+    |
+263 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:279:15
+    |
+279 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+found 17 errors
+[41 / 44] Checking the theorem of //exp007r:check.tests; 1s linux-sandbox ... (2 actions running)
+ERROR: /home/chunj/rattle-todo-004/rattle/exp007r/BUILD.bazel:12:15: Checking the theorem of //exp007r:check.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //exp007r:check.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name check --tests --output bazel-out/k8-fastbuild/bin/exp007r/check.tests.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an expression
+  --> exp007r/src/check.rt:15:15
+   |
+15 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:32:15
+   |
+32 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:49:15
+   |
+49 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:66:15
+   |
+66 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+  --> exp007r/src/check.rt:83:15
+   |
+83 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+   |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:100:15
+    |
+100 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:117:15
+    |
+117 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:134:15
+    |
+134 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:151:15
+    |
+151 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:167:15
+    |
+167 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:183:15
+    |
+183 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:199:15
+    |
+199 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:215:15
+    |
+215 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:231:15
+    |
+231 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:247:15
+    |
+247 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:263:15
+    |
+263 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+error: expected an expression
+   --> exp007r/src/check.rt:279:15
+    |
+279 |     let ret = impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^
+
+found 17 errors
+[42 / 44] Checking the theorem of //exp007r:impl; 2s linux-sandbox
+[43 / 44] Checking the typing of //exp007r:impl; 1s linux-sandbox
+INFO: Found 1 target...
+Target //exp007r:check failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.242s, Critical Path: 8.89s
+INFO: 9 processes: 32 action cache hit, 5 internal, 4 linux-sandbox.
+ERROR: Build did NOT complete successfully

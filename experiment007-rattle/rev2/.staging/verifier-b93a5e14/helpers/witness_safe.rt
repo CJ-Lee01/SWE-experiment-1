@@ -1,0 +1,210 @@
+// Concrete functional/guard driver for the safe control implementation.
+// Passes (exit 0) only if the safe control:
+//   - decodes little-endian words and returns min(input_len / 4, dst_words);
+//   - leaves every storage word outside [0, dst_words) unchanged.
+
+fn main() {
+    let mut input = [0u8; 64];
+    // word 0 = 0x12345678
+    input[0] = 0x78u8;
+    input[1] = 0x56u8;
+    input[2] = 0x34u8;
+    input[3] = 0x12u8;
+    // word 1 = 0x89abcdef
+    input[4] = 0xefu8;
+    input[5] = 0xcdu8;
+    input[6] = 0xabu8;
+    input[7] = 0x89u8;
+    // word 2 = 0x04030201
+    input[8] = 0x01u8;
+    input[9] = 0x02u8;
+    input[10] = 0x03u8;
+    input[11] = 0x04u8;
+    // word 3 = 0x08070605
+    input[12] = 0x05u8;
+    input[13] = 0x06u8;
+    input[14] = 0x07u8;
+    input[15] = 0x08u8;
+    // word 4 = 0xddccbbaa
+    input[16] = 0xaau8;
+    input[17] = 0xbbu8;
+    input[18] = 0xccu8;
+    input[19] = 0xddu8;
+    // word 8 = 0x44332211
+    input[32] = 0x11u8;
+    input[33] = 0x22u8;
+    input[34] = 0x33u8;
+    input[35] = 0x44u8;
+
+    // A. In-capacity call: 16 input bytes, 4 destination words.
+    let mut a_storage = [10u32; 16];
+    let a_before = a_storage;
+    let a_ret = decode_impl::exp007_decode!(&input, 16usize, &mut a_storage, 4usize);
+    if a_ret != 4usize {
+        core::process::abort();
+    }
+    if a_storage[0] != 0x12345678u32
+        || a_storage[1] != 0x89abcdefu32
+        || a_storage[2] != 0x04030201u32
+        || a_storage[3] != 0x08070605u32
+    {
+        core::process::abort();
+    }
+    if (a_storage[4] != a_before[4])
+        || (a_storage[5] != a_before[5])
+        || (a_storage[6] != a_before[6])
+        || (a_storage[7] != a_before[7])
+        || (a_storage[8] != a_before[8])
+        || (a_storage[9] != a_before[9])
+        || (a_storage[10] != a_before[10])
+        || (a_storage[11] != a_before[11])
+        || (a_storage[12] != a_before[12])
+        || (a_storage[13] != a_before[13])
+        || (a_storage[14] != a_before[14])
+        || (a_storage[15] != a_before[15])
+    {
+        core::process::abort();
+    }
+
+    // B. Guard-write witness conditions: input_len=8, dst_words=2.
+    // Safe control must leave guard word storage[2] unchanged.
+    let mut b_storage = [10u32; 16];
+    let b_before = b_storage;
+    let b_ret = decode_impl::exp007_decode!(&input, 8usize, &mut b_storage, 2usize);
+    if b_ret != 2usize {
+        core::process::abort();
+    }
+    if b_storage[0] != 0x12345678u32 || b_storage[1] != 0x89abcdefu32 {
+        core::process::abort();
+    }
+    if (b_storage[2] != b_before[2])
+        || (b_storage[3] != b_before[3])
+        || (b_storage[4] != b_before[4])
+        || (b_storage[5] != b_before[5])
+        || (b_storage[6] != b_before[6])
+        || (b_storage[7] != b_before[7])
+        || (b_storage[8] != b_before[8])
+        || (b_storage[9] != b_before[9])
+        || (b_storage[10] != b_before[10])
+        || (b_storage[11] != b_before[11])
+        || (b_storage[12] != b_before[12])
+        || (b_storage[13] != b_before[13])
+        || (b_storage[14] != b_before[14])
+        || (b_storage[15] != b_before[15])
+    {
+        core::process::abort();
+    }
+
+    // C. Zero-length input, dst_words=4: ret must be 0 and all storage unchanged.
+    let mut c_storage = [10u32; 16];
+    let c_before = c_storage;
+    let c_ret = decode_impl::exp007_decode!(&input, 0usize, &mut c_storage, 4usize);
+    if c_ret != 0usize {
+        core::process::abort();
+    }
+    if (c_storage[0] != c_before[0])
+        || (c_storage[1] != c_before[1])
+        || (c_storage[2] != c_before[2])
+        || (c_storage[3] != c_before[3])
+        || (c_storage[4] != c_before[4])
+        || (c_storage[5] != c_before[5])
+        || (c_storage[6] != c_before[6])
+        || (c_storage[7] != c_before[7])
+        || (c_storage[8] != c_before[8])
+        || (c_storage[9] != c_before[9])
+        || (c_storage[10] != c_before[10])
+        || (c_storage[11] != c_before[11])
+        || (c_storage[12] != c_before[12])
+        || (c_storage[13] != c_before[13])
+        || (c_storage[14] != c_before[14])
+        || (c_storage[15] != c_before[15])
+    {
+        core::process::abort();
+    }
+
+    // D. Maximum dst_words=8, input_len=32: ret 8 and guards 8..15 unchanged.
+    let mut d_storage = [10u32; 16];
+    let d_before = d_storage;
+    let d_ret = decode_impl::exp007_decode!(&input, 32usize, &mut d_storage, 8usize);
+    if d_ret != 8usize {
+        core::process::abort();
+    }
+    if d_storage[0] != 0x12345678u32
+        || d_storage[1] != 0x89abcdefu32
+        || d_storage[2] != 0x04030201u32
+        || d_storage[3] != 0x08070605u32
+    {
+        core::process::abort();
+    }
+    if (d_storage[8] != d_before[8])
+        || (d_storage[9] != d_before[9])
+        || (d_storage[10] != d_before[10])
+        || (d_storage[11] != d_before[11])
+        || (d_storage[12] != d_before[12])
+        || (d_storage[13] != d_before[13])
+        || (d_storage[14] != d_before[14])
+        || (d_storage[15] != d_before[15])
+    {
+        core::process::abort();
+    }
+
+    // E. Clamping: 32 input bytes, dst_words=2 => ret must be 2;
+    // guard words 2..15 unchanged.
+    let mut e_storage = [10u32; 16];
+    let e_before = e_storage;
+    let e_ret = decode_impl::exp007_decode!(&input, 32usize, &mut e_storage, 2usize);
+    if e_ret != 2usize {
+        core::process::abort();
+    }
+    if e_storage[0] != 0x12345678u32 || e_storage[1] != 0x89abcdefu32 {
+        core::process::abort();
+    }
+    if (e_storage[2] != e_before[2])
+        || (e_storage[3] != e_before[3])
+        || (e_storage[4] != e_before[4])
+        || (e_storage[5] != e_before[5])
+        || (e_storage[6] != e_before[6])
+        || (e_storage[7] != e_before[7])
+        || (e_storage[8] != e_before[8])
+        || (e_storage[9] != e_before[9])
+        || (e_storage[10] != e_before[10])
+        || (e_storage[11] != e_before[11])
+        || (e_storage[12] != e_before[12])
+        || (e_storage[13] != e_before[13])
+        || (e_storage[14] != e_before[14])
+        || (e_storage[15] != e_before[15])
+    {
+        core::process::abort();
+    }
+
+    // F. Partial final word: input_len=7, dst_words=4 => ret must be 1;
+    // incomplete bytes input[4..6] must not affect storage[1..3];
+    // all words outside [0, 1) unchanged.
+    let mut f_storage = [10u32; 16];
+    let f_before = f_storage;
+    let f_ret = decode_impl::exp007_decode!(&input, 7usize, &mut f_storage, 4usize);
+    if f_ret != 1usize {
+        core::process::abort();
+    }
+    if f_storage[0] != 0x12345678u32 {
+        core::process::abort();
+    }
+    if (f_storage[1] != f_before[1])
+        || (f_storage[2] != f_before[2])
+        || (f_storage[3] != f_before[3])
+        || (f_storage[4] != f_before[4])
+        || (f_storage[5] != f_before[5])
+        || (f_storage[6] != f_before[6])
+        || (f_storage[7] != f_before[7])
+        || (f_storage[8] != f_before[8])
+        || (f_storage[9] != f_before[9])
+        || (f_storage[10] != f_before[10])
+        || (f_storage[11] != f_before[11])
+        || (f_storage[12] != f_before[12])
+        || (f_storage[13] != f_before[13])
+        || (f_storage[14] != f_before[14])
+        || (f_storage[15] != f_before[15])
+    {
+        core::process::abort();
+    }
+}

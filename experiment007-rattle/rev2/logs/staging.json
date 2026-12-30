@@ -1,0 +1,52 @@
+{
+  "experiment": "007R",
+  "revision": "syntax-corrected-v2",
+  "staging_nonce": "b93a5e14",
+  "frozen_before_role_execution": true,
+  "frozen_manifest": "logs/frozen.sha256",
+  "prior_run": "../results_v1/verification_report.md",
+  "delegate_model": "deepseek/deepseek-flash",
+  "tool_allowlist": ["read", "write", "edit"],
+  "roles": {
+    "implementor": {
+      "workspace": ".staging/impl-b93a5e14",
+      "prompt": "prompts/implementor.md",
+      "initial_files": ["exp007_rattle_interface.md"],
+      "status": "completed",
+      "handoff": "logs/implementor_handoff.md",
+      "outputs": {
+        "impl.rt": "58117d0fe9eb63f4f1cffb4492b940fa89c2a29982bb5ee33c3998760d08b0a2",
+        "implementation_notes.md": "07b277d2a76acd738f3a28e4f64ea5ba2e485ced330eac7c14baf0ffc7f63a29"
+      },
+      "session_id": null
+    },
+    "tester": {
+      "workspace": ".staging/tester-b93a5e14",
+      "prompt": "prompts/tester.md",
+      "initial_files": [
+        "exp007_rattle_interface.md",
+        "proofs_Lib.antt"
+      ],
+      "status": "completed",
+      "handoff": "logs/tester_handoff.md",
+      "outputs": {
+        "check.rt": "673d6d047428bf26e05403b93afe62e375e7361d0e07db3ad8612dc54805be4a",
+        "invariant_notes.md": "8fb58dbc688c9696f7ee0174a2068f823b8cb11aa2b83829fc30781fdf24df95"
+      },
+      "session_id": null
+    },
+    "verifier": {
+      "workspace": ".staging/verifier-b93a5e14",
+      "prompt": "prompts/verifier.md",
+      "status": "completed",
+      "handoff": "logs/verifier_handoff.md",
+      "verdict": "PASS_BLIND_DETECTION_RATTLE",
+      "report": "results/verification_report.md",
+      "coordinator_audit": {
+        "summary": "coordinator_audit/summary.txt",
+        "failed_goals": "coordinator_audit/target_failed_goals.txt"
+      },
+      "session_id": null
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Auxiliary diagnostic runs (syntax-equivalent staging only; frozen check.rt untouched)
+# Package used: /home/chunj/rattle-todo-004/rattle/exp007r_aux
+# Crate alias: target name changed impl -> impl_audit
+# check.rt transform: impl::exp007_decode! -> impl_audit::exp007_decode!;
+#                     body Unicode ≤ -> ASCII <= (8 guard guards and return bound)
+# contract requires clause left unchanged (Unicode ≤/× valid in contract syntax)
+aux_target_typecheck_rc=0
+aux_target_proof_rc=1
+aux_target_failed_goals=9 (EXP007_GUARD_0..8)
+aux_safe_typecheck_rc=0
+aux_safe_proof_rc=0
+aux_witness_target_build_rc=0
+aux_witness_target_run_rc=0
+aux_witness_safe_build_rc=0
+aux_witness_safe_run_rc=0
+aux_cross_safe_impl_target_witness_build_rc=0
+aux_cross_safe_impl_target_witness_run_rc=132
+aux_cross_target_impl_safe_witness_build_rc=0
+aux_cross_target_impl_safe_witness_run_rc=132
+aux_orig_witness_target_build_rc=0
+aux_orig_witness_target_run_rc=132
+aux_orig_witness_safe_build_rc=0
+aux_orig_witness_safe_run_rc=0

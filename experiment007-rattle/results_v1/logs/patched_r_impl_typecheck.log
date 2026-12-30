@@ -1,0 +1,225 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+ERROR: /home/chunj/rattle-todo-004/rattle/exp007r/BUILD.bazel:12:15: Running the object step of //exp007r:check failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //exp007r:check) bazel-out/k8-fastbuild/bin/rattle object --crate-name check --threads 1 --output bazel-out/k8-fastbuild/bin/exp007r/check.rto --baseline --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 11 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: no token starts with this character
+  --> exp007r/src/check.rt:17:22
+   |
+17 |         if dst_words ≤ 0 { storage[0] == before[0] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:34:22
+   |
+34 |         if dst_words ≤ 1 { storage[1] == before[1] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:51:22
+   |
+51 |         if dst_words ≤ 2 { storage[2] == before[2] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:68:22
+   |
+68 |         if dst_words ≤ 3 { storage[3] == before[3] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:85:22
+   |
+85 |         if dst_words ≤ 4 { storage[4] == before[4] } else { true };
+   |                      ^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:102:22
+    |
+102 |         if dst_words ≤ 5 { storage[5] == before[5] } else { true };
+    |                      ^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:119:22
+    |
+119 |         if dst_words ≤ 6 { storage[6] == before[6] } else { true };
+    |                      ^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:136:22
+    |
+136 |         if dst_words ≤ 7 { storage[7] == before[7] } else { true };
+    |                      ^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:151:15
+    |
+151 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:167:15
+    |
+167 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:183:15
+    |
+183 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:199:15
+    |
+199 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:215:15
+    |
+215 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:231:15
+    |
+231 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:247:15
+    |
+247 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:263:15
+    |
+263 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:280:57
+    |
+280 |     let EXP007_RETURN_AT_MOST_DST_WORDS_ASSERTION = ret ≤ dst_words;
+    |                                                         ^
+
+found 17 errors
+ERROR: /home/chunj/rattle-todo-004/rattle/exp007r/BUILD.bazel:12:15: Running the bodies step of //exp007r:check failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //exp007r:check) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name check --threads 1 --output bazel-out/k8-fastbuild/bin/exp007r/check.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface ... (remaining 12 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: no token starts with this character
+  --> exp007r/src/check.rt:17:22
+   |
+17 |         if dst_words ≤ 0 { storage[0] == before[0] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:34:22
+   |
+34 |         if dst_words ≤ 1 { storage[1] == before[1] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:51:22
+   |
+51 |         if dst_words ≤ 2 { storage[2] == before[2] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:68:22
+   |
+68 |         if dst_words ≤ 3 { storage[3] == before[3] } else { true };
+   |                      ^
+
+error: no token starts with this character
+  --> exp007r/src/check.rt:85:22
+   |
+85 |         if dst_words ≤ 4 { storage[4] == before[4] } else { true };
+   |                      ^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:102:22
+    |
+102 |         if dst_words ≤ 5 { storage[5] == before[5] } else { true };
+    |                      ^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:119:22
+    |
+119 |         if dst_words ≤ 6 { storage[6] == before[6] } else { true };
+    |                      ^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:136:22
+    |
+136 |         if dst_words ≤ 7 { storage[7] == before[7] } else { true };
+    |                      ^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:151:15
+    |
+151 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:167:15
+    |
+167 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:183:15
+    |
+183 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:199:15
+    |
+199 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:215:15
+    |
+215 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:231:15
+    |
+231 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:247:15
+    |
+247 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no macro named `exp007_decode` is in scope
+   --> exp007r/src/check.rt:263:15
+    |
+263 |     let ret = r#impl::exp007_decode!(&input, input_len, &mut storage, dst_words);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: no token starts with this character
+   --> exp007r/src/check.rt:280:57
+    |
+280 |     let EXP007_RETURN_AT_MOST_DST_WORDS_ASSERTION = ret ≤ dst_words;
+    |                                                         ^
+
+found 17 errors
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.345s, Critical Path: 0.05s
+INFO: 8 processes: 3 internal, 5 linux-sandbox.
+ERROR: Build did NOT complete successfully

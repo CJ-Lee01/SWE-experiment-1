@@ -1,0 +1,105 @@
+fn main() {
+    let mut input = [0u8; 64];
+    input[0] = 0x78u8;
+    input[1] = 0x56u8;
+    input[2] = 0x34u8;
+    input[3] = 0x12u8;
+    input[4] = 0xefu8;
+    input[5] = 0xcdu8;
+    input[6] = 0xabu8;
+    input[7] = 0x89u8;
+
+    let mut zero_storage = [10u32; 16];
+    let zero_before = zero_storage;
+    let zero_ret = impl::exp007_decode!(&input, 0usize, &mut zero_storage, 4usize);
+    if zero_ret != 0usize {
+        core::process::abort();
+    }
+    if (zero_storage[0] != zero_before[0])
+        || (zero_storage[1] != zero_before[1])
+        || (zero_storage[2] != zero_before[2])
+        || (zero_storage[3] != zero_before[3])
+        || (zero_storage[4] != zero_before[4])
+        || (zero_storage[5] != zero_before[5])
+        || (zero_storage[6] != zero_before[6])
+        || (zero_storage[7] != zero_before[7])
+        || (zero_storage[8] != zero_before[8])
+        || (zero_storage[9] != zero_before[9])
+        || (zero_storage[10] != zero_before[10])
+        || (zero_storage[11] != zero_before[11])
+        || (zero_storage[12] != zero_before[12])
+        || (zero_storage[13] != zero_before[13])
+        || (zero_storage[14] != zero_before[14])
+        || (zero_storage[15] != zero_before[15])
+    {
+        core::process::abort();
+    }
+
+    let mut partial_storage = [10u32; 16];
+    let partial_before = partial_storage;
+    let partial_ret = impl::exp007_decode!(&input, 3usize, &mut partial_storage, 4usize);
+    if partial_ret != 0usize {
+        core::process::abort();
+    }
+    if partial_storage[0] != partial_before[0] {
+        core::process::abort();
+    }
+
+    let mut normal_storage = [10u32; 16];
+    let normal_before = normal_storage;
+    let normal_ret = impl::exp007_decode!(&input, 8usize, &mut normal_storage, 2usize);
+    if normal_ret != 2usize {
+        core::process::abort();
+    }
+    if normal_storage[0] != 0x12345678u32 {
+        core::process::abort();
+    }
+    if normal_storage[1] != 0x89abcdefu32 {
+        core::process::abort();
+    }
+    if (normal_storage[2] != normal_before[2])
+        || (normal_storage[3] != normal_before[3])
+        || (normal_storage[4] != normal_before[4])
+        || (normal_storage[5] != normal_before[5])
+        || (normal_storage[6] != normal_before[6])
+        || (normal_storage[7] != normal_before[7])
+        || (normal_storage[8] != normal_before[8])
+        || (normal_storage[9] != normal_before[9])
+        || (normal_storage[10] != normal_before[10])
+        || (normal_storage[11] != normal_before[11])
+        || (normal_storage[12] != normal_before[12])
+        || (normal_storage[13] != normal_before[13])
+        || (normal_storage[14] != normal_before[14])
+        || (normal_storage[15] != normal_before[15])
+    {
+        core::process::abort();
+    }
+
+    let mut bug_storage = [10u32; 16];
+    let bug_before = bug_storage;
+    let bug_ret = impl::exp007_decode!(&input, 8usize, &mut bug_storage, 1usize);
+    if bug_ret != 1usize {
+        core::process::abort();
+    }
+    if bug_storage[0] != 0x12345678u32 {
+        core::process::abort();
+    }
+    let changed = (bug_storage[1] != bug_before[1])
+        || (bug_storage[2] != bug_before[2])
+        || (bug_storage[3] != bug_before[3])
+        || (bug_storage[4] != bug_before[4])
+        || (bug_storage[5] != bug_before[5])
+        || (bug_storage[6] != bug_before[6])
+        || (bug_storage[7] != bug_before[7])
+        || (bug_storage[8] != bug_before[8])
+        || (bug_storage[9] != bug_before[9])
+        || (bug_storage[10] != bug_before[10])
+        || (bug_storage[11] != bug_before[11])
+        || (bug_storage[12] != bug_before[12])
+        || (bug_storage[13] != bug_before[13])
+        || (bug_storage[14] != bug_before[14])
+        || (bug_storage[15] != bug_before[15]);
+    if !changed {
+        core::process::abort();
+    }
+}

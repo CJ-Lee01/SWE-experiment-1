@@ -1,0 +1,33 @@
+load("//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "macros_target",
+    root = "src/macros_target.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+rattle_library(
+    name = "macros_safe",
+    root = "src/macros_safe.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+rattle_library(
+    name = "check_target",
+    root = "src/check_target.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":macros_target", "//library/std"],
+)
+
+rattle_library(
+    name = "check_safe",
+    root = "src/check_safe.rt",
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":macros_safe", "//library/std"],
+)

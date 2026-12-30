@@ -1,0 +1,42 @@
+#[total]
+pub fn decode_probe(
+    input: &[u8; 16],
+    input_len: usize,
+    dst: &mut [u32; 8],
+    cap: usize,
+) -> usize
+    requires { input_len ≤ 16 × cap ≤ 4 }
+{
+    let total = input_len / 4;
+    let count = if total < cap { total } else { cap };
+    if count > 0 {
+        dst[0] = input[0] as u32;
+    }
+    count
+}
+
+#[total]
+pub fn verify_probe(
+    input: [u8; 16],
+    input_len: usize,
+    cap: usize,
+    mut dst: [u32; 8],
+)
+    requires { input_len ≤ 16 × cap ≤ 4 }
+{
+    let before = dst;
+    let ret = decode_probe(&input, input_len, &mut dst, cap);
+    let guards_ok =
+        ((cap <= 0) || (dst[0] == before[0])) &&
+        ((cap <= 1) || (dst[1] == before[1])) &&
+        ((cap <= 2) || (dst[2] == before[2])) &&
+        ((cap <= 3) || (dst[3] == before[3])) &&
+        ((cap <= 4) || (dst[4] == before[4])) &&
+        ((cap <= 5) || (dst[5] == before[5])) &&
+        ((cap <= 6) || (dst[6] == before[6])) &&
+        ((cap <= 7) || (dst[7] == before[7]));
+    let EXP007_PROBE_GUARDS_UNCHANGED = guards_ok;
+    assert!(EXP007_PROBE_GUARDS_UNCHANGED);
+    let EXP007_PROBE_RETURN_BOUND = ret <= cap;
+    assert!(EXP007_PROBE_RETURN_BOUND);
+}

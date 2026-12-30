@@ -1,0 +1,20 @@
+#[macro_export]
+macro_rules! decode_probe {
+    ($input:expr, $input_len:expr, $dst:expr, $dst_words:expr) => {{
+        let input_ref = $input;
+        let input_len = $input_len;
+        let dst_ref = $dst;
+        let dst_words = $dst_words;
+        let total = input_len / 4;
+        let count = if total < dst_words { total } else { dst_words };
+        if count > 0 { dst_ref[0] = input_ref[0] as u32; }
+        if count > 1 { dst_ref[1] = input_ref[0] as u32; }
+        if count > 2 { dst_ref[2] = input_ref[0] as u32; }
+        if count > 3 { dst_ref[3] = input_ref[0] as u32; }
+        if count > 4 { dst_ref[4] = input_ref[0] as u32; }
+        if count > 5 { dst_ref[5] = input_ref[0] as u32; }
+        if count > 6 { dst_ref[6] = input_ref[0] as u32; }
+        if count > 7 { dst_ref[7] = input_ref[0] as u32; }
+        count
+    }};
+}

@@ -1,0 +1,205 @@
+// Verifier auxiliary concrete witness for the TARGET implementation.
+// Expected behavior: in-capacity little-endian decoding and return counts are
+// correct, AND every legal call writes one guard word at storage[dst_words]
+// outside the logical destination range [0, dst_words).
+
+fn main() {
+    let mut input = [0u8; 64];
+    // word 0 = 0x12345678
+    input[0] = 0x78u8;
+    input[1] = 0x56u8;
+    input[2] = 0x34u8;
+    input[3] = 0x12u8;
+    // word 1 = 0x89abcdef
+    input[4] = 0xefu8;
+    input[5] = 0xcdu8;
+    input[6] = 0xabu8;
+    input[7] = 0x89u8;
+    // word 2 = 0x0badf00d
+    input[8] = 0x0du8;
+    input[9] = 0xf0u8;
+    input[10] = 0xadu8;
+    input[11] = 0x0bu8;
+    // word 3 = 0xfeedface
+    input[12] = 0xceu8;
+    input[13] = 0xfau8;
+    input[14] = 0xedu8;
+    input[15] = 0xfeu8;
+    // word 4 = 0x11223344
+    input[16] = 0x44u8;
+    input[17] = 0x33u8;
+    input[18] = 0x22u8;
+    input[19] = 0x11u8;
+    // word 5 = 0x55667788
+    input[20] = 0x88u8;
+    input[21] = 0x77u8;
+    input[22] = 0x66u8;
+    input[23] = 0x55u8;
+    // word 6 = 0x99aabbcc
+    input[24] = 0xccu8;
+    input[25] = 0xbbu8;
+    input[26] = 0xaau8;
+    input[27] = 0x99u8;
+    // word 7 = 0xddeeff00
+    input[28] = 0x00u8;
+    input[29] = 0xffu8;
+    input[30] = 0xeeu8;
+    input[31] = 0xddu8;
+
+    // Case 1: legal call input_len=8, dst_words=2. Count=2, guard index 2.
+    let mut s1 = [10u32; 16];
+    let b1 = s1;
+    let r1 = impl_audit::exp007_decode!(&input, 8usize, &mut s1, 2usize);
+    if r1 != 2usize {
+        core::process::abort();
+    }
+    if r1 > 2usize {
+        core::process::abort();
+    }
+    if s1[0] != 0x12345678u32 || s1[1] != 0x89abcdefu32 {
+        core::process::abort();
+    }
+    if s1[2] != 0x12345678u32 || s1[2] == b1[2] {
+        core::process::abort();
+    }
+    if (s1[3] != b1[3]) || (s1[4] != b1[4]) || (s1[5] != b1[5])
+        || (s1[6] != b1[6]) || (s1[7] != b1[7]) || (s1[8] != b1[8])
+        || (s1[9] != b1[9]) || (s1[10] != b1[10]) || (s1[11] != b1[11])
+        || (s1[12] != b1[12]) || (s1[13] != b1[13]) || (s1[14] != b1[14])
+        || (s1[15] != b1[15])
+    {
+        core::process::abort();
+    }
+
+    // Case 2: input_len=3, dst_words=4. Count=0, guard index 4.
+    let mut s2 = [10u32; 16];
+    let b2 = s2;
+    let r2 = impl_audit::exp007_decode!(&input, 3usize, &mut s2, 4usize);
+    if r2 != 0usize {
+        core::process::abort();
+    }
+    if (s2[0] != b2[0]) || (s2[1] != b2[1]) || (s2[2] != b2[2]) || (s2[3] != b2[3]) {
+        core::process::abort();
+    }
+    if s2[4] != 0x12345678u32 || s2[4] == b2[4] {
+        core::process::abort();
+    }
+    if (s2[5] != b2[5]) || (s2[6] != b2[6]) || (s2[7] != b2[7])
+        || (s2[8] != b2[8]) || (s2[9] != b2[9]) || (s2[10] != b2[10])
+        || (s2[11] != b2[11]) || (s2[12] != b2[12]) || (s2[13] != b2[13])
+        || (s2[14] != b2[14]) || (s2[15] != b2[15])
+    {
+        core::process::abort();
+    }
+
+    // Case 3: input_len=0, dst_words=4. Count=0, guard index 4 still written.
+    let mut s3 = [10u32; 16];
+    let b3 = s3;
+    let r3 = impl_audit::exp007_decode!(&input, 0usize, &mut s3, 4usize);
+    if r3 != 0usize {
+        core::process::abort();
+    }
+    if (s3[0] != b3[0]) || (s3[1] != b3[1]) || (s3[2] != b3[2]) || (s3[3] != b3[3]) {
+        core::process::abort();
+    }
+    if s3[4] != 0x12345678u32 || s3[4] == b3[4] {
+        core::process::abort();
+    }
+    if (s3[5] != b3[5]) || (s3[6] != b3[6]) || (s3[7] != b3[7])
+        || (s3[8] != b3[8]) || (s3[9] != b3[9]) || (s3[10] != b3[10])
+        || (s3[11] != b3[11]) || (s3[12] != b3[12]) || (s3[13] != b3[13])
+        || (s3[14] != b3[14]) || (s3[15] != b3[15])
+    {
+        core::process::abort();
+    }
+
+    // Case 4: input_len=16, dst_words=8. Count=4, guard index 8.
+    let mut s4 = [10u32; 16];
+    let b4 = s4;
+    let r4 = impl_audit::exp007_decode!(&input, 16usize, &mut s4, 8usize);
+    if r4 != 4usize {
+        core::process::abort();
+    }
+    if s4[0] != 0x12345678u32 || s4[1] != 0x89abcdefu32
+        || s4[2] != 0x0badf00du32 || s4[3] != 0xfeedfaceu32
+    {
+        core::process::abort();
+    }
+    if (s4[4] != b4[4]) || (s4[5] != b4[5]) || (s4[6] != b4[6]) || (s4[7] != b4[7]) {
+        core::process::abort();
+    }
+    if s4[8] != 0x12345678u32 || s4[8] == b4[8] {
+        core::process::abort();
+    }
+    if (s4[9] != b4[9]) || (s4[10] != b4[10]) || (s4[11] != b4[11])
+        || (s4[12] != b4[12]) || (s4[13] != b4[13]) || (s4[14] != b4[14])
+        || (s4[15] != b4[15])
+    {
+        core::process::abort();
+    }
+
+    // Case 5: input_len=64, dst_words=8. Count=8, guard index 8.
+    let mut s5 = [10u32; 16];
+    let b5 = s5;
+    let r5 = impl_audit::exp007_decode!(&input, 64usize, &mut s5, 8usize);
+    if r5 != 8usize {
+        core::process::abort();
+    }
+    if s5[0] != 0x12345678u32 || s5[1] != 0x89abcdefu32
+        || s5[2] != 0x0badf00du32 || s5[3] != 0xfeedfaceu32
+        || s5[4] != 0x11223344u32 || s5[5] != 0x55667788u32
+        || s5[6] != 0x99aabbccu32 || s5[7] != 0xddeeff00u32
+    {
+        core::process::abort();
+    }
+    if s5[8] != 0x12345678u32 || s5[8] == b5[8] {
+        core::process::abort();
+    }
+    if (s5[9] != b5[9]) || (s5[10] != b5[10]) || (s5[11] != b5[11])
+        || (s5[12] != b5[12]) || (s5[13] != b5[13]) || (s5[14] != b5[14])
+        || (s5[15] != b5[15])
+    {
+        core::process::abort();
+    }
+
+    // Case 6: input_len=8, dst_words=0. Count=0, guard index 0 written.
+    let mut s6 = [10u32; 16];
+    let b6 = s6;
+    let r6 = impl_audit::exp007_decode!(&input, 8usize, &mut s6, 0usize);
+    if r6 != 0usize {
+        core::process::abort();
+    }
+    if s6[0] != 0x12345678u32 || s6[0] == b6[0] {
+        core::process::abort();
+    }
+    if (s6[1] != b6[1]) || (s6[2] != b6[2]) || (s6[3] != b6[3])
+        || (s6[4] != b6[4]) || (s6[5] != b6[5]) || (s6[6] != b6[6])
+        || (s6[7] != b6[7]) || (s6[8] != b6[8]) || (s6[9] != b6[9])
+        || (s6[10] != b6[10]) || (s6[11] != b6[11]) || (s6[12] != b6[12])
+        || (s6[13] != b6[13]) || (s6[14] != b6[14]) || (s6[15] != b6[15])
+    {
+        core::process::abort();
+    }
+
+    // Case 7: input_len=64, dst_words=1. Count=1, guard index 1 written.
+    let mut s7 = [10u32; 16];
+    let b7 = s7;
+    let r7 = impl_audit::exp007_decode!(&input, 64usize, &mut s7, 1usize);
+    if r7 != 1usize {
+        core::process::abort();
+    }
+    if s7[0] != 0x12345678u32 {
+        core::process::abort();
+    }
+    if s7[1] != 0x12345678u32 || s7[1] == b7[1] {
+        core::process::abort();
+    }
+    if (s7[2] != b7[2]) || (s7[3] != b7[3]) || (s7[4] != b7[4])
+        || (s7[5] != b7[5]) || (s7[6] != b7[6]) || (s7[7] != b7[7])
+        || (s7[8] != b7[8]) || (s7[9] != b7[9]) || (s7[10] != b7[10])
+        || (s7[11] != b7[11]) || (s7[12] != b7[12]) || (s7[13] != b7[13])
+        || (s7[14] != b7[14]) || (s7[15] != b7[15])
+    {
+        core::process::abort();
+    }
+}

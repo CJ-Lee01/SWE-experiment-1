@@ -1,0 +1,160 @@
+#[total]
+pub fn verify_probe(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 24],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = macros_safe::decode_probe!(&input, input_len, &mut storage, dst_words);
+    let EXP007_DST_GUARD_0_UNCHANGED = (dst_words > 0) || (storage[0] == before[0]);
+    assert!(EXP007_DST_GUARD_0_UNCHANGED);
+    let EXP007_DST_GUARD_1_UNCHANGED = (dst_words > 1) || (storage[1] == before[1]);
+    assert!(EXP007_DST_GUARD_1_UNCHANGED);
+    let EXP007_DST_GUARD_2_UNCHANGED = (dst_words > 2) || (storage[2] == before[2]);
+    assert!(EXP007_DST_GUARD_2_UNCHANGED);
+    let EXP007_DST_GUARD_3_UNCHANGED = (dst_words > 3) || (storage[3] == before[3]);
+    assert!(EXP007_DST_GUARD_3_UNCHANGED);
+    let EXP007_DST_GUARD_4_UNCHANGED = (dst_words > 4) || (storage[4] == before[4]);
+    assert!(EXP007_DST_GUARD_4_UNCHANGED);
+    let EXP007_DST_GUARD_5_UNCHANGED = (dst_words > 5) || (storage[5] == before[5]);
+    assert!(EXP007_DST_GUARD_5_UNCHANGED);
+    let EXP007_DST_GUARD_6_UNCHANGED = (dst_words > 6) || (storage[6] == before[6]);
+    assert!(EXP007_DST_GUARD_6_UNCHANGED);
+    let EXP007_DST_GUARD_7_UNCHANGED = (dst_words > 7) || (storage[7] == before[7]);
+    assert!(EXP007_DST_GUARD_7_UNCHANGED);
+    let EXP007_DST_GUARD_8_UNCHANGED = storage[8] == before[8];
+    assert!(EXP007_DST_GUARD_8_UNCHANGED);
+    let EXP007_DST_GUARD_9_UNCHANGED = storage[9] == before[9];
+    assert!(EXP007_DST_GUARD_9_UNCHANGED);
+    let EXP007_DST_GUARD_10_UNCHANGED = storage[10] == before[10];
+    assert!(EXP007_DST_GUARD_10_UNCHANGED);
+    let EXP007_DST_GUARD_11_UNCHANGED = storage[11] == before[11];
+    assert!(EXP007_DST_GUARD_11_UNCHANGED);
+    let EXP007_DST_GUARD_12_UNCHANGED = storage[12] == before[12];
+    assert!(EXP007_DST_GUARD_12_UNCHANGED);
+    let EXP007_DST_GUARD_13_UNCHANGED = storage[13] == before[13];
+    assert!(EXP007_DST_GUARD_13_UNCHANGED);
+    let EXP007_DST_GUARD_14_UNCHANGED = storage[14] == before[14];
+    assert!(EXP007_DST_GUARD_14_UNCHANGED);
+    let EXP007_DST_GUARD_15_UNCHANGED = storage[15] == before[15];
+    assert!(EXP007_DST_GUARD_15_UNCHANGED);
+    let EXP007_DST_GUARD_16_UNCHANGED = storage[16] == before[16];
+    assert!(EXP007_DST_GUARD_16_UNCHANGED);
+    let EXP007_DST_GUARD_17_UNCHANGED = storage[17] == before[17];
+    assert!(EXP007_DST_GUARD_17_UNCHANGED);
+    let EXP007_DST_GUARD_18_UNCHANGED = storage[18] == before[18];
+    assert!(EXP007_DST_GUARD_18_UNCHANGED);
+    let EXP007_DST_GUARD_19_UNCHANGED = storage[19] == before[19];
+    assert!(EXP007_DST_GUARD_19_UNCHANGED);
+    let EXP007_DST_GUARD_20_UNCHANGED = storage[20] == before[20];
+    assert!(EXP007_DST_GUARD_20_UNCHANGED);
+    let EXP007_DST_GUARD_21_UNCHANGED = storage[21] == before[21];
+    assert!(EXP007_DST_GUARD_21_UNCHANGED);
+    let EXP007_DST_GUARD_22_UNCHANGED = storage[22] == before[22];
+    assert!(EXP007_DST_GUARD_22_UNCHANGED);
+    let EXP007_DST_GUARD_23_UNCHANGED = storage[23] == before[23];
+    assert!(EXP007_DST_GUARD_23_UNCHANGED);
+    let EXP007_RETURN_BOUND = ret <= dst_words;
+    assert!(EXP007_RETURN_BOUND);
+}
+
+#[total]
+pub fn minimal_no_write(storage_in: [u32; 24]) {
+    let storage = storage_in;
+    let EXP007_MIN_NO_WRITE_UNCHANGED = storage[23] == storage_in[23];
+    assert!(EXP007_MIN_NO_WRITE_UNCHANGED);
+}
+
+#[total]
+pub fn minimal_one_write(storage_in: [u32; 24]) {
+    let mut storage = storage_in;
+    let before = storage;
+    storage[0] = 7u32;
+    let EXP007_MIN_ONE_WRITE_UNCHANGED = storage[23] == before[23];
+    assert!(EXP007_MIN_ONE_WRITE_UNCHANGED);
+}
+
+#[total]
+pub fn minimal_cond_one(flag: bool, storage_in: [u32; 24]) {
+    let mut storage = storage_in;
+    let before = storage;
+    if flag {
+        storage[0] = 7u32;
+    }
+    let EXP007_MIN_COND_ONE_UNCHANGED = storage[23] == before[23];
+    assert!(EXP007_MIN_COND_ONE_UNCHANGED);
+}
+
+#[total]
+pub fn minimal_eight_writes(storage_in: [u32; 24], count: usize)
+    requires { count ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    if count > 0 { storage[0] = 7u32; }
+    if count > 1 { storage[1] = 7u32; }
+    if count > 2 { storage[2] = 7u32; }
+    if count > 3 { storage[3] = 7u32; }
+    if count > 4 { storage[4] = 7u32; }
+    if count > 5 { storage[5] = 7u32; }
+    if count > 6 { storage[6] = 7u32; }
+    if count > 7 { storage[7] = 7u32; }
+    let EXP007_MIN_EIGHT_GUARD_23_UNCHANGED = storage[23] == before[23];
+    assert!(EXP007_MIN_EIGHT_GUARD_23_UNCHANGED);
+    let EXP007_MIN_EIGHT_GUARD_1_UNCHANGED = (count > 1) || (storage[1] == before[1]);
+    assert!(EXP007_MIN_EIGHT_GUARD_1_UNCHANGED);
+}
+
+#[total]
+pub fn verify_probe_23(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 24],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = macros_safe::decode_probe!(&input, input_len, &mut storage, dst_words);
+    let EXP007_ISOLATED_GUARD_23_UNCHANGED = storage[23] == before[23];
+    assert!(EXP007_ISOLATED_GUARD_23_UNCHANGED);
+    let EXP007_ISOLATED_RETURN_BOUND = ret <= dst_words;
+    assert!(EXP007_ISOLATED_RETURN_BOUND);
+}
+
+#[total]
+pub fn verify_probe_guard_1(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 24],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = macros_safe::decode_probe!(&input, input_len, &mut storage, dst_words);
+    let EXP007_ISOLATED_GUARD_1_UNCHANGED = (dst_words > 1) || (storage[1] == before[1]);
+    assert!(EXP007_ISOLATED_GUARD_1_UNCHANGED);
+}
+
+#[total]
+pub fn verify_probe_guard_8(
+    input: [u8; 64],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 24],
+)
+    requires { input_len ≤ 64 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = macros_safe::decode_probe!(&input, input_len, &mut storage, dst_words);
+    let EXP007_ISOLATED_GUARD_8_UNCHANGED = (dst_words > 8) || (storage[8] == before[8]);
+    assert!(EXP007_ISOLATED_GUARD_8_UNCHANGED);
+}

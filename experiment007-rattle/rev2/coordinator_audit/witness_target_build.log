@@ -1,0 +1,13 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp007raudit:witness (1 packages loaded, 0 targets configured)
+Analyzing: target //exp007raudit:witness (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp007raudit:witness (1 packages loaded, 8 targets configured).
+INFO: Found 1 target...
+Target //exp007raudit:witness up-to-date:
+  bazel-bin/exp007raudit/witness
+INFO: Elapsed time: 0.490s, Critical Path: 0.11s
+INFO: 12 processes: 5 internal, 7 linux-sandbox.
+INFO: Build completed successfully, 12 total actions

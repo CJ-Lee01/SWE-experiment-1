@@ -1,0 +1,4 @@
+pub from Rattle.core.specs.Lemmas.Auto use auto
+pub from Rattle.core.specs.Lemmas.Unsafe.Elements use at_set_other, at_set_same
+
+pub ruleset default_tactic = (auto, at_set_same, at_set_other)
