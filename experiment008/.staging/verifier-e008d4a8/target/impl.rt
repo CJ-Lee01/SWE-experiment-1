@@ -1,0 +1,46 @@
+#[macro_export]
+macro_rules! exp008_copy {
+    ($input:expr, $input_len:expr, $dst:expr, $dst_words:expr) => {{
+        let src: &[u32; 16] = $input;
+        let dst: &mut [u32; 16] = $dst;
+        let input_len: usize = $input_len;
+        let dst_words: usize = $dst_words;
+        let count: usize = if input_len < dst_words {
+            input_len
+        } else {
+            dst_words
+        };
+
+        if count > 0 {
+            (*dst)[0] = (*src)[0];
+        }
+        if count > 1 {
+            (*dst)[1] = (*src)[1];
+        }
+        if count > 2 {
+            (*dst)[2] = (*src)[2];
+        }
+        if count > 3 {
+            (*dst)[3] = (*src)[3];
+        }
+        if count > 4 {
+            (*dst)[4] = (*src)[4];
+        }
+        if count > 5 {
+            (*dst)[5] = (*src)[5];
+        }
+        if count > 6 {
+            (*dst)[6] = (*src)[6];
+        }
+        if count > 7 {
+            (*dst)[7] = (*src)[7];
+        }
+
+        /* Unconditional terminator store: when count == dst_words this writes
+           at index dst_words, outside the logical destination [0, dst_words)
+           while remaining inside the physical [u32; 16] array. */
+        (*dst)[count] = 0u32;
+
+        count
+    }};
+}

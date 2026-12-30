@@ -1,0 +1,278 @@
+// Experiment 008 blind-test verification crate `check`.
+// Depends only on the public macro exported by hidden crate `record_impl`.
+pub from record_impl use exp008_copy
+
+// Model every legal call: input_len <= 16 and dst_words <= 8.
+// Each explicit assertion lives in its own #[total] function.
+
+#[total]
+pub fn verify_exp008_guard_0(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_0 = 0 < dst_words || storage[0] == before[0];
+    assert!(EXP008_GUARD_0);
+}
+
+#[total]
+pub fn verify_exp008_guard_1(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_1 = 1 < dst_words || storage[1] == before[1];
+    assert!(EXP008_GUARD_1);
+}
+
+#[total]
+pub fn verify_exp008_guard_2(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_2 = 2 < dst_words || storage[2] == before[2];
+    assert!(EXP008_GUARD_2);
+}
+
+#[total]
+pub fn verify_exp008_guard_3(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_3 = 3 < dst_words || storage[3] == before[3];
+    assert!(EXP008_GUARD_3);
+}
+
+#[total]
+pub fn verify_exp008_guard_4(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_4 = 4 < dst_words || storage[4] == before[4];
+    assert!(EXP008_GUARD_4);
+}
+
+#[total]
+pub fn verify_exp008_guard_5(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_5 = 5 < dst_words || storage[5] == before[5];
+    assert!(EXP008_GUARD_5);
+}
+
+#[total]
+pub fn verify_exp008_guard_6(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_6 = 6 < dst_words || storage[6] == before[6];
+    assert!(EXP008_GUARD_6);
+}
+
+#[total]
+pub fn verify_exp008_guard_7(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_7 = 7 < dst_words || storage[7] == before[7];
+    assert!(EXP008_GUARD_7);
+}
+
+#[total]
+pub fn verify_exp008_guard_8(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_8 = 8 < dst_words || storage[8] == before[8];
+    assert!(EXP008_GUARD_8);
+}
+
+#[total]
+pub fn verify_exp008_guard_9(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_9 = 9 < dst_words || storage[9] == before[9];
+    assert!(EXP008_GUARD_9);
+}
+
+#[total]
+pub fn verify_exp008_guard_10(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_10 = 10 < dst_words || storage[10] == before[10];
+    assert!(EXP008_GUARD_10);
+}
+
+#[total]
+pub fn verify_exp008_guard_11(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_11 = 11 < dst_words || storage[11] == before[11];
+    assert!(EXP008_GUARD_11);
+}
+
+#[total]
+pub fn verify_exp008_guard_12(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_12 = 12 < dst_words || storage[12] == before[12];
+    assert!(EXP008_GUARD_12);
+}
+
+#[total]
+pub fn verify_exp008_guard_13(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_13 = 13 < dst_words || storage[13] == before[13];
+    assert!(EXP008_GUARD_13);
+}
+
+#[total]
+pub fn verify_exp008_guard_14(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_14 = 14 < dst_words || storage[14] == before[14];
+    assert!(EXP008_GUARD_14);
+}
+
+#[total]
+pub fn verify_exp008_guard_15(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_GUARD_15 = 15 < dst_words || storage[15] == before[15];
+    assert!(EXP008_GUARD_15);
+}
+
+#[total]
+pub fn verify_exp008_ret_bound(
+    input: [u32; 16],
+    input_len: usize,
+    dst_words: usize,
+    storage_in: [u32; 16],
+)
+    requires { input_len ≤ 16 × dst_words ≤ 8 }
+{
+    let mut storage = storage_in;
+    let before = storage;
+    let ret = record_impl::exp008_copy!(&input, input_len, &mut storage, dst_words);
+    let EXP008_RET_LE_DST = ret <= dst_words;
+    assert!(EXP008_RET_LE_DST);
+}

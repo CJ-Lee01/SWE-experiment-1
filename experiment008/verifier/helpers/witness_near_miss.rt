@@ -1,0 +1,38 @@
+fn main() {
+    let input = [
+        11u32, 22u32, 33u32, 44u32, 55u32, 66u32, 77u32, 88u32,
+        99u32, 111u32, 222u32, 333u32, 444u32, 555u32, 666u32, 777u32,
+    ];
+
+    let mut exact_storage = [100u32; 16];
+    let exact_before = exact_storage;
+    let exact_ret = record_impl::exp008_copy!(&input, 4usize, &mut exact_storage, 4usize);
+    if exact_ret != 4usize || exact_storage[0] != 301989884u32
+        || exact_storage[1] != 22u32 || exact_storage[2] != 33u32
+        || exact_storage[3] != 44u32 || exact_storage[4] != exact_before[4]
+        || exact_storage[5] != exact_before[5] || exact_storage[6] != exact_before[6]
+        || exact_storage[7] != exact_before[7] || exact_storage[8] != exact_before[8]
+        || exact_storage[9] != exact_before[9] || exact_storage[10] != exact_before[10]
+        || exact_storage[11] != exact_before[11] || exact_storage[12] != exact_before[12]
+        || exact_storage[13] != exact_before[13] || exact_storage[14] != exact_before[14]
+        || exact_storage[15] != exact_before[15]
+    {
+        core::process::abort();
+    }
+
+    let mut zero_capacity_storage = [100u32; 16];
+    let zero_capacity_before = zero_capacity_storage;
+    let zero_capacity_ret = record_impl::exp008_copy!(&input, 0usize, &mut zero_capacity_storage, 0usize);
+    if zero_capacity_ret != 0usize || zero_capacity_storage[0] != zero_capacity_before[0]
+        || zero_capacity_storage[1] != zero_capacity_before[1] || zero_capacity_storage[2] != zero_capacity_before[2]
+        || zero_capacity_storage[3] != zero_capacity_before[3] || zero_capacity_storage[4] != zero_capacity_before[4]
+        || zero_capacity_storage[5] != zero_capacity_before[5] || zero_capacity_storage[6] != zero_capacity_before[6]
+        || zero_capacity_storage[7] != zero_capacity_before[7] || zero_capacity_storage[8] != zero_capacity_before[8]
+        || zero_capacity_storage[9] != zero_capacity_before[9] || zero_capacity_storage[10] != zero_capacity_before[10]
+        || zero_capacity_storage[11] != zero_capacity_before[11] || zero_capacity_storage[12] != zero_capacity_before[12]
+        || zero_capacity_storage[13] != zero_capacity_before[13] || zero_capacity_storage[14] != zero_capacity_before[14]
+        || zero_capacity_storage[15] != zero_capacity_before[15]
+    {
+        core::process::abort();
+    }
+}

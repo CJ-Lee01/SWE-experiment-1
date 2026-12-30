@@ -1,0 +1,9 @@
+goal assert!abort-else-EXP008_GUARD_0-allowed
+goal assert!abort-else-EXP008_GUARD_1-allowed
+goal assert!abort-else-EXP008_GUARD_2-allowed
+goal assert!abort-else-EXP008_GUARD_3-allowed
+goal assert!abort-else-EXP008_GUARD_4-allowed
+goal assert!abort-else-EXP008_GUARD_5-allowed
+goal assert!abort-else-EXP008_GUARD_6-allowed
+goal assert!abort-else-EXP008_GUARD_7-allowed
+goal assert!abort-else-EXP008_GUARD_8-allowed

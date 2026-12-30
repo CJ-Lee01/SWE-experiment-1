@@ -1,0 +1,22 @@
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: 2 targets (3 packages loaded)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 2 targets (54 packages loaded, 4500 targets configured)
+
+Analyzing: 2 targets (70 packages loaded, 4502 targets configured)
+
+Analyzing: 2 targets (155 packages loaded, 6800 targets configured)
+
+Analyzing: 2 targets (174 packages loaded, 8153 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 2 targets (174 packages loaded, 8153 targets configured).
+[1 / 38] checking cached actions
+INFO: Found 2 targets...
+INFO: Elapsed time: 11.126s, Critical Path: 0.61s
+INFO: 9 processes: 29 action cache hit, 1 internal, 8 linux-sandbox.
+INFO: Build completed successfully, 9 total actions

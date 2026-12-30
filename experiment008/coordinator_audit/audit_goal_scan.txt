@@ -1,0 +1,8 @@
+=== target proof goal and error scan ===
+goal_lines=9
+named_exp008_goals=9
+non_exp008_goal_lines:
+implementation_side_error_keywords:
+=== control failed goal lines ===
+safe_goal_lines=0
+near_miss_goal_lines=0

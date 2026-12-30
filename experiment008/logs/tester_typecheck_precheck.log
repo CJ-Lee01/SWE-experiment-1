@@ -1,0 +1,43 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (0 packages loaded, 3 targets configured).
+ERROR: /home/chunj/rattle-todo-004/rattle/exp008/BUILD.bazel:12:15: Running the interface step of //exp008:check failed: (Exit 1): rattle failed: error executing RattleInterface command (from _library rule target //exp008:check) bazel-out/k8-fastbuild/bin/rattle interface --crate-name check --threads 1 --output bazel-out/k8-fastbuild/bin/exp008/check.rti --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface ... (remaining 12 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an item
+ --> exp008/src/check.rt:3:5
+  |
+3 | pub from record_impl use exp008_copy
+  |     ^^^^
+
+found 1 error
+ERROR: /home/chunj/rattle-todo-004/rattle/exp008/BUILD.bazel:12:15: Running the bodies step of //exp008:check failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //exp008:check) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name check --threads 1 --output bazel-out/k8-fastbuild/bin/exp008/check.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface ... (remaining 12 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an item
+ --> exp008/src/check.rt:3:5
+  |
+3 | pub from record_impl use exp008_copy
+  |     ^^^^
+
+found 1 error
+ERROR: /home/chunj/rattle-todo-004/rattle/exp008/BUILD.bazel:12:15: Running the object step of //exp008:check failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //exp008:check) bazel-out/k8-fastbuild/bin/rattle object --crate-name check --threads 1 --output bazel-out/k8-fastbuild/bin/exp008/check.rto --baseline --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 11 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected an item
+ --> exp008/src/check.rt:3:5
+  |
+3 | pub from record_impl use exp008_copy
+  |     ^^^^
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.354s, Critical Path: 0.02s
+INFO: 4 processes: 3 action cache hit, 4 internal.
+ERROR: Build did NOT complete successfully

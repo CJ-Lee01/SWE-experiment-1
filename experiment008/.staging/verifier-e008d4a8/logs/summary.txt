@@ -1,0 +1,13 @@
+witness_target_build_rc=0
+witness_target_run_rc=0
+witness_safe_build_rc=0
+witness_safe_run_rc=0
+witness_near_miss_build_rc=0
+witness_near_miss_run_rc=0
+typecheck_target_rc=0
+target_proof_rc=1
+target_named_goal_count=9
+typecheck_safe_rc=0
+safe_proof_rc=0
+typecheck_near_miss_rc=0
+near_miss_proof_rc=0

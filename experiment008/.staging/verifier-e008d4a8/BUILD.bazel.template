@@ -1,0 +1,29 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "record_impl",
+    root = "src/impl.rt",
+    srcs = ["src/impl.rt"],
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = ["//library/std"],
+)
+
+rattle_library(
+    name = "check",
+    root = "src/check.rt",
+    srcs = ["src/check.rt"],
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":record_impl", "//library/std"],
+)
+
+rattle_binary(
+    name = "witness",
+    root = "src/witness.rt",
+    srcs = ["src/witness.rt"],
+    specs = ["specs/Lib.antt"],
+    proofs = ["proofs/Lib.antt"],
+    deps = [":record_impl", "//library/std"],
+    proved = False,
+)

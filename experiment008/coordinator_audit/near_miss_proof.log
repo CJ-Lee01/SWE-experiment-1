@@ -1,0 +1,71 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp008audit:check (0 packages loaded, 0 targets configured)
+Analyzing: target //exp008audit:check (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp008audit:check (0 packages loaded, 0 targets configured).
+[4 / 9] Checking the contracts of //exp008audit:check; 1s linux-sandbox ... (2 actions running)
+[7 / 9] Checking the theorem of //exp008audit:check; 0s linux-sandbox
+[8 / 9] [Prepa] Checking the typing of //exp008audit:check
+INFO: Found 1 target...
+Target //exp008audit:check up-to-date:
+  bazel-bin/library/core/core.rtb
+  bazel-bin/library/os/os.rtb
+  bazel-bin/library/access/access.rtb
+  bazel-bin/library/global/global.rtb
+  bazel-bin/library/alloc/alloc.rtb
+  bazel-bin/library/heap/heap.rtb
+  bazel-bin/library/std/std.rtb
+  bazel-bin/exp008audit/record_impl.rtb
+  bazel-bin/exp008audit/check.rtb
+  bazel-bin/library/core/core.rts
+  bazel-bin/library/os/os.rts
+  bazel-bin/library/access/access.rts
+  bazel-bin/library/global/global.rts
+  bazel-bin/library/alloc/alloc.rts
+  bazel-bin/library/heap/heap.rts
+  bazel-bin/library/std/std.rts
+  bazel-bin/exp008audit/record_impl.rts
+  bazel-bin/exp008audit/check.rts
+  bazel-bin/library/core/core.rtg
+  bazel-bin/library/os/os.rtg
+  bazel-bin/library/access/access.rtg
+  bazel-bin/library/global/global.rtg
+  bazel-bin/library/alloc/alloc.rtg
+  bazel-bin/library/heap/heap.rtg
+  bazel-bin/library/std/std.rtg
+  bazel-bin/exp008audit/record_impl.rtg
+  bazel-bin/exp008audit/check.rtg
+  bazel-bin/library/core/core.rto
+  bazel-bin/library/os/os.rto
+  bazel-bin/library/access/access.rto
+  bazel-bin/library/global/global.rto
+  bazel-bin/library/alloc/alloc.rto
+  bazel-bin/library/heap/heap.rto
+  bazel-bin/library/std/std.rto
+  bazel-bin/exp008audit/record_impl.rto
+  bazel-bin/exp008audit/check.rto
+  bazel-bin/exp008audit/check.rti
+  bazel-bin/exp008audit/check.rtc
+  bazel-bin/library/core/core.tests.theorem
+  bazel-bin/library/core/core.typing
+  bazel-bin/library/os/os.tests.theorem
+  bazel-bin/library/os/os.typing
+  bazel-bin/library/access/access.tests.theorem
+  bazel-bin/library/access/access.typing
+  bazel-bin/library/global/global.tests.theorem
+  bazel-bin/library/global/global.typing
+  bazel-bin/library/alloc/alloc.tests.theorem
+  bazel-bin/library/alloc/alloc.typing
+  bazel-bin/library/heap/heap.tests.theorem
+  bazel-bin/library/heap/heap.typing
+  bazel-bin/library/std/std.tests.theorem
+  bazel-bin/library/std/std.typing
+  bazel-bin/exp008audit/record_impl.tests.theorem
+  bazel-bin/exp008audit/record_impl.typing
+  bazel-bin/exp008audit/check.tests.theorem
+  bazel-bin/exp008audit/check.typing
+INFO: Elapsed time: 6.374s, Critical Path: 6.08s
+INFO: 8 processes: 1 action cache hit, 1 internal, 7 linux-sandbox.
+INFO: Build completed successfully, 8 total actions

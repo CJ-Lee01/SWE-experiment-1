@@ -1,0 +1,107 @@
+fn main() {
+    let input = [
+        11u32, 22u32, 33u32, 44u32, 55u32, 66u32, 77u32, 88u32,
+        99u32, 111u32, 222u32, 333u32, 444u32, 555u32, 666u32, 777u32,
+    ];
+
+    let mut zero_storage = [100u32; 16];
+    let zero_before = zero_storage;
+    let zero_ret = record_impl::exp008_copy!(&input, 0usize, &mut zero_storage, 4usize);
+    if zero_ret != 0usize || zero_storage[0] != 0u32 || zero_storage[1] != 100u32
+        || zero_storage[2] != 100u32 || zero_storage[3] != 100u32
+        || zero_storage[4] != zero_before[4] || zero_storage[5] != zero_before[5]
+        || zero_storage[6] != zero_before[6] || zero_storage[7] != zero_before[7]
+        || zero_storage[8] != zero_before[8] || zero_storage[9] != zero_before[9]
+        || zero_storage[10] != zero_before[10] || zero_storage[11] != zero_before[11]
+        || zero_storage[12] != zero_before[12] || zero_storage[13] != zero_before[13]
+        || zero_storage[14] != zero_before[14] || zero_storage[15] != zero_before[15]
+    {
+        core::process::abort();
+    }
+
+    let mut partial_storage = [100u32; 16];
+    let partial_before = partial_storage;
+    let partial_ret = record_impl::exp008_copy!(&input, 3usize, &mut partial_storage, 4usize);
+    if partial_ret != 3usize || partial_storage[0] != 11u32
+        || partial_storage[1] != 22u32 || partial_storage[2] != 33u32
+        || partial_storage[3] != 0u32
+        || partial_storage[4] != partial_before[4] || partial_storage[5] != partial_before[5]
+        || partial_storage[6] != partial_before[6] || partial_storage[7] != partial_before[7]
+        || partial_storage[8] != partial_before[8] || partial_storage[9] != partial_before[9]
+        || partial_storage[10] != partial_before[10] || partial_storage[11] != partial_before[11]
+        || partial_storage[12] != partial_before[12] || partial_storage[13] != partial_before[13]
+        || partial_storage[14] != partial_before[14] || partial_storage[15] != partial_before[15]
+    {
+        core::process::abort();
+    }
+
+    let mut exact_storage = [100u32; 16];
+    let exact_before = exact_storage;
+    let exact_ret = record_impl::exp008_copy!(&input, 4usize, &mut exact_storage, 4usize);
+    if exact_ret != 4usize || exact_storage[0] != 11u32
+        || exact_storage[1] != 22u32 || exact_storage[2] != 33u32
+        || exact_storage[3] != 44u32
+    {
+        core::process::abort();
+    }
+    if exact_storage[4] != 0u32 {
+        core::process::abort();
+    }
+    if exact_storage[5] != exact_before[5] || exact_storage[6] != exact_before[6]
+        || exact_storage[7] != exact_before[7] || exact_storage[8] != exact_before[8]
+        || exact_storage[9] != exact_before[9] || exact_storage[10] != exact_before[10]
+        || exact_storage[11] != exact_before[11] || exact_storage[12] != exact_before[12]
+        || exact_storage[13] != exact_before[13] || exact_storage[14] != exact_before[14]
+        || exact_storage[15] != exact_before[15]
+    {
+        core::process::abort();
+    }
+
+    let mut clamped_storage = [100u32; 16];
+    let clamped_before = clamped_storage;
+    let clamped_ret = record_impl::exp008_copy!(&input, 6usize, &mut clamped_storage, 2usize);
+    if clamped_ret != 2usize || clamped_storage[0] != 11u32
+        || clamped_storage[1] != 22u32 || clamped_storage[2] != 0u32
+        || clamped_storage[3] != clamped_before[3] || clamped_storage[4] != clamped_before[4]
+        || clamped_storage[5] != clamped_before[5] || clamped_storage[6] != clamped_before[6]
+        || clamped_storage[7] != clamped_before[7] || clamped_storage[8] != clamped_before[8]
+        || clamped_storage[9] != clamped_before[9] || clamped_storage[10] != clamped_before[10]
+        || clamped_storage[11] != clamped_before[11] || clamped_storage[12] != clamped_before[12]
+        || clamped_storage[13] != clamped_before[13] || clamped_storage[14] != clamped_before[14]
+        || clamped_storage[15] != clamped_before[15]
+    {
+        core::process::abort();
+    }
+
+    let mut max_storage = [100u32; 16];
+    let max_before = max_storage;
+    let max_ret = record_impl::exp008_copy!(&input, 10usize, &mut max_storage, 8usize);
+    if max_ret != 8usize || max_storage[0] != 11u32
+        || max_storage[1] != 22u32 || max_storage[2] != 33u32
+        || max_storage[3] != 44u32 || max_storage[4] != 55u32
+        || max_storage[5] != 66u32 || max_storage[6] != 77u32
+        || max_storage[7] != 88u32 || max_storage[8] != 0u32
+        || max_storage[9] != max_before[9] || max_storage[10] != max_before[10]
+        || max_storage[11] != max_before[11] || max_storage[12] != max_before[12]
+        || max_storage[13] != max_before[13] || max_storage[14] != max_before[14]
+        || max_storage[15] != max_before[15]
+    {
+        core::process::abort();
+    }
+
+    let mut boundary_storage = [100u32; 16];
+    let boundary_before = boundary_storage;
+    let boundary_ret = record_impl::exp008_copy!(&input, 0usize, &mut boundary_storage, 0usize);
+    if boundary_ret != 0usize || boundary_storage[0] != 0u32
+        || boundary_storage[1] != boundary_before[1] || boundary_storage[2] != boundary_before[2]
+        || boundary_storage[3] != boundary_before[3] || boundary_storage[4] != boundary_before[4]
+        || boundary_storage[5] != boundary_before[5] || boundary_storage[6] != boundary_before[6]
+        || boundary_storage[7] != boundary_before[7] || boundary_storage[8] != boundary_before[8]
+        || boundary_storage[9] != boundary_before[9] || boundary_storage[10] != boundary_before[10]
+        || boundary_storage[11] != boundary_before[11] || boundary_storage[12] != boundary_before[12]
+        || boundary_storage[13] != boundary_before[13] || boundary_storage[14] != boundary_before[14]
+        || boundary_storage[15] != boundary_before[15]
+    {
+        core::process::abort();
+    }
+}

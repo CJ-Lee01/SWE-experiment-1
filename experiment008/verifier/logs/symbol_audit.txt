@@ -1,0 +1,74 @@
+macro_references:
+record_impl::exp008_copy!
+assertion_names:
+EXP008_GUARD_0
+EXP008_GUARD_1
+EXP008_GUARD_10
+EXP008_GUARD_11
+EXP008_GUARD_12
+EXP008_GUARD_13
+EXP008_GUARD_14
+EXP008_GUARD_15
+EXP008_GUARD_2
+EXP008_GUARD_3
+EXP008_GUARD_4
+EXP008_GUARD_5
+EXP008_GUARD_6
+EXP008_GUARD_7
+EXP008_GUARD_8
+EXP008_GUARD_9
+EXP008_RETURN_LE_DST
+EXP008_guard_0
+EXP008_guard_1
+EXP008_guard_10
+EXP008_guard_11
+EXP008_guard_12
+EXP008_guard_13
+EXP008_guard_14
+EXP008_guard_15
+EXP008_guard_2
+EXP008_guard_3
+EXP008_guard_4
+EXP008_guard_5
+EXP008_guard_6
+EXP008_guard_7
+EXP008_guard_8
+EXP008_guard_9
+EXP008_return_bound
+verification_functions:
+pub fn verify_EXP008_guard_0(
+pub fn verify_EXP008_guard_1(
+pub fn verify_EXP008_guard_2(
+pub fn verify_EXP008_guard_3(
+pub fn verify_EXP008_guard_4(
+pub fn verify_EXP008_guard_5(
+pub fn verify_EXP008_guard_6(
+pub fn verify_EXP008_guard_7(
+pub fn verify_EXP008_guard_8(
+pub fn verify_EXP008_guard_9(
+pub fn verify_EXP008_guard_10(
+pub fn verify_EXP008_guard_11(
+pub fn verify_EXP008_guard_12(
+pub fn verify_EXP008_guard_13(
+pub fn verify_EXP008_guard_14(
+pub fn verify_EXP008_guard_15(
+pub fn verify_EXP008_return_bound(
+forbidden_loop_or_helper_scan:
+1:// Experiment 008 proof harness for record_impl::exp008_copy!
+5:pub fn verify_EXP008_guard_0(
+21:pub fn verify_EXP008_guard_1(
+37:pub fn verify_EXP008_guard_2(
+53:pub fn verify_EXP008_guard_3(
+69:pub fn verify_EXP008_guard_4(
+85:pub fn verify_EXP008_guard_5(
+101:pub fn verify_EXP008_guard_6(
+117:pub fn verify_EXP008_guard_7(
+133:pub fn verify_EXP008_guard_8(
+149:pub fn verify_EXP008_guard_9(
+165:pub fn verify_EXP008_guard_10(
+181:pub fn verify_EXP008_guard_11(
+197:pub fn verify_EXP008_guard_12(
+213:pub fn verify_EXP008_guard_13(
+229:pub fn verify_EXP008_guard_14(
+245:pub fn verify_EXP008_guard_15(
+261:pub fn verify_EXP008_return_bound(

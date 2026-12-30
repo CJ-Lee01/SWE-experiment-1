@@ -1,0 +1,1406 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp008:check (0 packages loaded, 0 targets configured)
+Analyzing: target //exp008:check (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp008:check (0 packages loaded, 0 targets configured).
+[3 / 9] Checking the theorem of //exp008:check.tests; 0s linux-sandbox ... (3 actions running)
+[5 / 9] Checking the theorem of //exp008:record_impl; 1s linux-sandbox ... (2 actions, 1 running)
+[7 / 9] Checking the theorem of //exp008:check; 1s linux-sandbox
+ERROR: /home/chunj/rattle-todo-004/rattle/exp008/BUILD.bazel:12:15: Checking the theorem of //exp008:check failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //exp008:check) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name check --output bazel-out/k8-fastbuild/bin/exp008/check.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify_guard_0` has goals that its tactic doesn't prove
+ --> exp008/src/check.rt:2:1
+  |
+2 | pub fn verify_guard_0(
+  | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt0 : { EXP008_GUARD_0_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt0-2 : { branch :
+        | inl way
+          if-dst_words-gt0 : { is : 0 < args.dst_words; }
+        | inr way
+          if-dst_words-gt0 : { is : args.dst_words ≤ 0; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 0 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_0_PRESERVED-is : after-if-dst_words-gt0.EXP008_GUARD_0_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt0 : { is : args.dst_words ≤ 0; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 0 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_0_PRESERVED-is : after-if-dst_words-gt0.EXP008_GUARD_0_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_0_PRESERVED : { is : after-if-dst_words-gt0.EXP008_GUARD_0_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_0_PRESERVED-allowed, line 14 : (⟦⊤⟧) → (verify_guard_0-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_0-assert!abort-else-EXP008_GUARD_0_PRESERVED-allowed-goal
+      pub verify_guard_0-assert!abort-else-EXP008_GUARD_0_PRESERVED-allowed {𝓁} : verify_guard_0-assert!abort-else-EXP008_GUARD_0_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_0-assert!abort-else-EXP008_GUARD_0_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_1` has goals that its tactic doesn't prove
+  --> exp008/src/check.rt:18:1
+   |
+18 | pub fn verify_guard_1(
+   | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt1 : { EXP008_GUARD_1_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt1-2 : { branch :
+        | inl way
+          if-dst_words-gt1 : { is : 1 < args.dst_words; }
+        | inr way
+          if-dst_words-gt1 : { is : args.dst_words ≤ 1; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 1 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 1 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_1_PRESERVED-is : after-if-dst_words-gt1.EXP008_GUARD_1_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt1 : { is : args.dst_words ≤ 1; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 1 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 1 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_1_PRESERVED-is : after-if-dst_words-gt1.EXP008_GUARD_1_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_1_PRESERVED : { is : after-if-dst_words-gt1.EXP008_GUARD_1_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_1_PRESERVED-allowed, line 30 : (⟦⊤⟧) → (verify_guard_1-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_1-assert!abort-else-EXP008_GUARD_1_PRESERVED-allowed-goal
+      pub verify_guard_1-assert!abort-else-EXP008_GUARD_1_PRESERVED-allowed {𝓁} : verify_guard_1-assert!abort-else-EXP008_GUARD_1_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_1-assert!abort-else-EXP008_GUARD_1_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_2` has goals that its tactic doesn't prove
+  --> exp008/src/check.rt:34:1
+   |
+34 | pub fn verify_guard_2(
+   | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt2 : { EXP008_GUARD_2_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt2-2 : { branch :
+        | inl way
+          if-dst_words-gt2 : { is : 2 < args.dst_words; }
+        | inr way
+          if-dst_words-gt2 : { is : args.dst_words ≤ 2; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 2 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 2 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_2_PRESERVED-is : after-if-dst_words-gt2.EXP008_GUARD_2_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt2 : { is : args.dst_words ≤ 2; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 2 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 2 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_2_PRESERVED-is : after-if-dst_words-gt2.EXP008_GUARD_2_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_2_PRESERVED : { is : after-if-dst_words-gt2.EXP008_GUARD_2_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_2_PRESERVED-allowed, line 46 : (⟦⊤⟧) → (verify_guard_2-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_2-assert!abort-else-EXP008_GUARD_2_PRESERVED-allowed-goal
+      pub verify_guard_2-assert!abort-else-EXP008_GUARD_2_PRESERVED-allowed {𝓁} : verify_guard_2-assert!abort-else-EXP008_GUARD_2_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_2-assert!abort-else-EXP008_GUARD_2_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_3` has goals that its tactic doesn't prove
+  --> exp008/src/check.rt:50:1
+   |
+50 | pub fn verify_guard_3(
+   | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt3 : { EXP008_GUARD_3_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt3-2 : { branch :
+        | inl way
+          if-dst_words-gt3 : { is : 3 < args.dst_words; }
+        | inr way
+          if-dst_words-gt3 : { is : args.dst_words ≤ 3; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 3 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 3 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_3_PRESERVED-is : after-if-dst_words-gt3.EXP008_GUARD_3_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt3 : { is : args.dst_words ≤ 3; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 3 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 3 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_3_PRESERVED-is : after-if-dst_words-gt3.EXP008_GUARD_3_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_3_PRESERVED : { is : after-if-dst_words-gt3.EXP008_GUARD_3_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_3_PRESERVED-allowed, line 62 : (⟦⊤⟧) → (verify_guard_3-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_3-assert!abort-else-EXP008_GUARD_3_PRESERVED-allowed-goal
+      pub verify_guard_3-assert!abort-else-EXP008_GUARD_3_PRESERVED-allowed {𝓁} : verify_guard_3-assert!abort-else-EXP008_GUARD_3_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_3-assert!abort-else-EXP008_GUARD_3_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_4` has goals that its tactic doesn't prove
+  --> exp008/src/check.rt:66:1
+   |
+66 | pub fn verify_guard_4(
+   | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt4 : { EXP008_GUARD_4_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt4-2 : { branch :
+        | inl way
+          if-dst_words-gt4 : { is : 4 < args.dst_words; }
+        | inr way
+          if-dst_words-gt4 : { is : args.dst_words ≤ 4; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 4 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 4 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_4_PRESERVED-is : after-if-dst_words-gt4.EXP008_GUARD_4_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt4 : { is : args.dst_words ≤ 4; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 4 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 4 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_4_PRESERVED-is : after-if-dst_words-gt4.EXP008_GUARD_4_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_4_PRESERVED : { is : after-if-dst_words-gt4.EXP008_GUARD_4_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_4_PRESERVED-allowed, line 78 : (⟦⊤⟧) → (verify_guard_4-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_4-assert!abort-else-EXP008_GUARD_4_PRESERVED-allowed-goal
+      pub verify_guard_4-assert!abort-else-EXP008_GUARD_4_PRESERVED-allowed {𝓁} : verify_guard_4-assert!abort-else-EXP008_GUARD_4_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_4-assert!abort-else-EXP008_GUARD_4_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_5` has goals that its tactic doesn't prove
+  --> exp008/src/check.rt:82:1
+   |
+82 | pub fn verify_guard_5(
+   | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt5 : { EXP008_GUARD_5_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt5-2 : { branch :
+        | inl way
+          if-dst_words-gt5 : { is : 5 < args.dst_words; }
+        | inr way
+          if-dst_words-gt5 : { is : args.dst_words ≤ 5; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 5 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 5 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_5_PRESERVED-is : after-if-dst_words-gt5.EXP008_GUARD_5_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt5 : { is : args.dst_words ≤ 5; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 5 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 5 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_5_PRESERVED-is : after-if-dst_words-gt5.EXP008_GUARD_5_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_5_PRESERVED : { is : after-if-dst_words-gt5.EXP008_GUARD_5_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_5_PRESERVED-allowed, line 94 : (⟦⊤⟧) → (verify_guard_5-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_5-assert!abort-else-EXP008_GUARD_5_PRESERVED-allowed-goal
+      pub verify_guard_5-assert!abort-else-EXP008_GUARD_5_PRESERVED-allowed {𝓁} : verify_guard_5-assert!abort-else-EXP008_GUARD_5_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_5-assert!abort-else-EXP008_GUARD_5_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_6` has goals that its tactic doesn't prove
+  --> exp008/src/check.rt:98:1
+   |
+98 | pub fn verify_guard_6(
+   | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt6 : { EXP008_GUARD_6_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt6-2 : { branch :
+        | inl way
+          if-dst_words-gt6 : { is : 6 < args.dst_words; }
+        | inr way
+          if-dst_words-gt6 : { is : args.dst_words ≤ 6; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 6 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 6 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_6_PRESERVED-is : after-if-dst_words-gt6.EXP008_GUARD_6_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt6 : { is : args.dst_words ≤ 6; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 6 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 6 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_6_PRESERVED-is : after-if-dst_words-gt6.EXP008_GUARD_6_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_6_PRESERVED : { is : after-if-dst_words-gt6.EXP008_GUARD_6_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_6_PRESERVED-allowed, line 110 : (⟦⊤⟧) → (verify_guard_6-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_6-assert!abort-else-EXP008_GUARD_6_PRESERVED-allowed-goal
+      pub verify_guard_6-assert!abort-else-EXP008_GUARD_6_PRESERVED-allowed {𝓁} : verify_guard_6-assert!abort-else-EXP008_GUARD_6_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_6-assert!abort-else-EXP008_GUARD_6_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_7` has goals that its tactic doesn't prove
+   --> exp008/src/check.rt:114:1
+    |
+114 | pub fn verify_guard_7(
+    | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt7 : { EXP008_GUARD_7_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt7-2 : { branch :
+        | inl way
+          if-dst_words-gt7 : { is : 7 < args.dst_words; }
+        | inr way
+          if-dst_words-gt7 : { is : args.dst_words ≤ 7; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 7 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 7 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_7_PRESERVED-is : after-if-dst_words-gt7.EXP008_GUARD_7_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt7 : { is : args.dst_words ≤ 7; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 7 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 7 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_7_PRESERVED-is : after-if-dst_words-gt7.EXP008_GUARD_7_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_7_PRESERVED : { is : after-if-dst_words-gt7.EXP008_GUARD_7_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_7_PRESERVED-allowed, line 126 : (⟦⊤⟧) → (verify_guard_7-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_7-assert!abort-else-EXP008_GUARD_7_PRESERVED-allowed-goal
+      pub verify_guard_7-assert!abort-else-EXP008_GUARD_7_PRESERVED-allowed {𝓁} : verify_guard_7-assert!abort-else-EXP008_GUARD_7_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_7-assert!abort-else-EXP008_GUARD_7_PRESERVED-allowed known = grind_qf
+
+error: `verify_guard_8` has goals that its tactic doesn't prove
+   --> exp008/src/check.rt:130:1
+    |
+130 | pub fn verify_guard_8(
+    | ^
+      this-call : ThisCall
+      args : { input : List ℕ; input_len : ℕ; dst_words : ℕ; storage_in : List ℕ; }
+      requires : ⟦input_len ≤ 16 × dst_words ≤ 8⟧ where input_len = args.input_len, dst_words = args.dst_words
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { input-length : length args.input ≡ 16; input-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.input; input_len : args.input_len < (address_space target); dst_words : args.dst_words < (address_space target); storage_in-length : length args.storage_in ≡ 16; storage_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.storage_in; }
+      exp008_copy!borrow-storage : { new : List ℕ; }
+      exp008_copy!if-input_len-dst_words : { count! : ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-dst_words : { is : args.input_len < args.dst_words; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.input_len
+      | inr way
+        exp008_copy!if-input_len-dst_words : { is : args.dst_words ≤ args.input_len; }
+        count!-is : exp008_copy!if-input_len-dst_words.count! ≡ args.dst_words
+      }
+      ranges-exp008_copy!if-input_len-dst_words : { count! : exp008_copy!if-input_len-dst_words.count! < (address_space target); }
+      exp008_copy!if-input_len-gt0 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt0 : { is : 0 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 0 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? args.storage_in 0 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ set args.storage_in 0 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt0 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 0; }
+        dst!-is : exp008_copy!if-input_len-gt0.dst! ≡ args.storage_in
+      }
+      ranges-exp008_copy!if-input_len-gt0 : { dst!-length : length exp008_copy!if-input_len-gt0.dst! ≡ 16; dst!-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!if-input_len-gt0.dst!; }
+      exp008_copy!if-input_len-gt1 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt1 : { is : 1 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 1 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt0.dst! 1 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ set exp008_copy!if-input_len-gt0.dst! 1 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt1 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 1; }
+        dst!-is : exp008_copy!if-input_len-gt1.dst! ≡ exp008_copy!if-input_len-gt0.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt1 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt2 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt2 : { is : 2 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 2 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt1.dst! 2 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ set exp008_copy!if-input_len-gt1.dst! 2 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt2 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 2; }
+        dst!-is : exp008_copy!if-input_len-gt2.dst! ≡ exp008_copy!if-input_len-gt1.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt2 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt3 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt3 : { is : 3 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 3 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt2.dst! 3 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ set exp008_copy!if-input_len-gt2.dst! 3 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt3 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 3; }
+        dst!-is : exp008_copy!if-input_len-gt3.dst! ≡ exp008_copy!if-input_len-gt2.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt3 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt4 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt4 : { is : 4 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 4 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt3.dst! 4 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ set exp008_copy!if-input_len-gt3.dst! 4 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt4 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 4; }
+        dst!-is : exp008_copy!if-input_len-gt4.dst! ≡ exp008_copy!if-input_len-gt3.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt4 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt5 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt5 : { is : 5 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 5 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt4.dst! 5 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ set exp008_copy!if-input_len-gt4.dst! 5 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt5 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 5; }
+        dst!-is : exp008_copy!if-input_len-gt5.dst! ≡ exp008_copy!if-input_len-gt4.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt5 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt6 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt6 : { is : 6 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 6 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt5.dst! 6 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ set exp008_copy!if-input_len-gt5.dst! 6 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt6 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 6; }
+        dst!-is : exp008_copy!if-input_len-gt6.dst! ≡ exp008_copy!if-input_len-gt5.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt6 : { dst!-length; dst!-items; }
+      exp008_copy!if-input_len-gt7 : { dst! : List ℕ; branch :
+      | inl way
+        exp008_copy!if-input_len-gt7 : { is : 7 < exp008_copy!if-input_len-dst_words.count!; }
+        element-src! : { value : ℕ; is : get_elem? args.input 7 ≡ Some element-src!.value; }
+        ranges-src! : { value : element-src!.value < (2 ^ 32); }
+        element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt6.dst! 7 ≡ Some element-dst!.value; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ set exp008_copy!if-input_len-gt6.dst! 7 element-src!.value
+      | inr way
+        exp008_copy!if-input_len-gt7 : { is : exp008_copy!if-input_len-dst_words.count! ≤ 7; }
+        dst!-is : exp008_copy!if-input_len-gt7.dst! ≡ exp008_copy!if-input_len-gt6.dst!
+      }
+      ranges-exp008_copy!if-input_len-gt7 : { dst!-length; dst!-items; }
+      element-dst! : { value : ℕ; is : get_elem? exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! ≡ Some element-dst!.value; }
+      end-dst! : exp008_copy!borrow-storage.new ≡ set exp008_copy!if-input_len-gt7.dst! exp008_copy!if-input_len-dst_words.count! 0
+      ranges-returned-storage : { storage-length : length exp008_copy!borrow-storage.new ≡ 16; storage-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp008_copy!borrow-storage.new; }
+      after-if-dst_words-gt8 : { EXP008_GUARD_8_PRESERVED : Bool; branch :
+      | inl way
+        after-if-dst_words-gt8-2 : { branch :
+        | inl way
+          if-dst_words-gt8 : { is : 8 < args.dst_words; }
+        | inr way
+          if-dst_words-gt8 : { is : args.dst_words ≤ 8; }
+          element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 8 ≡ Some element-storage.value; }
+          ranges-storage : { value : element-storage.value < (2 ^ 32); }
+          element-before : { value : ℕ; is : get_elem? args.storage_in 8 ≡ Some element-before.value; }
+          ranges-before : { value : element-before.value < (2 ^ 32); }
+          if-storage-before : { is : element-storage.value ≡ element-before.value; }
+        }
+        EXP008_GUARD_8_PRESERVED-is : after-if-dst_words-gt8.EXP008_GUARD_8_PRESERVED ≡ true
+      | inr way
+        if-dst_words-gt8 : { is : args.dst_words ≤ 8; }
+        element-storage : { value : ℕ; is : get_elem? exp008_copy!borrow-storage.new 8 ≡ Some element-storage.value; }
+        ranges-storage : { value : element-storage.value < (2 ^ 32); }
+        element-before : { value : ℕ; is : get_elem? args.storage_in 8 ≡ Some element-before.value; }
+        ranges-before : { value : element-before.value < (2 ^ 32); }
+        if-storage-before : { is : ¬ (element-storage.value ≡ element-before.value); }
+        EXP008_GUARD_8_PRESERVED-is : after-if-dst_words-gt8.EXP008_GUARD_8_PRESERVED ≡ false
+      }
+      assert!if-EXP008_GUARD_8_PRESERVED : { is : after-if-dst_words-gt8.EXP008_GUARD_8_PRESERVED ≡ false; }
+    goal assert!abort-else-EXP008_GUARD_8_PRESERVED-allowed, line 142 : (⟦⊤⟧) → (verify_guard_8-panics_only_if this-call args.input args.input_len args.dst_words args.storage_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_guard_8-assert!abort-else-EXP008_GUARD_8_PRESERVED-allowed-goal
+      pub verify_guard_8-assert!abort-else-EXP008_GUARD_8_PRESERVED-allowed {𝓁} : verify_guard_8-assert!abort-else-EXP008_GUARD_8_PRESERVED-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_guard_8-assert!abort-else-EXP008_GUARD_8_PRESERVED-allowed known = grind_qf
+
+found 9 errors
+INFO: Found 1 target...
+Target //exp008:check failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.160s, Critical Path: 5.81s
+INFO: 7 processes: 1 action cache hit, 2 internal, 5 linux-sandbox.
+ERROR: Build did NOT complete successfully

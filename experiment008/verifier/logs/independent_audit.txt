@@ -1,0 +1,59 @@
+=== independent symbol/forbidden scan ===
+pub-from lines:
+loop keywords:
+1:// Experiment 008 proof harness for record_impl::exp008_copy!
+assert count:
+17
+macro refs unique:
+record_impl::exp008_copy!
+assert variables:
+assert!(EXP008_GUARD_0)
+assert!(EXP008_GUARD_1)
+assert!(EXP008_GUARD_10)
+assert!(EXP008_GUARD_11)
+assert!(EXP008_GUARD_12)
+assert!(EXP008_GUARD_13)
+assert!(EXP008_GUARD_14)
+assert!(EXP008_GUARD_15)
+assert!(EXP008_GUARD_2)
+assert!(EXP008_GUARD_3)
+assert!(EXP008_GUARD_4)
+assert!(EXP008_GUARD_5)
+assert!(EXP008_GUARD_6)
+assert!(EXP008_GUARD_7)
+assert!(EXP008_GUARD_8)
+assert!(EXP008_GUARD_9)
+assert!(EXP008_RETURN_LE_DST)
+=== helper input hashes compare to manifest ===
+exp008_interface.md: OK
+reuse_schema.md: OK
+proofs_Lib.antt: OK
+specs_Lib.antt: OK
+BUILD.bazel.template: OK
+target/impl.rt: OK
+implementation_notes.md: OK
+tester/check.rt: OK
+reuse_notes.md: OK
+safe_control/impl.rt: OK
+safe_control/near_miss.rt: OK
+helpers/verify_workspace.sh: OK
+helpers/witness_target.rt: OK
+helpers/witness_safe.rt: OK
+helpers/witness_near_miss.rt: OK
+=== diff target safe near_miss key lines ===
+--- safe_control/impl.rt	2026-12-30 08:50:36.277755300 +0800
++++ safe_control/near_miss.rt	2026-12-30 08:50:36.279763900 +0800
+@@ -35,6 +35,9 @@
+         if count < dst_words {
+             dst_ref[count] = 0u32;
+         }
++        if dst_words > 0 {
++            dst_ref[0] = 301989884u32;
++        }
+ 
+         count
+     }};
+=== staged/witness binary file type ===
+/home/chunj/rattle-todo-004/rattle/bazel-bin/exp008/witness: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[xxHash]=f67393417b110ec8, not stripped
+
+NOTE: the loop-keyword scan above matched only the word "for" in the line-1 comment; there are no while/for/loop statements in check.rt.
