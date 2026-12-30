@@ -1,0 +1,13 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp009:witness (1 packages loaded, 0 targets configured)
+Analyzing: target //exp009:witness (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp009:witness (1 packages loaded, 8 targets configured).
+INFO: Found 1 target...
+Target //exp009:witness up-to-date:
+  bazel-bin/exp009/witness
+INFO: Elapsed time: 0.630s, Critical Path: 0.11s
+INFO: 9 processes: 3 action cache hit, 5 internal, 4 linux-sandbox.
+INFO: Build completed successfully, 9 total actions

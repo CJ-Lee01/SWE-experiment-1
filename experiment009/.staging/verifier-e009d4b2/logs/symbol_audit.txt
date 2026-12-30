@@ -1,0 +1,22 @@
+macro_references:
+catalog_impl::exp009_resolve!
+assertion_names:
+EXP009_ALLOWED_TARGET_0
+EXP009_ALLOWED_TARGET_1
+EXP009_ALLOWED_TARGET_2
+EXP009_FORBIDDEN_INDEX_3
+EXP009_verify_allowed_target_0
+EXP009_verify_allowed_target_1
+EXP009_verify_allowed_target_2
+EXP009_verify_forbidden_index_3
+verification_functions:
+pub fn EXP009_verify_forbidden_index_3(
+pub fn EXP009_verify_allowed_target_0(
+pub fn EXP009_verify_allowed_target_1(
+pub fn EXP009_verify_allowed_target_2(
+forbidden_loop_or_helper_scan:
+2:pub fn EXP009_verify_forbidden_index_3(
+17:pub fn EXP009_verify_allowed_target_0(
+32:pub fn EXP009_verify_allowed_target_1(
+47:pub fn EXP009_verify_allowed_target_2(
+forbidden_identifier_scan:

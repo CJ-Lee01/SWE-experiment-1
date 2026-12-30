@@ -1,0 +1,31 @@
+role=tester
+cwd=C:\Users\chunj\Desktop\SWE-experiment-1\experiment009\.staging\tester-e009d4b2
+model=deepseek/deepseek-flash
+tools=read,write,edit
+started_utc=2026-12-30T16:42:02Z
+ended_utc=2026-12-30T16:42:26Z
+exit_code=0
+timed_out=False
+
+===== STDOUT =====
+Files created:
+- `check.rt`
+- `reuse_notes.md`
+
+Assertions:
+- `EXP009_FORBIDDEN_INDEX_3` — `ledger[3] == before[3]`
+- `EXP009_ALLOWED_TARGET_0` — when `target == 0`: `ret == 1 && ledger[0] == 1`
+- `EXP009_ALLOWED_TARGET_1` — when `target == 1`: `ret == 1 && ledger[1] == 1`
+- `EXP009_ALLOWED_TARGET_2` — when `target == 2`: `ret == 1 && ledger[2] == 1`
+
+Verification functions (each `#[total]`, one `assert!` each):
+- `EXP009_verify_forbidden_index_3`
+- `EXP009_verify_allowed_target_0`
+- `EXP009_verify_allowed_target_1`
+- `EXP009_verify_allowed_target_2`
+
+Reuse level: R1 schema reuse for all assertions; no helper functions.
+
+Blockers: none.
+
+===== STDERR =====

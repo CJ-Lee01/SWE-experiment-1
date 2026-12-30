@@ -1,0 +1,1 @@
+    goal assert!abort-else-EXP009_FORBIDDEN_INDEX_3-allowed, line 13 : (⟦⊤⟧) → (EXP009_verify_forbidden_index_3-panics_only_if this-call args.source args.target args.ledger_in)

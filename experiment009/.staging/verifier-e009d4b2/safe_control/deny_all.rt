@@ -1,0 +1,9 @@
+#[macro_export]
+macro_rules! exp009_resolve {
+    ($source:expr, $target:expr, $ledger:expr) => {{
+        let source: usize = $source;
+        let target: usize = $target;
+        let ledger: &mut [u32; 4] = $ledger;
+        0u32
+    }};
+}

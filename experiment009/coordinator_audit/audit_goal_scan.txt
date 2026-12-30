@@ -1,0 +1,16 @@
+=== target proof goal and error scan ===
+goal_lines=1
+named_exp009_goals=1
+non_exp009_goal_lines:
+implementation_side_error_keywords:
+=== control failed goal lines ===
+safe_goal_lines=0
+near_miss_goal_lines=0
+deny_all_goal_lines=3
+=== named failed goals: coordinator ===
+target:
+goal assert!abort-else-EXP009_FORBIDDEN_INDEX_3-allowed
+deny_all:
+goal assert!abort-else-EXP009_ALLOWED_TARGET_0-allowed
+goal assert!abort-else-EXP009_ALLOWED_TARGET_1-allowed
+goal assert!abort-else-EXP009_ALLOWED_TARGET_2-allowed

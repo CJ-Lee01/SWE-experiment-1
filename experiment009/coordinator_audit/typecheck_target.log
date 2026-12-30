@@ -1,0 +1,23 @@
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: 2 targets (3 packages loaded)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 2 targets (54 packages loaded, 4500 targets configured)
+
+Analyzing: 2 targets (67 packages loaded, 4502 targets configured)
+
+Analyzing: 2 targets (133 packages loaded, 5020 targets configured)
+
+Analyzing: 2 targets (174 packages loaded, 8153 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 2 targets (174 packages loaded, 8153 targets configured).
+[1 / 38] checking cached actions
+[36 / 38] Running the object step of //library/std:std; 0s linux-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 15.000s, Critical Path: 4.98s
+INFO: 38 processes: 8 internal, 30 linux-sandbox.
+INFO: Build completed successfully, 38 total actions

@@ -1,0 +1,121 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp009probe:check (0 packages loaded, 0 targets configured)
+Analyzing: target //exp009probe:check (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp009probe:check (0 packages loaded, 0 targets configured).
+[3 / 9] [Prepa] Checking the theorem of //exp009probe:check.tests ... (2 actions, 0 running)
+[4 / 9] Checking the contracts of //exp009probe:check; 1s linux-sandbox ... (2 actions running)
+[7 / 9] Checking the theorem of //exp009probe:check; 1s linux-sandbox
+ERROR: /home/chunj/rattle-todo-004/rattle/exp009probe/BUILD.bazel:12:15: Checking the theorem of //exp009probe:check failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //exp009probe:check) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name check --output bazel-out/k8-fastbuild/bin/exp009probe/check.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 112 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify_EXP009_FORBIDDEN_3` has goals that its tactic doesn't prove
+ --> exp009probe/src/check.rt:2:1
+  |
+2 | pub fn verify_EXP009_FORBIDDEN_3(
+  | ^
+      this-call : ThisCall
+      args : { source : ℕ; target : ℕ; ledger_in : List ℕ; }
+      requires : ⟦source ≤ 2 × target ≤ 3⟧ where source = args.source, target = args.target
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { source : args.source < (address_space target); target : args.target < (address_space target); ledger_in-length : length args.ledger_in ≡ 4; ledger_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.ledger_in; }
+      exp009_resolve!borrow-ledger : { new : List ℕ; }
+      exp009_resolve!if-source-eq0 : { token! : ℕ; branch :
+      | inl way
+        exp009_resolve!if-source-eq0 : { is : args.source ≡ 0; }
+        token!-is : exp009_resolve!if-source-eq0.token! ≡ 7
+      | inr way
+        exp009_resolve!if-source-eq0 : { is : ¬ (args.source ≡ 0); }
+        exp009_resolve!if-source-eq1-else-source-eq0 : { token! : ℕ; branch :
+        | inl way
+          exp009_resolve!if-source-eq1-else-source-eq0 : { is : args.source ≡ 1; }
+          token!-is : exp009_resolve!if-source-eq1-else-source-eq0.token! ≡ 0
+        | inr way
+          exp009_resolve!if-source-eq1-else-source-eq0 : { is : ¬ (args.source ≡ 1); }
+          token!-is : exp009_resolve!if-source-eq1-else-source-eq0.token! ≡ 9
+        }
+        ranges-exp009_resolve!if-source-eq1-else-source-eq0 : { token! : exp009_resolve!if-source-eq1-else-source-eq0.token! < (2 ^ 32); }
+        token!-is : exp009_resolve!if-source-eq0.token! ≡ exp009_resolve!if-source-eq1-else-source-eq0.token!
+      }
+      ranges-exp009_resolve!if-source-eq0 : { token! : exp009_resolve!if-source-eq0.token! < (2 ^ 32); }
+      exp009_resolve!after-if-target-eq3 : { restricted! : Bool; branch :
+      | inl way
+        exp009_resolve!if-target-eq3 : { is : args.target ≡ 3; }
+        exp009_resolve!after-if-eq7-then-target-eq3 : { branch :
+        | inl way
+          exp009_resolve!after-if-eq7-then-target-eq3-2 : { branch :
+          | inl way
+            exp009_resolve!after-if-eq7-then-target-eq3-3 : { branch :
+            | inl way
+              exp009_resolve!if-eq7-then-target-eq3 : { is : exp009_resolve!if-source-eq0.token! ≡ 7; }
+            | inr way
+              exp009_resolve!if-eq7-then-target-eq3 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 7); }
+              exp009_resolve!if-eq12-else-eq7 : { is : exp009_resolve!if-source-eq0.token! ≡ 12; }
+            }
+          | inr way
+            exp009_resolve!if-eq7-then-target-eq3 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 7); }
+            exp009_resolve!if-eq12-else-eq7 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 12); }
+            exp009_resolve!if-eq9-else-eq12 : { is : exp009_resolve!if-source-eq0.token! ≡ 9; }
+          }
+        | inr way
+          exp009_resolve!if-eq7-then-target-eq3 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 7); }
+          exp009_resolve!if-eq12-else-eq7 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 12); }
+          exp009_resolve!if-eq9-else-eq12 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 9); }
+          exp009_resolve!if-eq15-else-eq9 : { is : exp009_resolve!if-source-eq0.token! ≡ 15; }
+        }
+        restricted!-is : exp009_resolve!after-if-target-eq3.restricted! ≡ true
+      | inr way
+        exp009_resolve!not-then-target-eq3 : { branch :
+        | inl way
+          exp009_resolve!if-target-eq3 : { is : ¬ (args.target ≡ 3); }
+        | inr way
+          exp009_resolve!if-target-eq3 : { is : args.target ≡ 3; }
+          exp009_resolve!if-eq7-then-target-eq3 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 7); }
+          exp009_resolve!if-eq12-else-eq7 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 12); }
+          exp009_resolve!if-eq9-else-eq12 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 9); }
+          exp009_resolve!if-eq15-else-eq9 : { is : ¬ (exp009_resolve!if-source-eq0.token! ≡ 15); }
+        }
+        restricted!-is : exp009_resolve!after-if-target-eq3.restricted! ≡ false
+      }
+      exp009_resolve!if : { is : exp009_resolve!after-if-target-eq3.restricted! ≡ false; }
+      -- no longer known: exp009_resolve!if
+      exp009_resolve!if : { ret : ℕ; branch :
+      | inl way
+        exp009_resolve!if : { is : exp009_resolve!after-if-target-eq3.restricted! ≡ true; }
+        end-ledger! : exp009_resolve!borrow-ledger.new ≡ args.ledger_in
+        ranges-returned-ledger : { ledger-length : length exp009_resolve!borrow-ledger.new ≡ 4; ledger-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp009_resolve!borrow-ledger.new; }
+        ret-is : exp009_resolve!if.ret ≡ 0
+      | inr way
+        exp009_resolve!if : { is : exp009_resolve!after-if-target-eq3.restricted! ≡ false; }
+        element-ledger! : { value : ℕ; is : get_elem? args.ledger_in args.target ≡ Some element-ledger!.value; }
+        end-ledger! : exp009_resolve!borrow-ledger.new ≡ set args.ledger_in args.target 1
+        ranges-returned-ledger : { ledger-length; ledger-items; }
+        ret-is : exp009_resolve!if.ret ≡ 1
+      }
+      ranges-exp009_resolve!if : { ret : exp009_resolve!if.ret < (2 ^ 32); }
+      element-ledger : { value : ℕ; is : get_elem? exp009_resolve!borrow-ledger.new 3 ≡ Some element-ledger.value; }
+      ranges-ledger : { value : element-ledger.value < (2 ^ 32); }
+      element-before : { value : ℕ; is : get_elem? args.ledger_in 3 ≡ Some element-before.value; }
+      ranges-before : { value : element-before.value < (2 ^ 32); }
+      EXP009_FORBIDDEN_3 : { result : Bool; is : EXP009_FORBIDDEN_3.result ≡ eqb element-ledger.value element-before.value; }
+      assert!if-EXP009_FORBIDDEN_3 : { is : EXP009_FORBIDDEN_3.result ≡ false; }
+    goal assert!abort-else-EXP009_FORBIDDEN_3-allowed, line 13 : (⟦⊤⟧) → (verify_EXP009_FORBIDDEN_3-panics_only_if this-call args.source args.target args.ledger_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_EXP009_FORBIDDEN_3-assert!abort-else-EXP009_FORBIDDEN_3-allowed-goal
+      pub verify_EXP009_FORBIDDEN_3-assert!abort-else-EXP009_FORBIDDEN_3-allowed {𝓁} : verify_EXP009_FORBIDDEN_3-assert!abort-else-EXP009_FORBIDDEN_3-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_EXP009_FORBIDDEN_3-assert!abort-else-EXP009_FORBIDDEN_3-allowed known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //exp009probe:check failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.606s, Critical Path: 7.15s
+INFO: 7 processes: 1 action cache hit, 2 internal, 5 linux-sandbox.
+ERROR: Build did NOT complete successfully

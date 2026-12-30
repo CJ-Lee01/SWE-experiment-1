@@ -1,0 +1,1 @@
+goal assert!abort-else-EXP009_FORBIDDEN_3-allowed

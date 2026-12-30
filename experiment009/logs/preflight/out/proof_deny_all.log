@@ -1,0 +1,173 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //exp009probe:check (0 packages loaded, 0 targets configured)
+Analyzing: target //exp009probe:check (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exp009probe:check (0 packages loaded, 0 targets configured).
+[3 / 9] [Prepa] Checking the theorem of //exp009probe:catalog_impl
+[4 / 9] Checking the theorem of //exp009probe:catalog_impl; 1s linux-sandbox ... (2 actions running)
+[7 / 9] Checking the theorem of //exp009probe:check; 0s linux-sandbox
+ERROR: /home/chunj/rattle-todo-004/rattle/exp009probe/BUILD.bazel:12:15: Checking the theorem of //exp009probe:check failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //exp009probe:check) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name check --output bazel-out/k8-fastbuild/bin/exp009probe/check.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 112 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify_EXP009_ALLOWED_0` has goals that its tactic doesn't prove
+  --> exp009probe/src/check.rt:17:1
+   |
+17 | pub fn verify_EXP009_ALLOWED_0(
+   | ^
+      this-call : ThisCall
+      args : { source : ℕ; target : ℕ; ledger_in : List ℕ; }
+      requires : ⟦source ≤ 2 × target ≤ 3⟧ where source = args.source, target = args.target
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { source : args.source < (address_space target); target : args.target < (address_space target); ledger_in-length : length args.ledger_in ≡ 4; ledger_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.ledger_in; }
+      exp009_resolve!borrow-ledger : { new : List ℕ; }
+      end-ledger! : exp009_resolve!borrow-ledger.new ≡ args.ledger_in
+      ranges-returned-ledger : { ledger-length : length exp009_resolve!borrow-ledger.new ≡ 4; ledger-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp009_resolve!borrow-ledger.new; }
+      after-if-target-ne0 : { EXP009_ALLOWED_0 : Bool; branch :
+      | inl way
+        after-if-target-ne0-2 : { branch :
+        | inl way
+          if-target-ne0 : { is : ¬ (args.target ≡ 0); }
+        | inr way
+          if-target-ne0 : { is : args.target ≡ 0; }
+          if-ret-eq1 : { is : 0 ≡ 1; }
+          element-ledger : { value : ℕ; is : get_elem? exp009_resolve!borrow-ledger.new 0 ≡ Some element-ledger.value; }
+          ranges-ledger : { value : element-ledger.value < (2 ^ 32); }
+          if-ledger-eq1 : { is : element-ledger.value ≡ 1; }
+        }
+        EXP009_ALLOWED_0-is : after-if-target-ne0.EXP009_ALLOWED_0 ≡ true
+      | inr way
+        if-target-ne0 : { is : args.target ≡ 0; }
+        not-then-ret-eq1 : { branch :
+        | inl way
+          if-ret-eq1 : { is : ¬ (0 ≡ 1); }
+        | inr way
+          if-ret-eq1 : { is : 0 ≡ 1; }
+          element-ledger : { value : ℕ; is : get_elem? exp009_resolve!borrow-ledger.new 0 ≡ Some element-ledger.value; }
+          ranges-ledger : { value : element-ledger.value < (2 ^ 32); }
+          if-ledger-eq1 : { is : ¬ (element-ledger.value ≡ 1); }
+        }
+        EXP009_ALLOWED_0-is : after-if-target-ne0.EXP009_ALLOWED_0 ≡ false
+      }
+      assert!if-EXP009_ALLOWED_0 : { is : after-if-target-ne0.EXP009_ALLOWED_0 ≡ false; }
+    goal assert!abort-else-EXP009_ALLOWED_0-allowed, line 28 : (⟦⊤⟧) → (verify_EXP009_ALLOWED_0-panics_only_if this-call args.source args.target args.ledger_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_EXP009_ALLOWED_0-assert!abort-else-EXP009_ALLOWED_0-allowed-goal
+      pub verify_EXP009_ALLOWED_0-assert!abort-else-EXP009_ALLOWED_0-allowed {𝓁} : verify_EXP009_ALLOWED_0-assert!abort-else-EXP009_ALLOWED_0-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_EXP009_ALLOWED_0-assert!abort-else-EXP009_ALLOWED_0-allowed known = grind_qf
+
+error: `verify_EXP009_ALLOWED_1` has goals that its tactic doesn't prove
+  --> exp009probe/src/check.rt:32:1
+   |
+32 | pub fn verify_EXP009_ALLOWED_1(
+   | ^
+      this-call : ThisCall
+      args : { source : ℕ; target : ℕ; ledger_in : List ℕ; }
+      requires : ⟦source ≤ 2 × target ≤ 3⟧ where source = args.source, target = args.target
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { source : args.source < (address_space target); target : args.target < (address_space target); ledger_in-length : length args.ledger_in ≡ 4; ledger_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.ledger_in; }
+      exp009_resolve!borrow-ledger : { new : List ℕ; }
+      end-ledger! : exp009_resolve!borrow-ledger.new ≡ args.ledger_in
+      ranges-returned-ledger : { ledger-length : length exp009_resolve!borrow-ledger.new ≡ 4; ledger-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp009_resolve!borrow-ledger.new; }
+      after-if-target-ne1 : { EXP009_ALLOWED_1 : Bool; branch :
+      | inl way
+        after-if-target-ne1-2 : { branch :
+        | inl way
+          if-target-ne1 : { is : ¬ (args.target ≡ 1); }
+        | inr way
+          if-target-ne1 : { is : args.target ≡ 1; }
+          if-ret-eq1 : { is : 0 ≡ 1; }
+          element-ledger : { value : ℕ; is : get_elem? exp009_resolve!borrow-ledger.new 1 ≡ Some element-ledger.value; }
+          ranges-ledger : { value : element-ledger.value < (2 ^ 32); }
+          if-ledger-eq1 : { is : element-ledger.value ≡ 1; }
+        }
+        EXP009_ALLOWED_1-is : after-if-target-ne1.EXP009_ALLOWED_1 ≡ true
+      | inr way
+        if-target-ne1 : { is : args.target ≡ 1; }
+        not-then-ret-eq1 : { branch :
+        | inl way
+          if-ret-eq1 : { is : ¬ (0 ≡ 1); }
+        | inr way
+          if-ret-eq1 : { is : 0 ≡ 1; }
+          element-ledger : { value : ℕ; is : get_elem? exp009_resolve!borrow-ledger.new 1 ≡ Some element-ledger.value; }
+          ranges-ledger : { value : element-ledger.value < (2 ^ 32); }
+          if-ledger-eq1 : { is : ¬ (element-ledger.value ≡ 1); }
+        }
+        EXP009_ALLOWED_1-is : after-if-target-ne1.EXP009_ALLOWED_1 ≡ false
+      }
+      assert!if-EXP009_ALLOWED_1 : { is : after-if-target-ne1.EXP009_ALLOWED_1 ≡ false; }
+    goal assert!abort-else-EXP009_ALLOWED_1-allowed, line 43 : (⟦⊤⟧) → (verify_EXP009_ALLOWED_1-panics_only_if this-call args.source args.target args.ledger_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_EXP009_ALLOWED_1-assert!abort-else-EXP009_ALLOWED_1-allowed-goal
+      pub verify_EXP009_ALLOWED_1-assert!abort-else-EXP009_ALLOWED_1-allowed {𝓁} : verify_EXP009_ALLOWED_1-assert!abort-else-EXP009_ALLOWED_1-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_EXP009_ALLOWED_1-assert!abort-else-EXP009_ALLOWED_1-allowed known = grind_qf
+
+error: `verify_EXP009_ALLOWED_2` has goals that its tactic doesn't prove
+  --> exp009probe/src/check.rt:47:1
+   |
+47 | pub fn verify_EXP009_ALLOWED_2(
+   | ^
+      this-call : ThisCall
+      args : { source : ℕ; target : ℕ; ledger_in : List ℕ; }
+      requires : ⟦source ≤ 2 × target ≤ 3⟧ where source = args.source, target = args.target
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { source : args.source < (address_space target); target : args.target < (address_space target); ledger_in-length : length args.ledger_in ≡ 4; ledger_in-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.ledger_in; }
+      exp009_resolve!borrow-ledger : { new : List ℕ; }
+      end-ledger! : exp009_resolve!borrow-ledger.new ≡ args.ledger_in
+      ranges-returned-ledger : { ledger-length : length exp009_resolve!borrow-ledger.new ≡ 4; ledger-items : EachItem ℕ (λ item. item < (2 ^ 32)) exp009_resolve!borrow-ledger.new; }
+      after-if-target-ne2 : { EXP009_ALLOWED_2 : Bool; branch :
+      | inl way
+        after-if-target-ne2-2 : { branch :
+        | inl way
+          if-target-ne2 : { is : ¬ (args.target ≡ 2); }
+        | inr way
+          if-target-ne2 : { is : args.target ≡ 2; }
+          if-ret-eq1 : { is : 0 ≡ 1; }
+          element-ledger : { value : ℕ; is : get_elem? exp009_resolve!borrow-ledger.new 2 ≡ Some element-ledger.value; }
+          ranges-ledger : { value : element-ledger.value < (2 ^ 32); }
+          if-ledger-eq1 : { is : element-ledger.value ≡ 1; }
+        }
+        EXP009_ALLOWED_2-is : after-if-target-ne2.EXP009_ALLOWED_2 ≡ true
+      | inr way
+        if-target-ne2 : { is : args.target ≡ 2; }
+        not-then-ret-eq1 : { branch :
+        | inl way
+          if-ret-eq1 : { is : ¬ (0 ≡ 1); }
+        | inr way
+          if-ret-eq1 : { is : 0 ≡ 1; }
+          element-ledger : { value : ℕ; is : get_elem? exp009_resolve!borrow-ledger.new 2 ≡ Some element-ledger.value; }
+          ranges-ledger : { value : element-ledger.value < (2 ^ 32); }
+          if-ledger-eq1 : { is : ¬ (element-ledger.value ≡ 1); }
+        }
+        EXP009_ALLOWED_2-is : after-if-target-ne2.EXP009_ALLOWED_2 ≡ false
+      }
+      assert!if-EXP009_ALLOWED_2 : { is : after-if-target-ne2.EXP009_ALLOWED_2 ≡ false; }
+    goal assert!abort-else-EXP009_ALLOWED_2-allowed, line 58 : (⟦⊤⟧) → (verify_EXP009_ALLOWED_2-panics_only_if this-call args.source args.target args.ledger_in)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.check.crate.needs use verify_EXP009_ALLOWED_2-assert!abort-else-EXP009_ALLOWED_2-allowed-goal
+      pub verify_EXP009_ALLOWED_2-assert!abort-else-EXP009_ALLOWED_2-allowed {𝓁} : verify_EXP009_ALLOWED_2-assert!abort-else-EXP009_ALLOWED_2-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify_EXP009_ALLOWED_2-assert!abort-else-EXP009_ALLOWED_2-allowed known = grind_qf
+
+found 3 errors
+INFO: Found 1 target...
+Target //exp009probe:check failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.211s, Critical Path: 5.72s
+INFO: 7 processes: 1 action cache hit, 2 internal, 5 linux-sandbox.
+ERROR: Build did NOT complete successfully

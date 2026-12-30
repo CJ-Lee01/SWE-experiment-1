@@ -1,0 +1,25 @@
+#[macro_export]
+macro_rules! exp009_resolve {
+    ($source:expr, $target:expr, $ledger:expr) => {{
+        let source: usize = $source;
+        let target: usize = $target;
+        let ledger: &mut [u32; 4] = $ledger;
+        let token: u32 = if source == 0usize {
+            7u32
+        } else {
+            if source == 1usize {
+                0u32
+            } else {
+                9u32
+            }
+        };
+        let restricted: bool = target == 3usize
+            && (token == 7u32 || token == 12u32 || token == 9u32 || token == 15u32);
+        if restricted {
+            0u32
+        } else {
+            (*ledger)[target] = 1u32;
+            1u32
+        }
+    }};
+}

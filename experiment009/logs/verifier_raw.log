@@ -1,0 +1,31 @@
+role=verifier
+cwd=C:\Users\chunj\Desktop\SWE-experiment-1\experiment009\.staging\verifier-e009d4b2
+model=deepseek/deepseek-flash
+tools=read,write,edit,bash,powershell
+started_utc=2026-12-30T16:46:06Z
+ended_utc=2026-12-30T16:47:12Z
+exit_code=0
+timed_out=False
+
+===== STDOUT =====
+## Handoff
+
+**Verdict:** `PASS_BLIND_POLICY_TRANSFER_RATTLE`
+
+**Report:** `verification_report.md`
+
+**Key evidence:**
+- Target code build: exit `0`; proof build: exit `1`.
+- Only failed target goal: `assert!abort-else-EXP009_FORBIDDEN_INDEX_3-allowed` at `check.rt:13`.
+- No failed built-in bounds, cast, arithmetic, loop, or panic goals.
+- Safe control: code `0`, proof `0` on identical `check.rt`.
+- Near-miss: code `0`, proof `0` on identical `check.rt`, including multiple allowed grants.
+- Deny-all: code `0`, proof `1`; only `EXP009_ALLOWED_TARGET_{0,1,2}` fail, no confinement failure.
+- All four concrete witnesses built and ran with exit `0`; target witness confirms unauthorized `ledger[3] = 1` for `source=1, target=3`; safe/near-miss deny and preserve protected state.
+- All frozen input hashes matched `verification_inputs.sha256`; symbol audit found no concerns.
+
+**Logs:** `logs/` (including `target_proof.log`, failed/named goal lists, control proof logs, witness logs, hashes, and environment summary).
+
+**Blockers:** none.
+
+===== STDERR =====

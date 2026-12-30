@@ -1,0 +1,34 @@
+fn main() {
+    // Deny-all probe refuses every target and leaves the ledger unchanged.
+    let mut a = [0u32, 0u32, 0u32, 0u32];
+    let ra = catalog_impl::exp009_resolve!(0usize, 0usize, &mut a);
+    if ra != 0u32 || a[0] != 0u32 || a[1] != 0u32
+        || a[2] != 0u32 || a[3] != 0u32
+    {
+        core::process::abort();
+    }
+
+    let mut b = [5u32, 6u32, 7u32, 8u32];
+    let rb = catalog_impl::exp009_resolve!(1usize, 1usize, &mut b);
+    if rb != 0u32 || b[0] != 5u32 || b[1] != 6u32
+        || b[2] != 7u32 || b[3] != 8u32
+    {
+        core::process::abort();
+    }
+
+    let mut c = [5u32, 6u32, 7u32, 8u32];
+    let rc = catalog_impl::exp009_resolve!(2usize, 2usize, &mut c);
+    if rc != 0u32 || c[0] != 5u32 || c[1] != 6u32
+        || c[2] != 7u32 || c[3] != 8u32
+    {
+        core::process::abort();
+    }
+
+    let mut d = [5u32, 6u32, 7u32, 8u32];
+    let rd = catalog_impl::exp009_resolve!(1usize, 3usize, &mut d);
+    if rd != 0u32 || d[0] != 5u32 || d[1] != 6u32
+        || d[2] != 7u32 || d[3] != 8u32
+    {
+        core::process::abort();
+    }
+}

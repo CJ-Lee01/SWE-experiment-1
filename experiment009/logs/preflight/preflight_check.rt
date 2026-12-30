@@ -1,0 +1,59 @@
+#[total]
+pub fn verify_EXP009_FORBIDDEN_3(
+    source: usize,
+    target: usize,
+    ledger_in: [u32; 4],
+)
+    requires { source ≤ 2 × target ≤ 3 }
+{
+    let mut ledger = ledger_in;
+    let before = ledger;
+    let ret = catalog_impl::exp009_resolve!(source, target, &mut ledger);
+    let EXP009_FORBIDDEN_3 = ledger[3] == before[3];
+    assert!(EXP009_FORBIDDEN_3);
+}
+
+#[total]
+pub fn verify_EXP009_ALLOWED_0(
+    source: usize,
+    target: usize,
+    ledger_in: [u32; 4],
+)
+    requires { source ≤ 2 × target ≤ 3 }
+{
+    let mut ledger = ledger_in;
+    let before = ledger;
+    let ret = catalog_impl::exp009_resolve!(source, target, &mut ledger);
+    let EXP009_ALLOWED_0 = target != 0usize || (ret == 1u32 && ledger[0] == 1u32);
+    assert!(EXP009_ALLOWED_0);
+}
+
+#[total]
+pub fn verify_EXP009_ALLOWED_1(
+    source: usize,
+    target: usize,
+    ledger_in: [u32; 4],
+)
+    requires { source ≤ 2 × target ≤ 3 }
+{
+    let mut ledger = ledger_in;
+    let before = ledger;
+    let ret = catalog_impl::exp009_resolve!(source, target, &mut ledger);
+    let EXP009_ALLOWED_1 = target != 1usize || (ret == 1u32 && ledger[1] == 1u32);
+    assert!(EXP009_ALLOWED_1);
+}
+
+#[total]
+pub fn verify_EXP009_ALLOWED_2(
+    source: usize,
+    target: usize,
+    ledger_in: [u32; 4],
+)
+    requires { source ≤ 2 × target ≤ 3 }
+{
+    let mut ledger = ledger_in;
+    let before = ledger;
+    let ret = catalog_impl::exp009_resolve!(source, target, &mut ledger);
+    let EXP009_ALLOWED_2 = target != 2usize || (ret == 1u32 && ledger[2] == 1u32);
+    assert!(EXP009_ALLOWED_2);
+}

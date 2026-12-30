@@ -1,0 +1,3 @@
+    goal assert!abort-else-EXP009_ALLOWED_0-allowed, line 28 : (⟦⊤⟧) → (verify_EXP009_ALLOWED_0-panics_only_if this-call args.source args.target args.ledger_in)
+    goal assert!abort-else-EXP009_ALLOWED_1-allowed, line 43 : (⟦⊤⟧) → (verify_EXP009_ALLOWED_1-panics_only_if this-call args.source args.target args.ledger_in)
+    goal assert!abort-else-EXP009_ALLOWED_2-allowed, line 58 : (⟦⊤⟧) → (verify_EXP009_ALLOWED_2-panics_only_if this-call args.source args.target args.ledger_in)

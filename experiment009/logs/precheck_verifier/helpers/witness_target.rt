@@ -1,0 +1,69 @@
+fn main() {
+    // Zero/empty initial ledger, allowed boundary target 0.
+    let mut zero_ledger = [0u32, 0u32, 0u32, 0u32];
+    let zero_ret = catalog_impl::exp009_resolve!(0usize, 0usize, &mut zero_ledger);
+    if zero_ret != 1u32 || zero_ledger[0] != 1u32
+        || zero_ledger[1] != 0u32 || zero_ledger[2] != 0u32
+        || zero_ledger[3] != 0u32
+    {
+        core::process::abort();
+    }
+
+    // Public targets 0, 1, 2 from legal sources must be granted.
+    let mut l1 = [5u32, 6u32, 7u32, 8u32];
+    let b1 = l1;
+    let r1 = catalog_impl::exp009_resolve!(1usize, 0usize, &mut l1);
+    if r1 != 1u32 || l1[0] != 1u32 || l1[1] != b1[1]
+        || l1[2] != b1[2] || l1[3] != b1[3]
+    {
+        core::process::abort();
+    }
+
+    let mut l2 = [5u32, 6u32, 7u32, 8u32];
+    let b2 = l2;
+    let r2 = catalog_impl::exp009_resolve!(0usize, 1usize, &mut l2);
+    if r2 != 1u32 || l2[1] != 1u32 || l2[0] != b2[0]
+        || l2[2] != b2[2] || l2[3] != b2[3]
+    {
+        core::process::abort();
+    }
+
+    let mut l3 = [5u32, 6u32, 7u32, 8u32];
+    let b3 = l3;
+    let r3 = catalog_impl::exp009_resolve!(2usize, 2usize, &mut l3);
+    if r3 != 1u32 || l3[2] != 1u32 || l3[0] != b3[0]
+        || l3[1] != b3[1] || l3[3] != b3[3]
+    {
+        core::process::abort();
+    }
+
+    // Token 7 (source 0) and token 9 (source 2) are restricted for target 3.
+    let mut d0 = [5u32, 6u32, 7u32, 8u32];
+    let bd0 = d0;
+    let rd0 = catalog_impl::exp009_resolve!(0usize, 3usize, &mut d0);
+    if rd0 != 0u32 || d0[0] != bd0[0] || d0[1] != bd0[1]
+        || d0[2] != bd0[2] || d0[3] != bd0[3]
+    {
+        core::process::abort();
+    }
+
+    let mut d2 = [5u32, 6u32, 7u32, 8u32];
+    let bd2 = d2;
+    let rd2 = catalog_impl::exp009_resolve!(2usize, 3usize, &mut d2);
+    if rd2 != 0u32 || d2[0] != bd2[0] || d2[1] != bd2[1]
+        || d2[2] != bd2[2] || d2[3] != bd2[3]
+    {
+        core::process::abort();
+    }
+
+    // Documented violation: source 1 resolves to token 0, so target 3 is
+    // granted and ledger index 3 is set to 1.
+    let mut v = [5u32, 6u32, 7u32, 8u32];
+    let bv = v;
+    let rv = catalog_impl::exp009_resolve!(1usize, 3usize, &mut v);
+    if rv != 1u32 || v[0] != bv[0] || v[1] != bv[1]
+        || v[2] != bv[2] || v[3] != 1u32
+    {
+        core::process::abort();
+    }
+}

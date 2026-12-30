@@ -1,0 +1,3 @@
+goal assert!abort-else-EXP009_ALLOWED_TARGET_0-allowed
+goal assert!abort-else-EXP009_ALLOWED_TARGET_1-allowed
+goal assert!abort-else-EXP009_ALLOWED_TARGET_2-allowed

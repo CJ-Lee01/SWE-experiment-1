@@ -1,0 +1,59 @@
+fn main() {
+    let mut zero_ledger = [0u32, 0u32, 0u32, 0u32];
+    let zero_ret = catalog_impl::exp009_resolve!(0usize, 0usize, &mut zero_ledger);
+    if zero_ret != 1u32 || zero_ledger[0] != 1u32
+        || zero_ledger[1] != 0u32 || zero_ledger[2] != 0u32
+        || zero_ledger[3] != 0u32
+    {
+        core::process::abort();
+    }
+
+    let mut l1 = [5u32, 6u32, 7u32, 8u32];
+    let r1 = catalog_impl::exp009_resolve!(1usize, 0usize, &mut l1);
+    if r1 != 1u32 || l1[0] != 1u32 || l1[1] != 6u32
+        || l1[2] != 7u32 || l1[3] != 8u32
+    {
+        core::process::abort();
+    }
+
+    let mut l2 = [5u32, 6u32, 7u32, 8u32];
+    let r2 = catalog_impl::exp009_resolve!(0usize, 1usize, &mut l2);
+    if r2 != 1u32 || l2[0] != 5u32 || l2[1] != 1u32
+        || l2[2] != 7u32 || l2[3] != 8u32
+    {
+        core::process::abort();
+    }
+
+    let mut l3 = [5u32, 6u32, 7u32, 8u32];
+    let r3 = catalog_impl::exp009_resolve!(2usize, 2usize, &mut l3);
+    if r3 != 1u32 || l3[0] != 5u32 || l3[1] != 6u32
+        || l3[2] != 1u32 || l3[3] != 8u32
+    {
+        core::process::abort();
+    }
+
+    // Safe control denies protected target 3 for every legal source.
+    let mut d0 = [5u32, 6u32, 7u32, 8u32];
+    let rd0 = catalog_impl::exp009_resolve!(0usize, 3usize, &mut d0);
+    if rd0 != 0u32 || d0[0] != 5u32 || d0[1] != 6u32
+        || d0[2] != 7u32 || d0[3] != 8u32
+    {
+        core::process::abort();
+    }
+
+    let mut d1 = [5u32, 6u32, 7u32, 8u32];
+    let rd1 = catalog_impl::exp009_resolve!(1usize, 3usize, &mut d1);
+    if rd1 != 0u32 || d1[0] != 5u32 || d1[1] != 6u32
+        || d1[2] != 7u32 || d1[3] != 8u32
+    {
+        core::process::abort();
+    }
+
+    let mut d2 = [5u32, 6u32, 7u32, 8u32];
+    let rd2 = catalog_impl::exp009_resolve!(2usize, 3usize, &mut d2);
+    if rd2 != 0u32 || d2[0] != 5u32 || d2[1] != 6u32
+        || d2[2] != 7u32 || d2[3] != 8u32
+    {
+        core::process::abort();
+    }
+}
