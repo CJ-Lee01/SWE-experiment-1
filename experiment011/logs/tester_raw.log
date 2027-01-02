@@ -1,0 +1,18 @@
+role=tester
+cwd=C:\Users\chunj\Desktop\SWE-experiment-1\experiment011\.staging\tester-e011d8b2
+model=deepseek/deepseek-flash
+tools=read,write,edit
+started_utc=2027-01-02T13:52:42Z
+ended_utc=2027-01-02T13:53:15Z
+exit_code=0
+timed_out=False
+
+===== STDOUT =====
+Created both files in the working directory:
+
+- `check.c` — CBMC harness modeling the full legal client/string domain, calling only `exp011_accept_tag`, with the seven frozen `EXP011_*` assertions.
+- `proof_notes.md` — domain coverage and obligation-to-policy mapping.
+
+No blockers.
+
+===== STDERR =====

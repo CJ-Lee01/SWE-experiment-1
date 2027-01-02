@@ -1,0 +1,54 @@
+=== environment ===
+timestamp_utc=2027-01-02T13:54:57Z
+workspace=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment011/.staging/verifier-e011d8b2
+cbmc=6.11.0 (cbmc-6.11.0)
+gcc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+hash_before_rc=0
+hash_after_rc=0
+=== assertion names in check.c ===
+EXP011_ALLOWED_LOCAL
+EXP011_ALLOWED_OTHER
+EXP011_ALLOWED_SERVER
+EXP011_CLIENT_LOCAL
+EXP011_CLIENT_OTHER
+EXP011_CLIENT_SERVER
+EXP011_FORBIDDEN_BAD_LOCAL_CAPS
+EXP011_FORBIDDEN_EMPTY
+EXP011_FORBIDDEN_TOO_LONG_NON_SERVER
+EXP011_FORBIDDEN_UNSAFE_ACCEPT
+=== leak scan hits (empty is good) ===
+=== target ===
+proof_rc=10
+verdict=VERIFICATION FAILED
+failed EXP011:
+EXP011_FORBIDDEN_UNSAFE_ACCEPT
+failed non-EXP011:
+witness_build_rc=0
+witness_run_rc=0
+=== fixed ===
+proof_rc=0
+verdict=VERIFICATION SUCCESSFUL
+failed EXP011:
+failed non-EXP011:
+witness_build_rc=0
+witness_run_rc=0
+=== near_miss ===
+proof_rc=0
+verdict=VERIFICATION SUCCESSFUL
+failed EXP011:
+failed non-EXP011:
+witness_build_rc=0
+witness_run_rc=0
+=== deny_all ===
+proof_rc=10
+verdict=VERIFICATION FAILED
+failed EXP011:
+EXP011_ALLOWED_LOCAL
+EXP011_ALLOWED_OTHER
+EXP011_ALLOWED_SERVER
+failed non-EXP011:
+witness_build_rc=0
+witness_run_rc=0
+=== implementor equivalence ===
+equivalence_rc=0
+VERIFICATION SUCCESSFUL

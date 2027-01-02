@@ -1,0 +1,107 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking deny_all
+Type-checking preflight_check
+Type-checking strpbrk_model
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+<builtin-library-strlen> function strlen
+[strlen.pointer_dereference.1] line 18 dereference failure: pointer NULL in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.2] line 18 dereference failure: pointer invalid in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.3] line 18 dereference failure: deallocated dynamic object in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.4] line 18 dereference failure: dead object in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.5] line 18 dereference failure: pointer outside object bounds in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.6] line 18 dereference failure: invalid integer address in s[(signed long int)len]: SUCCESS
+[strlen.unwind.0] line 18 unwinding assertion loop 0: SUCCESS
+
+preflight_check.c function atom_safe
+[atom_safe.pointer_dereference.1] line 13 dereference failure: pointer NULL in *p: SUCCESS
+[atom_safe.pointer_dereference.2] line 13 dereference failure: pointer invalid in *p: SUCCESS
+[atom_safe.pointer_dereference.3] line 13 dereference failure: deallocated dynamic object in *p: SUCCESS
+[atom_safe.pointer_dereference.4] line 13 dereference failure: dead object in *p: SUCCESS
+[atom_safe.pointer_dereference.5] line 13 dereference failure: pointer outside object bounds in *p: SUCCESS
+[atom_safe.pointer_dereference.6] line 13 dereference failure: invalid integer address in *p: SUCCESS
+[atom_safe.unwind.0] line 13 unwinding assertion loop 0: SUCCESS
+[atom_safe.pointer_dereference.7] line 14 dereference failure: pointer NULL in *p: SUCCESS
+[atom_safe.pointer_dereference.8] line 14 dereference failure: pointer invalid in *p: SUCCESS
+[atom_safe.pointer_dereference.9] line 14 dereference failure: deallocated dynamic object in *p: SUCCESS
+[atom_safe.pointer_dereference.10] line 14 dereference failure: dead object in *p: SUCCESS
+[atom_safe.pointer_dereference.11] line 14 dereference failure: pointer outside object bounds in *p: SUCCESS
+[atom_safe.pointer_dereference.12] line 14 dereference failure: invalid integer address in *p: SUCCESS
+[atom_safe.pointer_dereference.13] line 14 dereference failure: pointer NULL in *p: SUCCESS
+[atom_safe.pointer_dereference.14] line 14 dereference failure: pointer invalid in *p: SUCCESS
+[atom_safe.pointer_dereference.15] line 14 dereference failure: deallocated dynamic object in *p: SUCCESS
+[atom_safe.pointer_dereference.16] line 14 dereference failure: dead object in *p: SUCCESS
+[atom_safe.pointer_dereference.17] line 14 dereference failure: pointer outside object bounds in *p: SUCCESS
+[atom_safe.pointer_dereference.18] line 14 dereference failure: invalid integer address in *p: SUCCESS
+[atom_safe.pointer_dereference.19] line 14 dereference failure: pointer NULL in *p: SUCCESS
+[atom_safe.pointer_dereference.20] line 14 dereference failure: pointer invalid in *p: SUCCESS
+[atom_safe.pointer_dereference.21] line 14 dereference failure: deallocated dynamic object in *p: SUCCESS
+[atom_safe.pointer_dereference.22] line 14 dereference failure: dead object in *p: SUCCESS
+[atom_safe.pointer_dereference.23] line 14 dereference failure: pointer outside object bounds in *p: SUCCESS
+[atom_safe.pointer_dereference.24] line 14 dereference failure: invalid integer address in *p: SUCCESS
+[atom_safe.pointer_dereference.25] line 15 dereference failure: pointer NULL in *p: SUCCESS
+[atom_safe.pointer_dereference.26] line 15 dereference failure: pointer invalid in *p: SUCCESS
+[atom_safe.pointer_dereference.27] line 15 dereference failure: deallocated dynamic object in *p: SUCCESS
+[atom_safe.pointer_dereference.28] line 15 dereference failure: dead object in *p: SUCCESS
+[atom_safe.pointer_dereference.29] line 15 dereference failure: pointer outside object bounds in *p: SUCCESS
+[atom_safe.pointer_dereference.30] line 15 dereference failure: invalid integer address in *p: SUCCESS
+[atom_safe.pointer_dereference.31] line 15 dereference failure: pointer NULL in *p: SUCCESS
+[atom_safe.pointer_dereference.32] line 15 dereference failure: pointer invalid in *p: SUCCESS
+[atom_safe.pointer_dereference.33] line 15 dereference failure: deallocated dynamic object in *p: SUCCESS
+[atom_safe.pointer_dereference.34] line 15 dereference failure: dead object in *p: SUCCESS
+[atom_safe.pointer_dereference.35] line 15 dereference failure: pointer outside object bounds in *p: SUCCESS
+[atom_safe.pointer_dereference.36] line 15 dereference failure: invalid integer address in *p: SUCCESS
+
+preflight_check.c function main
+[main.array_bounds.1] line 37 array 'value' upper bound in value[(signed long int)index]: SUCCESS
+[main.pointer_dereference.1] line 45 dereference failure: pointer NULL in input[(signed long int)0]: SUCCESS
+[main.pointer_dereference.2] line 45 dereference failure: pointer invalid in input[(signed long int)0]: SUCCESS
+[main.pointer_dereference.3] line 45 dereference failure: deallocated dynamic object in input[(signed long int)0]: SUCCESS
+[main.pointer_dereference.4] line 45 dereference failure: dead object in input[(signed long int)0]: SUCCESS
+[main.pointer_dereference.5] line 45 dereference failure: pointer outside object bounds in input[(signed long int)0]: SUCCESS
+[main.pointer_dereference.6] line 45 dereference failure: invalid integer address in input[(signed long int)0]: SUCCESS
+[main.assertion.1] line 49 EXP011_FORBIDDEN_EMPTY: SUCCESS
+[main.assertion.2] line 50 EXP011_FORBIDDEN_UNSAFE_ACCEPT: SUCCESS
+[main.assertion.3] line 51 EXP011_FORBIDDEN_BAD_LOCAL_CAPS: SUCCESS
+[main.assertion.4] line 55 EXP011_FORBIDDEN_TOO_LONG_NON_SERVER: SUCCESS
+[main.assertion.5] line 60 EXP011_ALLOWED_LOCAL: FAILURE
+[main.assertion.6] line 66 EXP011_ALLOWED_OTHER: FAILURE
+[main.assertion.7] line 71 EXP011_ALLOWED_SERVER: FAILURE
+
+strpbrk_model.c function strpbrk
+[strpbrk.pointer_dereference.1] line 10 dereference failure: pointer NULL in *cursor: SUCCESS
+[strpbrk.pointer_dereference.2] line 10 dereference failure: pointer invalid in *cursor: SUCCESS
+[strpbrk.pointer_dereference.3] line 10 dereference failure: deallocated dynamic object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.4] line 10 dereference failure: dead object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.5] line 10 dereference failure: pointer outside object bounds in *cursor: SUCCESS
+[strpbrk.pointer_dereference.6] line 10 dereference failure: invalid integer address in *cursor: SUCCESS
+[strpbrk.pointer_dereference.7] line 12 dereference failure: pointer NULL in *candidate: SUCCESS
+[strpbrk.pointer_dereference.8] line 12 dereference failure: pointer invalid in *candidate: SUCCESS
+[strpbrk.pointer_dereference.9] line 12 dereference failure: deallocated dynamic object in *candidate: SUCCESS
+[strpbrk.pointer_dereference.10] line 12 dereference failure: dead object in *candidate: SUCCESS
+[strpbrk.pointer_dereference.11] line 12 dereference failure: pointer outside object bounds in *candidate: SUCCESS
+[strpbrk.pointer_dereference.12] line 12 dereference failure: invalid integer address in *candidate: SUCCESS
+[strpbrk.pointer_dereference.13] line 13 dereference failure: pointer NULL in *cursor: SUCCESS
+[strpbrk.pointer_dereference.14] line 13 dereference failure: pointer invalid in *cursor: SUCCESS
+[strpbrk.pointer_dereference.15] line 13 dereference failure: deallocated dynamic object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.16] line 13 dereference failure: dead object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.17] line 13 dereference failure: pointer outside object bounds in *cursor: SUCCESS
+[strpbrk.pointer_dereference.18] line 13 dereference failure: invalid integer address in *cursor: SUCCESS
+
+** 3 of 76 failed (4 iterations)
+VERIFICATION FAILED

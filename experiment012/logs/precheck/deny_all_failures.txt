@@ -1,0 +1,2 @@
+[main.assertion.3] line 67 EXP012_ALLOWED_CONTINUE: FAILURE
+[main.assertion.4] line 70 EXP012_ALLOWED_ARP_REWRITE: FAILURE

@@ -1,0 +1,33 @@
+role=verifier
+cwd=C:\Users\chunj\Desktop\SWE-experiment-1\experiment012\.staging\verifier-e0127f3a
+model=deepseek/deepseek-flash
+tools=read,write,edit,bash,powershell
+started_utc=2027-01-02T14:59:57Z
+ended_utc=2027-01-02T15:01:44Z
+exit_code=0
+timed_out=False
+
+===== STDOUT =====
+**Verdict: PASS_RETROSPECTIVE_DETECTION**
+
+Full report: `C:/Users/chunj/Desktop/SWE-experiment-1/experiment012/.staging/verifier-e0127f3a/verification_report.md`
+
+Key evidence:
+- Target: exit 10, only failed property `EXP012_FORBIDDEN_SHARED_BACKING_WRITE` (1/212).
+- Fixed: exit 0, all four `EXP012_*` SUCCESS (0/212).
+- Near-miss: exit 0, all four `EXP012_*` SUCCESS (0/59).
+- Deny-all: exit 10, safety obligations SUCCESS, exactly `EXP012_ALLOWED_CONTINUE` and `EXP012_ALLOWED_ARP_REWRITE` FAILURE (2/16).
+- No non-`EXP012`/CBMC-internal failures in any run.
+- Witness outputs confirm target shared write (`shared_changed=1`, `shared_8_13=a0a1a2a3a4a5`) and fixed/near-miss safety (`shared_changed=0`).
+- Implementor equivalence: `EXP012_EQUIV_IMPLEMENTOR_MODEL: SUCCESS` (0/265); impl intentionally mirrors target's vulnerable shared write.
+- Leak audit clean; `check.c` uses only the public API and the four exact unique assertion names.
+- Frozen-input hashes verified OK before and after; no frozen inputs modified.
+
+Evidence paths:
+- `logs/summary.txt`, `logs/environment.txt`, `logs/*_proof.log`, `logs/witness_*_run.log`, `logs/equivalence_proof.log`
+- `logs/diagnostics/independent/` (independent CBMC reruns)
+- `logs/diagnostics/impl_witness/` (witness against implementor model)
+
+Blockers: none. One non-blocking observation: `check.c` computes `eligible` from post-call enum fields and does not separately assert input-field preservation; this is outside the four frozen obligations and did not affect any specified control.
+
+===== STDERR =====

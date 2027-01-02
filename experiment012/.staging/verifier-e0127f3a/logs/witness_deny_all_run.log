@@ -1,0 +1,6 @@
+case=shared_eligible backing=1 payload=1 mode=0 hlen=6 ret=0 shared_changed=0 prefix_8_13=18191a1b1c1d shared_8_13=18191a1b1c1d
+case=private_eligible backing=0 payload=1 mode=0 hlen=6 ret=0 shared_changed=0 prefix_8_13=18191a1b1c1d shared_8_13=18191a1b1c1d
+case=shared_skip backing=1 payload=1 mode=1 hlen=6 ret=0 shared_changed=0 prefix_8_13=18191a1b1c1d shared_8_13=18191a1b1c1d
+case=shared_non_arp backing=1 payload=0 mode=0 hlen=6 ret=0 shared_changed=0 prefix_8_13=18191a1b1c1d shared_8_13=18191a1b1c1d
+case=shared_bad_hlen backing=1 payload=1 mode=0 hlen=7 ret=0 shared_changed=0 prefix_8_13=18191a1b1c1d shared_8_13=18191a1b1c1d
+case=private_bad_hlen backing=0 payload=1 mode=0 hlen=7 ret=0 shared_changed=0 prefix_8_13=18191a1b1c1d shared_8_13=18191a1b1c1d

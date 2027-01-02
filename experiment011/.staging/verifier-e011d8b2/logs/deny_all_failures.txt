@@ -1,0 +1,3 @@
+[main.assertion.5] line 92 EXP011_ALLOWED_LOCAL: FAILURE
+[main.assertion.6] line 102 EXP011_ALLOWED_OTHER: FAILURE
+[main.assertion.7] line 110 EXP011_ALLOWED_SERVER: FAILURE

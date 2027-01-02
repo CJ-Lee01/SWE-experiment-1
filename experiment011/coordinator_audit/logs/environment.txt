@@ -1,0 +1,7 @@
+timestamp_utc=2027-01-02T14:00:37Z
+audit_root=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment011/coordinator_audit
+source_root=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment011/.staging/verifier-e011d8b2
+cbmc=6.11.0 (cbmc-6.11.0)
+gcc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+frozen_sha256_rc=0
+verifier_inputs_rc=0

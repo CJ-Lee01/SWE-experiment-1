@@ -1,0 +1,141 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking check
+Type-checking strpbrk_model
+Type-checking target
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+<builtin-library-strlen> function strlen
+[strlen.pointer_dereference.1] line 18 dereference failure: pointer NULL in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.2] line 18 dereference failure: pointer invalid in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.3] line 18 dereference failure: deallocated dynamic object in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.4] line 18 dereference failure: dead object in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.5] line 18 dereference failure: pointer outside object bounds in s[(signed long int)len]: SUCCESS
+[strlen.pointer_dereference.6] line 18 dereference failure: invalid integer address in s[(signed long int)len]: SUCCESS
+[strlen.unwind.0] line 18 unwinding assertion loop 0: SUCCESS
+
+check.c function exp011_atom_safe
+[exp011_atom_safe.pointer_dereference.1] line 21 dereference failure: pointer NULL in s[(signed long int)i]: SUCCESS
+[exp011_atom_safe.pointer_dereference.2] line 21 dereference failure: pointer invalid in s[(signed long int)i]: SUCCESS
+[exp011_atom_safe.pointer_dereference.3] line 21 dereference failure: deallocated dynamic object in s[(signed long int)i]: SUCCESS
+[exp011_atom_safe.pointer_dereference.4] line 21 dereference failure: dead object in s[(signed long int)i]: SUCCESS
+[exp011_atom_safe.pointer_dereference.5] line 21 dereference failure: pointer outside object bounds in s[(signed long int)i]: SUCCESS
+[exp011_atom_safe.pointer_dereference.6] line 21 dereference failure: invalid integer address in s[(signed long int)i]: SUCCESS
+
+check.c function main
+[main.assertion.1] line 69 EXP011_FORBIDDEN_EMPTY: SUCCESS
+[main.pointer_dereference.1] line 69 dereference failure: pointer NULL in value[(signed long int)0]: SUCCESS
+[main.pointer_dereference.2] line 69 dereference failure: pointer invalid in value[(signed long int)0]: SUCCESS
+[main.pointer_dereference.3] line 69 dereference failure: deallocated dynamic object in value[(signed long int)0]: SUCCESS
+[main.pointer_dereference.4] line 69 dereference failure: dead object in value[(signed long int)0]: SUCCESS
+[main.pointer_dereference.5] line 69 dereference failure: pointer outside object bounds in value[(signed long int)0]: SUCCESS
+[main.pointer_dereference.6] line 69 dereference failure: invalid integer address in value[(signed long int)0]: SUCCESS
+[main.assertion.2] line 73 EXP011_FORBIDDEN_UNSAFE_ACCEPT: FAILURE
+[main.assertion.3] line 78 EXP011_FORBIDDEN_BAD_LOCAL_CAPS: SUCCESS
+[main.assertion.4] line 85 EXP011_FORBIDDEN_TOO_LONG_NON_SERVER: SUCCESS
+[main.assertion.5] line 92 EXP011_ALLOWED_LOCAL: SUCCESS
+[main.assertion.6] line 102 EXP011_ALLOWED_OTHER: SUCCESS
+[main.assertion.7] line 110 EXP011_ALLOWED_SERVER: SUCCESS
+
+strpbrk_model.c function strpbrk
+[strpbrk.pointer_dereference.1] line 10 dereference failure: pointer NULL in *cursor: SUCCESS
+[strpbrk.pointer_dereference.2] line 10 dereference failure: pointer invalid in *cursor: SUCCESS
+[strpbrk.pointer_dereference.3] line 10 dereference failure: deallocated dynamic object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.4] line 10 dereference failure: dead object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.5] line 10 dereference failure: pointer outside object bounds in *cursor: SUCCESS
+[strpbrk.pointer_dereference.6] line 10 dereference failure: invalid integer address in *cursor: SUCCESS
+[strpbrk.pointer_dereference.7] line 12 dereference failure: pointer NULL in *candidate: SUCCESS
+[strpbrk.pointer_dereference.8] line 12 dereference failure: pointer invalid in *candidate: SUCCESS
+[strpbrk.pointer_dereference.9] line 12 dereference failure: deallocated dynamic object in *candidate: SUCCESS
+[strpbrk.pointer_dereference.10] line 12 dereference failure: dead object in *candidate: SUCCESS
+[strpbrk.pointer_dereference.11] line 12 dereference failure: pointer outside object bounds in *candidate: SUCCESS
+[strpbrk.pointer_dereference.12] line 12 dereference failure: invalid integer address in *candidate: SUCCESS
+[strpbrk.pointer_dereference.13] line 13 dereference failure: pointer NULL in *cursor: SUCCESS
+[strpbrk.pointer_dereference.14] line 13 dereference failure: pointer invalid in *cursor: SUCCESS
+[strpbrk.pointer_dereference.15] line 13 dereference failure: deallocated dynamic object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.16] line 13 dereference failure: dead object in *cursor: SUCCESS
+[strpbrk.pointer_dereference.17] line 13 dereference failure: pointer outside object bounds in *cursor: SUCCESS
+[strpbrk.pointer_dereference.18] line 13 dereference failure: invalid integer address in *cursor: SUCCESS
+
+target.c function exp011_accept_tag
+[exp011_accept_tag.pointer_dereference.1] line 56 dereference failure: pointer NULL in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.2] line 56 dereference failure: pointer invalid in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.3] line 56 dereference failure: deallocated dynamic object in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.4] line 56 dereference failure: dead object in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.5] line 56 dereference failure: pointer outside object bounds in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.6] line 56 dereference failure: invalid integer address in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.7] line 57 dereference failure: pointer NULL in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.8] line 57 dereference failure: pointer invalid in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.9] line 57 dereference failure: deallocated dynamic object in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.10] line 57 dereference failure: dead object in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.11] line 57 dereference failure: pointer outside object bounds in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.12] line 57 dereference failure: invalid integer address in client->kind: SUCCESS
+[exp011_accept_tag.pointer_dereference.13] line 60 dereference failure: pointer NULL in client->supports_label: SUCCESS
+[exp011_accept_tag.pointer_dereference.14] line 60 dereference failure: pointer invalid in client->supports_label: SUCCESS
+[exp011_accept_tag.pointer_dereference.15] line 60 dereference failure: deallocated dynamic object in client->supports_label: SUCCESS
+[exp011_accept_tag.pointer_dereference.16] line 60 dereference failure: dead object in client->supports_label: SUCCESS
+[exp011_accept_tag.pointer_dereference.17] line 60 dereference failure: pointer outside object bounds in client->supports_label: SUCCESS
+[exp011_accept_tag.pointer_dereference.18] line 60 dereference failure: invalid integer address in client->supports_label: SUCCESS
+[exp011_accept_tag.pointer_dereference.19] line 61 dereference failure: pointer NULL in client->supports_batch: SUCCESS
+[exp011_accept_tag.pointer_dereference.20] line 61 dereference failure: pointer invalid in client->supports_batch: SUCCESS
+[exp011_accept_tag.pointer_dereference.21] line 61 dereference failure: deallocated dynamic object in client->supports_batch: SUCCESS
+[exp011_accept_tag.pointer_dereference.22] line 61 dereference failure: dead object in client->supports_batch: SUCCESS
+[exp011_accept_tag.pointer_dereference.23] line 61 dereference failure: pointer outside object bounds in client->supports_batch: SUCCESS
+[exp011_accept_tag.pointer_dereference.24] line 61 dereference failure: invalid integer address in client->supports_batch: SUCCESS
+
+target.c function labeled_response_mtag_is_ok
+[labeled_response_mtag_is_ok.pointer_dereference.1] line 31 dereference failure: pointer NULL in *value: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.2] line 31 dereference failure: pointer invalid in *value: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.3] line 31 dereference failure: deallocated dynamic object in *value: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.4] line 31 dereference failure: dead object in *value: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.5] line 31 dereference failure: pointer outside object bounds in *value: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.6] line 31 dereference failure: invalid integer address in *value: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.7] line 34 dereference failure: pointer NULL in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.8] line 34 dereference failure: pointer invalid in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.9] line 34 dereference failure: deallocated dynamic object in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.10] line 34 dereference failure: dead object in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.11] line 34 dereference failure: pointer outside object bounds in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.12] line 34 dereference failure: invalid integer address in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.13] line 42 dereference failure: pointer NULL in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.14] line 42 dereference failure: pointer invalid in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.15] line 42 dereference failure: deallocated dynamic object in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.16] line 42 dereference failure: dead object in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.17] line 42 dereference failure: pointer outside object bounds in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.18] line 42 dereference failure: invalid integer address in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.19] line 42 dereference failure: pointer NULL in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.20] line 42 dereference failure: pointer invalid in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.21] line 42 dereference failure: deallocated dynamic object in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.22] line 42 dereference failure: dead object in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.23] line 42 dereference failure: pointer outside object bounds in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.24] line 42 dereference failure: invalid integer address in client->status: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.25] line 42 dereference failure: pointer NULL in client->has_cap_fast_label: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.26] line 42 dereference failure: pointer invalid in client->has_cap_fast_label: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.27] line 42 dereference failure: deallocated dynamic object in client->has_cap_fast_label: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.28] line 42 dereference failure: dead object in client->has_cap_fast_label: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.29] line 42 dereference failure: pointer outside object bounds in client->has_cap_fast_label: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.30] line 42 dereference failure: invalid integer address in client->has_cap_fast_label: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.31] line 42 dereference failure: pointer NULL in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.32] line 42 dereference failure: pointer invalid in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.33] line 42 dereference failure: deallocated dynamic object in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.34] line 42 dereference failure: dead object in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.35] line 42 dereference failure: pointer outside object bounds in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.36] line 42 dereference failure: invalid integer address in client->local: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.37] line 42 dereference failure: pointer NULL in client->has_cap_batch: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.38] line 42 dereference failure: pointer invalid in client->has_cap_batch: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.39] line 42 dereference failure: deallocated dynamic object in client->has_cap_batch: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.40] line 42 dereference failure: dead object in client->has_cap_batch: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.41] line 42 dereference failure: pointer outside object bounds in client->has_cap_batch: SUCCESS
+[labeled_response_mtag_is_ok.pointer_dereference.42] line 42 dereference failure: invalid integer address in client->has_cap_batch: SUCCESS
+
+** 1 of 110 failed (2 iterations)
+VERIFICATION FAILED

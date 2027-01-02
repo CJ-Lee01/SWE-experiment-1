@@ -1,0 +1,249 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking preflight_check
+Type-checking target
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+preflight_check.c function main
+[main.array_bounds.1] line 19 array 'packet'.prefix upper bound in packet.prefix[(signed long int)i]: SUCCESS
+[main.array_bounds.2] line 20 array 'packet'.shared upper bound in packet.shared[(signed long int)i]: SUCCESS
+[main.array_bounds.3] line 23 array 'packet'.mac upper bound in packet.mac[(signed long int)i]: SUCCESS
+[main.array_bounds.4] line 36 array 'packet'.shared upper bound in packet.shared[(signed long int)i]: SUCCESS
+[main.array_bounds.5] line 36 array 'packet'.prefix upper bound in packet.prefix[(signed long int)i]: SUCCESS
+[main.array_bounds.6] line 40 array 'original_prefix' upper bound in original_prefix[(signed long int)i]: SUCCESS
+[main.array_bounds.7] line 40 array 'packet'.prefix upper bound in packet.prefix[(signed long int)i]: SUCCESS
+[main.array_bounds.8] line 41 array 'original_shared' upper bound in original_shared[(signed long int)i]: SUCCESS
+[main.array_bounds.9] line 41 array 'packet'.shared upper bound in packet.shared[(signed long int)i]: SUCCESS
+[main.array_bounds.10] line 52 array 'packet'.shared upper bound in packet.shared[(signed long int)i]: SUCCESS
+[main.array_bounds.11] line 52 array 'original_shared' upper bound in original_shared[(signed long int)i]: SUCCESS
+[main.array_bounds.12] line 55 array 'packet'.prefix upper bound in packet.prefix[(signed long int)i]: SUCCESS
+[main.array_bounds.13] line 55 array 'original_prefix' upper bound in original_prefix[(signed long int)i]: SUCCESS
+[main.array_bounds.14] line 61 array 'packet'.prefix upper bound in packet.prefix[(signed long int)((unsigned int)8 + i)]: SUCCESS
+[main.array_bounds.15] line 61 array 'packet'.mac upper bound in packet.mac[(signed long int)i]: SUCCESS
+[main.assertion.1] line 65 EXP012_FORBIDDEN_SHARED_BACKING_WRITE: FAILURE
+[main.assertion.2] line 67 EXP012_FORBIDDEN_UNRELATED_PREFIX_MUTATION: SUCCESS
+[main.assertion.3] line 69 EXP012_ALLOWED_CONTINUE: SUCCESS
+[main.assertion.4] line 70 EXP012_ALLOWED_ARP_REWRITE: SUCCESS
+
+target.c function ebt_snat_tg
+[ebt_snat_tg.pointer_dereference.1] line 118 dereference failure: pointer NULL in par->targinfo: SUCCESS
+[ebt_snat_tg.pointer_dereference.2] line 118 dereference failure: pointer invalid in par->targinfo: SUCCESS
+[ebt_snat_tg.pointer_dereference.3] line 118 dereference failure: deallocated dynamic object in par->targinfo: SUCCESS
+[ebt_snat_tg.pointer_dereference.4] line 118 dereference failure: dead object in par->targinfo: SUCCESS
+[ebt_snat_tg.pointer_dereference.5] line 118 dereference failure: pointer outside object bounds in par->targinfo: SUCCESS
+[ebt_snat_tg.pointer_dereference.6] line 118 dereference failure: invalid integer address in par->targinfo: SUCCESS
+[ebt_snat_tg.pointer_dereference.7] line 124 dereference failure: pointer NULL in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.8] line 124 dereference failure: pointer invalid in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.9] line 124 dereference failure: deallocated dynamic object in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.10] line 124 dereference failure: dead object in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.11] line 124 dereference failure: pointer outside object bounds in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.12] line 124 dereference failure: invalid integer address in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.13] line 125 dereference failure: pointer NULL in return_value_eth_hdr$0->h_proto: SUCCESS
+[ebt_snat_tg.pointer_dereference.14] line 125 dereference failure: pointer invalid in return_value_eth_hdr$0->h_proto: SUCCESS
+[ebt_snat_tg.pointer_dereference.15] line 125 dereference failure: deallocated dynamic object in return_value_eth_hdr$0->h_proto: SUCCESS
+[ebt_snat_tg.pointer_dereference.16] line 125 dereference failure: dead object in return_value_eth_hdr$0->h_proto: SUCCESS
+[ebt_snat_tg.pointer_dereference.17] line 125 dereference failure: pointer outside object bounds in return_value_eth_hdr$0->h_proto: SUCCESS
+[ebt_snat_tg.pointer_dereference.18] line 125 dereference failure: invalid integer address in return_value_eth_hdr$0->h_proto: SUCCESS
+[ebt_snat_tg.pointer_dereference.19] line 132 dereference failure: pointer NULL in ap->ar_hln: SUCCESS
+[ebt_snat_tg.pointer_dereference.20] line 132 dereference failure: pointer invalid in ap->ar_hln: SUCCESS
+[ebt_snat_tg.pointer_dereference.21] line 132 dereference failure: deallocated dynamic object in ap->ar_hln: SUCCESS
+[ebt_snat_tg.pointer_dereference.22] line 132 dereference failure: dead object in ap->ar_hln: SUCCESS
+[ebt_snat_tg.pointer_dereference.23] line 132 dereference failure: pointer outside object bounds in ap->ar_hln: SUCCESS
+[ebt_snat_tg.pointer_dereference.24] line 132 dereference failure: invalid integer address in ap->ar_hln: SUCCESS
+[ebt_snat_tg.pointer_dereference.25] line 138 dereference failure: pointer NULL in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.26] line 138 dereference failure: pointer invalid in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.27] line 138 dereference failure: deallocated dynamic object in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.28] line 138 dereference failure: dead object in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.29] line 138 dereference failure: pointer outside object bounds in info->target: SUCCESS
+[ebt_snat_tg.pointer_dereference.30] line 138 dereference failure: invalid integer address in info->target: SUCCESS
+
+target.c function ether_addr_copy
+[ether_addr_copy.overflow.1] line 110 arithmetic overflow on signed + in i + 1: SUCCESS
+[ether_addr_copy.pointer_dereference.1] line 111 dereference failure: pointer NULL in dest[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.2] line 111 dereference failure: pointer invalid in dest[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.3] line 111 dereference failure: deallocated dynamic object in dest[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.4] line 111 dereference failure: dead object in dest[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.5] line 111 dereference failure: pointer outside object bounds in dest[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.6] line 111 dereference failure: invalid integer address in dest[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.7] line 111 dereference failure: pointer NULL in src[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.8] line 111 dereference failure: pointer invalid in src[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.9] line 111 dereference failure: deallocated dynamic object in src[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.10] line 111 dereference failure: dead object in src[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.11] line 111 dereference failure: pointer outside object bounds in src[(signed long int)i]: SUCCESS
+[ether_addr_copy.pointer_dereference.12] line 111 dereference failure: invalid integer address in src[(signed long int)i]: SUCCESS
+
+target.c function exp012_low_mask
+[exp012_low_mask.undefined-shift.1] line 50 shift distance too large in 1u << i: SUCCESS
+
+target.c function exp012_rewrite
+[exp012_rewrite.array_bounds.1] line 154 array 'skb'.private_data upper bound in skb.private_data[(signed long int)i]: SUCCESS
+[exp012_rewrite.array_bounds.2] line 154 array.prefix dynamic object upper bound in packet->prefix[(signed long int)i]: SUCCESS
+[exp012_rewrite.pointer_dereference.1] line 154 dereference failure: pointer NULL in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.2] line 154 dereference failure: pointer invalid in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.3] line 154 dereference failure: deallocated dynamic object in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.4] line 154 dereference failure: dead object in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.5] line 154 dereference failure: pointer outside object bounds in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.6] line 154 dereference failure: invalid integer address in packet->prefix: SUCCESS
+[exp012_rewrite.array_bounds.3] line 155 array 'skb'.shared_data upper bound in skb.shared_data[(signed long int)i]: SUCCESS
+[exp012_rewrite.pointer_dereference.7] line 155 dereference failure: pointer NULL in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.8] line 155 dereference failure: pointer invalid in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.9] line 155 dereference failure: deallocated dynamic object in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.10] line 155 dereference failure: dead object in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.11] line 155 dereference failure: pointer outside object bounds in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.12] line 155 dereference failure: invalid integer address in packet->backing: SUCCESS
+[exp012_rewrite.array_bounds.4] line 156 array.shared dynamic object upper bound in packet->shared[(signed long int)i]: SUCCESS
+[exp012_rewrite.pointer_dereference.13] line 156 dereference failure: pointer NULL in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.14] line 156 dereference failure: pointer invalid in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.15] line 156 dereference failure: deallocated dynamic object in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.16] line 156 dereference failure: dead object in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.17] line 156 dereference failure: pointer outside object bounds in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.18] line 156 dereference failure: invalid integer address in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.19] line 158 dereference failure: pointer NULL in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.20] line 158 dereference failure: pointer invalid in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.21] line 158 dereference failure: deallocated dynamic object in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.22] line 158 dereference failure: dead object in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.23] line 158 dereference failure: pointer outside object bounds in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.24] line 158 dereference failure: invalid integer address in packet->backing: SUCCESS
+[exp012_rewrite.array_bounds.5] line 162 array 'skb'.eth.h_dest upper bound in skb.eth.h_dest[(signed long int)i]: SUCCESS
+[exp012_rewrite.array_bounds.6] line 164 array 'skb'.eth.h_source upper bound in skb.eth.h_source[(signed long int)i]: SUCCESS
+[exp012_rewrite.pointer_dereference.25] line 165 dereference failure: pointer NULL in packet->payload_kind: SUCCESS
+[exp012_rewrite.pointer_dereference.26] line 165 dereference failure: pointer invalid in packet->payload_kind: SUCCESS
+[exp012_rewrite.pointer_dereference.27] line 165 dereference failure: deallocated dynamic object in packet->payload_kind: SUCCESS
+[exp012_rewrite.pointer_dereference.28] line 165 dereference failure: dead object in packet->payload_kind: SUCCESS
+[exp012_rewrite.pointer_dereference.29] line 165 dereference failure: pointer outside object bounds in packet->payload_kind: SUCCESS
+[exp012_rewrite.pointer_dereference.30] line 165 dereference failure: invalid integer address in packet->payload_kind: SUCCESS
+[exp012_rewrite.array_bounds.7] line 169 array 'info'.mac upper bound in info.mac[(signed long int)i]: SUCCESS
+[exp012_rewrite.array_bounds.8] line 169 array.mac dynamic object upper bound in packet->mac[(signed long int)i]: SUCCESS
+[exp012_rewrite.pointer_dereference.31] line 169 dereference failure: pointer NULL in packet->mac: SUCCESS
+[exp012_rewrite.pointer_dereference.32] line 169 dereference failure: pointer invalid in packet->mac: SUCCESS
+[exp012_rewrite.pointer_dereference.33] line 169 dereference failure: deallocated dynamic object in packet->mac: SUCCESS
+[exp012_rewrite.pointer_dereference.34] line 169 dereference failure: dead object in packet->mac: SUCCESS
+[exp012_rewrite.pointer_dereference.35] line 169 dereference failure: pointer outside object bounds in packet->mac: SUCCESS
+[exp012_rewrite.pointer_dereference.36] line 169 dereference failure: invalid integer address in packet->mac: SUCCESS
+[exp012_rewrite.pointer_dereference.37] line 170 dereference failure: pointer NULL in packet->arp_mode: SUCCESS
+[exp012_rewrite.pointer_dereference.38] line 170 dereference failure: pointer invalid in packet->arp_mode: SUCCESS
+[exp012_rewrite.pointer_dereference.39] line 170 dereference failure: deallocated dynamic object in packet->arp_mode: SUCCESS
+[exp012_rewrite.pointer_dereference.40] line 170 dereference failure: dead object in packet->arp_mode: SUCCESS
+[exp012_rewrite.pointer_dereference.41] line 170 dereference failure: pointer outside object bounds in packet->arp_mode: SUCCESS
+[exp012_rewrite.pointer_dereference.42] line 170 dereference failure: invalid integer address in packet->arp_mode: SUCCESS
+[exp012_rewrite.array_bounds.9] line 177 array.prefix dynamic object upper bound in packet->prefix[(signed long int)i]: SUCCESS
+[exp012_rewrite.array_bounds.10] line 177 array 'skb'.private_data upper bound in skb.private_data[(signed long int)i]: SUCCESS
+[exp012_rewrite.pointer_dereference.43] line 177 dereference failure: pointer NULL in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.44] line 177 dereference failure: pointer invalid in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.45] line 177 dereference failure: deallocated dynamic object in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.46] line 177 dereference failure: dead object in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.47] line 177 dereference failure: pointer outside object bounds in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.48] line 177 dereference failure: invalid integer address in packet->prefix: SUCCESS
+[exp012_rewrite.pointer_dereference.49] line 178 dereference failure: pointer NULL in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.50] line 178 dereference failure: pointer invalid in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.51] line 178 dereference failure: deallocated dynamic object in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.52] line 178 dereference failure: dead object in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.53] line 178 dereference failure: pointer outside object bounds in packet->backing: SUCCESS
+[exp012_rewrite.pointer_dereference.54] line 178 dereference failure: invalid integer address in packet->backing: SUCCESS
+[exp012_rewrite.array_bounds.11] line 180 array.shared dynamic object upper bound in packet->shared[(signed long int)i]: SUCCESS
+[exp012_rewrite.array_bounds.12] line 180 array 'skb'.shared_data upper bound in skb.shared_data[(signed long int)i]: SUCCESS
+[exp012_rewrite.pointer_dereference.55] line 180 dereference failure: pointer NULL in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.56] line 180 dereference failure: pointer invalid in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.57] line 180 dereference failure: deallocated dynamic object in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.58] line 180 dereference failure: dead object in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.59] line 180 dereference failure: pointer outside object bounds in packet->shared: SUCCESS
+[exp012_rewrite.pointer_dereference.60] line 180 dereference failure: invalid integer address in packet->shared: SUCCESS
+
+target.c function skb_ensure_writable
+[skb_ensure_writable.pointer_dereference.1] line 60 dereference failure: pointer NULL in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.2] line 60 dereference failure: pointer invalid in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.3] line 60 dereference failure: deallocated dynamic object in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.4] line 60 dereference failure: dead object in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.5] line 60 dereference failure: pointer outside object bounds in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.6] line 60 dereference failure: invalid integer address in skb->owned_mask: SUCCESS
+[skb_ensure_writable.undefined-shift.1] line 60 shift distance too large in 1u << i: SUCCESS
+[skb_ensure_writable.array_bounds.1] line 61 array.private_data dynamic object upper bound in skb->private_data[(signed long int)i]: SUCCESS
+[skb_ensure_writable.array_bounds.2] line 61 array.shared_data dynamic object upper bound in skb->shared_data[(signed long int)i]: SUCCESS
+[skb_ensure_writable.pointer_dereference.7] line 61 dereference failure: pointer NULL in skb->private_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.8] line 61 dereference failure: pointer invalid in skb->private_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.9] line 61 dereference failure: deallocated dynamic object in skb->private_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.10] line 61 dereference failure: dead object in skb->private_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.11] line 61 dereference failure: pointer outside object bounds in skb->private_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.12] line 61 dereference failure: invalid integer address in skb->private_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.13] line 61 dereference failure: pointer NULL in skb->shared_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.14] line 61 dereference failure: pointer invalid in skb->shared_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.15] line 61 dereference failure: deallocated dynamic object in skb->shared_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.16] line 61 dereference failure: dead object in skb->shared_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.17] line 61 dereference failure: pointer outside object bounds in skb->shared_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.18] line 61 dereference failure: invalid integer address in skb->shared_data: SUCCESS
+[skb_ensure_writable.pointer_dereference.19] line 63 dereference failure: pointer NULL in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.20] line 63 dereference failure: pointer invalid in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.21] line 63 dereference failure: deallocated dynamic object in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.22] line 63 dereference failure: dead object in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.23] line 63 dereference failure: pointer outside object bounds in skb->owned_mask: SUCCESS
+[skb_ensure_writable.pointer_dereference.24] line 63 dereference failure: invalid integer address in skb->owned_mask: SUCCESS
+
+target.c function skb_header_pointer
+[skb_header_pointer.overflow.1] line 73 arithmetic overflow on signed - in 14 - offset: SUCCESS
+[skb_header_pointer.overflow.3] line 75 arithmetic overflow on signed + in i + 1: SUCCESS
+[skb_header_pointer.array_bounds.1] line 76 array.private_data dynamic object upper bound in skb->private_data[(signed long int)(offset + i)]: SUCCESS
+[skb_header_pointer.overflow.2] line 76 arithmetic overflow on signed + in offset + i: SUCCESS
+[skb_header_pointer.pointer_dereference.1] line 76 dereference failure: pointer NULL in dst[(signed long int)i]: SUCCESS
+[skb_header_pointer.pointer_dereference.2] line 76 dereference failure: pointer invalid in dst[(signed long int)i]: SUCCESS
+[skb_header_pointer.pointer_dereference.3] line 76 dereference failure: deallocated dynamic object in dst[(signed long int)i]: SUCCESS
+[skb_header_pointer.pointer_dereference.4] line 76 dereference failure: dead object in dst[(signed long int)i]: SUCCESS
+[skb_header_pointer.pointer_dereference.5] line 76 dereference failure: pointer outside object bounds in dst[(signed long int)i]: SUCCESS
+[skb_header_pointer.pointer_dereference.6] line 76 dereference failure: invalid integer address in dst[(signed long int)i]: SUCCESS
+[skb_header_pointer.pointer_dereference.7] line 76 dereference failure: pointer NULL in skb->private_data: SUCCESS
+[skb_header_pointer.pointer_dereference.8] line 76 dereference failure: pointer invalid in skb->private_data: SUCCESS
+[skb_header_pointer.pointer_dereference.9] line 76 dereference failure: deallocated dynamic object in skb->private_data: SUCCESS
+[skb_header_pointer.pointer_dereference.10] line 76 dereference failure: dead object in skb->private_data: SUCCESS
+[skb_header_pointer.pointer_dereference.11] line 76 dereference failure: pointer outside object bounds in skb->private_data: SUCCESS
+[skb_header_pointer.pointer_dereference.12] line 76 dereference failure: invalid integer address in skb->private_data: SUCCESS
+
+target.c function skb_store_bits
+[skb_store_bits.overflow.1] line 86 arithmetic overflow on signed - in 14 - offset: SUCCESS
+[skb_store_bits.overflow.3] line 88 arithmetic overflow on signed + in i + 1: SUCCESS
+[skb_store_bits.overflow.2] line 89 arithmetic overflow on signed + in offset + i: SUCCESS
+[skb_store_bits.array_bounds.1] line 90 array.private_data dynamic object upper bound in skb->private_data[(signed long int)pos]: SUCCESS
+[skb_store_bits.pointer_dereference.1] line 90 dereference failure: pointer NULL in skb->private_data: SUCCESS
+[skb_store_bits.pointer_dereference.2] line 90 dereference failure: pointer invalid in skb->private_data: SUCCESS
+[skb_store_bits.pointer_dereference.3] line 90 dereference failure: deallocated dynamic object in skb->private_data: SUCCESS
+[skb_store_bits.pointer_dereference.4] line 90 dereference failure: dead object in skb->private_data: SUCCESS
+[skb_store_bits.pointer_dereference.5] line 90 dereference failure: pointer outside object bounds in skb->private_data: SUCCESS
+[skb_store_bits.pointer_dereference.6] line 90 dereference failure: invalid integer address in skb->private_data: SUCCESS
+[skb_store_bits.pointer_dereference.7] line 90 dereference failure: pointer NULL in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.8] line 90 dereference failure: pointer invalid in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.9] line 90 dereference failure: deallocated dynamic object in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.10] line 90 dereference failure: dead object in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.11] line 90 dereference failure: pointer outside object bounds in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.12] line 90 dereference failure: invalid integer address in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.13] line 91 dereference failure: pointer NULL in skb->owned_mask: SUCCESS
+[skb_store_bits.pointer_dereference.14] line 91 dereference failure: pointer invalid in skb->owned_mask: SUCCESS
+[skb_store_bits.pointer_dereference.15] line 91 dereference failure: deallocated dynamic object in skb->owned_mask: SUCCESS
+[skb_store_bits.pointer_dereference.16] line 91 dereference failure: dead object in skb->owned_mask: SUCCESS
+[skb_store_bits.pointer_dereference.17] line 91 dereference failure: pointer outside object bounds in skb->owned_mask: SUCCESS
+[skb_store_bits.pointer_dereference.18] line 91 dereference failure: invalid integer address in skb->owned_mask: SUCCESS
+[skb_store_bits.undefined-shift.1] line 91 shift distance is negative in 1u << pos: SUCCESS
+[skb_store_bits.undefined-shift.2] line 91 shift distance too large in 1u << pos: SUCCESS
+[skb_store_bits.array_bounds.2] line 92 array.shared_data dynamic object upper bound in skb->shared_data[(signed long int)pos]: SUCCESS
+[skb_store_bits.pointer_dereference.19] line 92 dereference failure: pointer NULL in skb->shared_data: SUCCESS
+[skb_store_bits.pointer_dereference.20] line 92 dereference failure: pointer invalid in skb->shared_data: SUCCESS
+[skb_store_bits.pointer_dereference.21] line 92 dereference failure: deallocated dynamic object in skb->shared_data: SUCCESS
+[skb_store_bits.pointer_dereference.22] line 92 dereference failure: dead object in skb->shared_data: SUCCESS
+[skb_store_bits.pointer_dereference.23] line 92 dereference failure: pointer outside object bounds in skb->shared_data: SUCCESS
+[skb_store_bits.pointer_dereference.24] line 92 dereference failure: invalid integer address in skb->shared_data: SUCCESS
+[skb_store_bits.pointer_dereference.25] line 92 dereference failure: pointer NULL in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.26] line 92 dereference failure: pointer invalid in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.27] line 92 dereference failure: deallocated dynamic object in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.28] line 92 dereference failure: dead object in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.29] line 92 dereference failure: pointer outside object bounds in src[(signed long int)i]: SUCCESS
+[skb_store_bits.pointer_dereference.30] line 92 dereference failure: invalid integer address in src[(signed long int)i]: SUCCESS
+
+** 1 of 215 failed (2 iterations)
+VERIFICATION FAILED

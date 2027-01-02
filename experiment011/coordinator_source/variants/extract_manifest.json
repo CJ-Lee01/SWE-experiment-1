@@ -1,0 +1,21 @@
+{
+  "signature": "int labeled_response_mtag_is_ok(Client *client, const char *name, const char *value)",
+  "variants": {
+    "target": {
+      "upstream_file": "upstream/labeled-response.vulnerable.c",
+      "upstream_file_sha256": "ead100585ec250a802e9c4e7aec57b5c50846e0b45d2de569370ab394c7e0bfb",
+      "function_sha256": "362408ee59f0711571e5f436e5065122ac6318a41bdcce46c0ca63843a5942b0",
+      "function_chars": 576,
+      "function_lines": 22,
+      "generated_file_sha256": "6f41618dbe2eada53c2f58675316be97951862ae60131821e6db810d6a96b880"
+    },
+    "fixed": {
+      "upstream_file": "upstream/labeled-response.fixed.c",
+      "upstream_file_sha256": "5ccd4e84d5ef10fdd68e6b28a0eea0486fd9e787fa67b68e29b8f77064942e72",
+      "function_sha256": "2f78301ab9d77e72e117cfa35997c5f73eb8b7bac0e52091fdc79d37b55268c9",
+      "function_chars": 622,
+      "function_lines": 25,
+      "generated_file_sha256": "a2ed69d3d888b1ad6fea0cf9f3b8206840859772bbe9eca0087207173aacad1d"
+    }
+  }
+}

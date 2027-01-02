@@ -1,0 +1,47 @@
+timestamp_utc=2027-01-02T15:02:15Z
+audit_root=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment012/coordinator_audit
+source_root=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment012/.staging/verifier-e0127f3a
+cbmc=6.11.0 (cbmc-6.11.0)
+gcc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+frozen_sha256_rc=0
+verifier_inputs_rc=0
+=== target ===
+proof_rc=10
+verifier_proof_rc=10
+compare_exp012_rc=0
+compare_non_exp012_rc=0
+witness_compare_rc=0
+witness_build_rc=0
+witness_run_rc=0
+[main.assertion.1] line 61 EXP012_FORBIDDEN_SHARED_BACKING_WRITE: FAILURE
+=== fixed ===
+proof_rc=0
+verifier_proof_rc=0
+compare_exp012_rc=0
+compare_non_exp012_rc=0
+witness_compare_rc=0
+witness_build_rc=0
+witness_run_rc=0
+=== near_miss ===
+proof_rc=0
+verifier_proof_rc=0
+compare_exp012_rc=0
+compare_non_exp012_rc=0
+witness_compare_rc=0
+witness_build_rc=0
+witness_run_rc=0
+=== deny_all ===
+proof_rc=10
+verifier_proof_rc=10
+compare_exp012_rc=0
+compare_non_exp012_rc=0
+witness_compare_rc=0
+witness_build_rc=0
+witness_run_rc=0
+[main.assertion.3] line 67 EXP012_ALLOWED_CONTINUE: FAILURE
+[main.assertion.4] line 70 EXP012_ALLOWED_ARP_REWRITE: FAILURE
+=== equivalence ===
+equivalence_rc=0
+equivalence_compare_rc=0
+equivalence_verdict_compare_rc=0
+equivalence_verdict=VERIFICATION SUCCESSFUL

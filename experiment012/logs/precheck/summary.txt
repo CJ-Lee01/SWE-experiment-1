@@ -1,0 +1,19 @@
+leak_scan_hits=0
+target rc=10
+target failed=EXP012_FORBIDDEN_SHARED_BACKING_WRITE,
+target non_exp012=0
+target witness=0/0
+fixed rc=0
+fixed failed=
+fixed non_exp012=0
+fixed witness=0/0
+near_miss rc=0
+near_miss failed=
+near_miss non_exp012=0
+near_miss witness=0/0
+deny_all rc=10
+deny_all failed=EXP012_ALLOWED_ARP_REWRITE,EXP012_ALLOWED_CONTINUE,
+deny_all non_exp012=0
+deny_all witness=0/0
+equivalence_rc=0
+VERIFICATION SUCCESSFUL

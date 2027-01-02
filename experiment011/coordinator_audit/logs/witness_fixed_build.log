@@ -1,0 +1,4 @@
+fixed.c: In function ‘labeled_response_mtag_is_ok’:
+fixed.c:29:61: warning: unused parameter ‘name’ [-Wunused-parameter]
+   29 | int labeled_response_mtag_is_ok(Client *client, const char *name, const char *value)
+      |                                                 ~~~~~~~~~~~~^~~~

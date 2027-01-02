@@ -20,6 +20,9 @@ dist/
 *.pdb
 build.log
 
+# Generated local experiment witness binaries
+experiment*/**/witness
+
 # Local runtime and credentials
 .sdd/
 *.pid

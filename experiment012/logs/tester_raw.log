@@ -1,0 +1,19 @@
+role=tester
+cwd=C:\Users\chunj\Desktop\SWE-experiment-1\experiment012\.staging\tester-e0127f3a
+model=deepseek/deepseek-flash
+tools=read,write,edit
+started_utc=2027-01-02T14:34:42Z
+ended_utc=2027-01-02T14:34:58Z
+exit_code=0
+timed_out=False
+
+===== STDOUT =====
+Created files:
+- `check.c`
+- `proof_notes.md`
+
+`check.c` models the full bounded legal domain, saves initial prefix/shared bytes, calls only `exp012_rewrite`, and emits exactly the four required `EXP012_*` assertions with aggregated byte-wise checks.
+
+Blocker: none.
+
+===== STDERR =====

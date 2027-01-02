@@ -1,0 +1,6 @@
+timestamp_utc=2027-01-02T15:00:15Z
+workspace=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment012/.staging/verifier-e0127f3a
+cbmc=6.11.0 (cbmc-6.11.0)
+gcc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+hash_before_rc=0
+hash_after_rc=0

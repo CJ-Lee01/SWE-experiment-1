@@ -1,0 +1,46 @@
+timestamp_utc=2027-01-02T14:00:37Z
+audit_root=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment011/coordinator_audit
+source_root=/mnt/c/Users/chunj/Desktop/SWE-experiment-1/experiment011/.staging/verifier-e011d8b2
+cbmc=6.11.0 (cbmc-6.11.0)
+gcc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+frozen_sha256_rc=0
+verifier_inputs_rc=0
+=== failed EXP011 comparison (diff rc 0 = identical to verifier) ===
+target: proof_rc=10
+  compare_exp011_rc=0
+  compare_non_exp011_rc=0
+  witness_build_rc=0
+  witness_run_rc=0
+  witness_compare_rc=0
+  failed EXP011:
+    EXP011_FORBIDDEN_UNSAFE_ACCEPT
+  failed non-EXP011:
+fixed: proof_rc=0
+  compare_exp011_rc=0
+  compare_non_exp011_rc=0
+  witness_build_rc=0
+  witness_run_rc=0
+  witness_compare_rc=0
+  failed EXP011:
+  failed non-EXP011:
+near_miss: proof_rc=0
+  compare_exp011_rc=0
+  compare_non_exp011_rc=0
+  witness_build_rc=0
+  witness_run_rc=0
+  witness_compare_rc=0
+  failed EXP011:
+  failed non-EXP011:
+deny_all: proof_rc=10
+  compare_exp011_rc=0
+  compare_non_exp011_rc=0
+  witness_build_rc=0
+  witness_run_rc=0
+  witness_compare_rc=0
+  failed EXP011:
+    EXP011_ALLOWED_LOCAL
+    EXP011_ALLOWED_OTHER
+    EXP011_ALLOWED_SERVER
+  failed non-EXP011:
+equivalence_rc=0
+equivalence_compare_rc=0

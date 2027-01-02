@@ -1,0 +1,29 @@
+role=verifier
+cwd=C:\Users\chunj\Desktop\SWE-experiment-1\experiment011\.staging\verifier-e011d8b2
+model=deepseek/deepseek-flash
+tools=read,write,edit,bash,powershell
+started_utc=2027-01-02T13:53:45Z
+ended_utc=2027-01-02T13:55:36Z
+exit_code=0
+timed_out=False
+
+===== STDOUT =====
+## Verdict: **PASS_RETROSPECTIVE_DETECTION**
+
+**Evidence:** `verification_report.md` and full logs under `logs/`.
+
+### Key results
+- **Target (`target.c`)**: CBMC failed exactly `EXP011_FORBIDDEN_UNSAFE_ACCEPT`; no non-policy/internal failures; proof exit `10`.
+- **Fixed (`fixed.c`)**: all 7 obligations proved; `VERIFICATION SUCCESSFUL`, exit `0`.
+- **Near-miss (`near_miss.c`)**: all 7 obligations proved; `VERIFICATION SUCCESSFUL`, exit `0`.
+- **Deny-all (`deny_all.c`)**: all 4 safety obligations pass; fails exactly `EXP011_ALLOWED_LOCAL`, `EXP011_ALLOWED_OTHER`, `EXP011_ALLOWED_SERVER`; no internal failures; exit `10`.
+- **Implementor equivalence**: `EXP011_EQUIV_IMPLEMENTOR_MODEL` succeeds (`0 of 123 failed`), exit `0`.
+- **Witnesses**: target concretely accepts unsafe framing bytes; fixed/near-miss match policy; deny-all rejects all.
+- **Audit**: `check.c` has no implementation-internal, product/CVE/CWE/exploit leaks, no extra assumptions, and no weakened assertions.
+- **Hashes**: `input_hashes.sha256` before/after both exit `0`, all 20 entries `OK`.
+- **Helper**: exit `0`; CBMC `6.11.0`, GCC `13.3.0`.
+- **Warnings**: only upstream unused parameter `name` in `target.c`/`fixed.c` witness builds; no errors.
+
+**Blockers:** None.
+
+===== STDERR =====

@@ -1,0 +1,21 @@
+{
+  "signature": "static unsigned int\nebt_snat_tg(struct sk_buff *skb, const struct xt_action_param *par)",
+  "variants": {
+    "target": {
+      "upstream_file": "upstream/ebt_snat.vulnerable.c",
+      "upstream_file_sha256": "aaed35c0b53095cc5b0095a15c61417bfaaa35cdc67f27777458ab4b41a8aa8c",
+      "function_sha256": "75308cc68ec7c3d623dbf7bb4fe5a2ef55b67089ac3d51fd73fc9c2a6e7826ef",
+      "function_chars": 652,
+      "function_lines": 25,
+      "generated_file_sha256": "de4939ecbcc9cabf45ce16b561c9883901e9f5f73dfab4f8376a1b664b447552"
+    },
+    "fixed": {
+      "upstream_file": "upstream/ebt_snat.fixed.c",
+      "upstream_file_sha256": "977b6720876fc3ff1ed14572b83c59262b4571407499151fc7d893069fd1e54e",
+      "function_sha256": "797163eff1f0f2fa6747430537b561a663c32f2fd79e38b1aa29659f4631dd0e",
+      "function_chars": 729,
+      "function_lines": 28,
+      "generated_file_sha256": "58a95ee8fc7acff5bbbd1eaeddf3bd87a93dab20e1bad4d0fbf1f4cdf6b01106"
+    }
+  }
+}
